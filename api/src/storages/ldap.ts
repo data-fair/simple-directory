@@ -183,8 +183,13 @@ export class LdapStorage implements SdStorage {
   }
 
   async init () {
-    await this.withClient(async () => {})
+    await this.checkConnection()
     return this
+  }
+
+  // connects and binds the service account, for the health checks
+  async checkConnection () {
+    await this.withClient(async () => {})
   }
 
   private async withClient <T>(fn: (client: ldap.Client) => Promise<T>) {
