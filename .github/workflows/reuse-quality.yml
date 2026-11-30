@@ -19,6 +19,10 @@ on:
         description: browser engine of the e2e tests (chromium, firefox or webkit; the nightly run rotates them)
         type: string
         default: chromium
+      smoke:
+        description: only the smoke set (builds + the @smoke api/e2e tests in one job, no static job), for draft and staging pull requests
+        type: boolean
+        default: false
   workflow_dispatch:
 
 jobs:
@@ -59,6 +63,7 @@ jobs:
 
   static:
     needs: build
+    if: ${{ !inputs.smoke }}
     runs-on: ubuntu-latest
     steps:
     - name: Checkout git repository
@@ -92,12 +97,16 @@ jobs:
     runs-on: ubuntu-latest
     strategy:
       fail-fast: false
+      # unit tests use mongo and ldap; the in-process projects start their own API servers on
+      # the core containers (~30 s). The smoke set runs api and e2e in one job, like the pre-push hook
       matrix:
-        include:
-          # unit tests use mongo and ldap; the in-process projects start their own API servers on
-          # the core containers (~30 s)
-          - { name: api, projects: '--project=unit --project=api --project=api-inproc-ldap --project=api-inproc-oidc', e2e: false }
-          - { name: e2e, projects: '--project=e2e', e2e: true }
+        include: >-
+          ${{ fromJSON(inputs.smoke && '[
+            { "name": "smoke", "projects": "--project=api --project=e2e --grep @smoke", "e2e": true }
+          ]' || '[
+            { "name": "api", "projects": "--project=unit --project=api --project=api-inproc-ldap --project=api-inproc-oidc", "e2e": false },
+            { "name": "e2e", "projects": "--project=e2e", "e2e": true }
+          ]') }}
     env:
       # empty on workflow_dispatch, where playwright.config.ts falls back to 1
       TEST_RETRIES: ${{ inputs.retries }}
