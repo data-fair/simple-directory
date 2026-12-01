@@ -127,7 +127,13 @@ HTML from reaching the recipient.
   Placeholders inside `<mj-text>` (text context): `{htmlMsg}`,
   `{htmlAlternativeLink}`, `{link}`, `{htmlCaption}`. Inside attributes
   (URL context): `{logo}` (`src`), `{link}` (`href`),
-  `{theme.colors.primary}` (`background-color`).
+  `{theme.colors.*}` (every color, none is hard-coded). In the head:
+  `{lang}`, `{title}` (the subject), `{preview}` (start of the text part),
+  `{logoAlt}` (site title), `{fontFamily}` (theme body font then
+  Helvetica, Arial), `{fontCss}` (the theme's `@font-face`, hidden from
+  Outlook). `sendMail` resolves the theme's root-relative urls (logo,
+  fonts) on the site that owns the theme, a mail client has no base url;
+  `title`, `preview` and `logoAlt` go through `escapeAttr`.
 - `api/src/mails/generic-mail-nobutton.mjml` — same shape without the
   button block.
 - `api/src/mails/{mail,mail-nobutton}.mjml` — optional operator-supplied

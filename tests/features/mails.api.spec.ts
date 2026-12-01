@@ -1,7 +1,7 @@
 import fs from 'node:fs'
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
-import { axios, testEnvAx, maildevAx, deleteAllEmails } from '../support/axios.ts'
+import { axios, testEnvAx, maildevAx, deleteAllEmails, createUser, getServerConfig } from '../support/axios.ts'
 
 const findEmail = async (subject: string) => {
   await new Promise(resolve => setTimeout(resolve, 50))
@@ -195,5 +195,44 @@ test.describe('mails', () => {
     assert.equal(email.attachments[0].contentType, 'text/markdown')
     assert.equal(email.attachments[0].length, readmeBuffer.length)
     assert.equal(email.attachments[1].fileName, 'README2.md')
+  })
+})
+
+test.describe('mails of a themed site', () => {
+  test.beforeEach(async () => {
+    await deleteAllEmails()
+    await testEnvAx.delete('/')
+  })
+
+  test('the generic template takes its colors, logo and font from the site theme', async () => {
+    const config = await getServerConfig()
+    const host = '127.0.0.1:' + process.env.NGINX_PORT3
+    const { ax } = await createUser('test-mail-theme@test.com')
+    const { ax: adminAx } = await createUser('admin@test.com', true)
+    const org = (await ax.post('/api/organizations', { name: 'test_mail_theme' })).data
+    const owner = { type: 'organization', id: org.id, name: org.name }
+    await (await axios()).post('/api/sites',
+      { _id: 'test_mail_theme', owner, host, title: 'Portail "test"', theme: { primaryColor: '#FFD700' }, logo: '/portal/api/images/logo-id' },
+      { params: { key: config.secretKeys.sites } })
+    const site = (await adminAx.patch('/api/sites/test_mail_theme', { authMode: 'onlyLocal', mails: { from: 'portal@test.com' } })).data
+    await testEnvAx.post('/clear-site-cache')
+
+    // the account creation mail of the site has a button
+    await createUser('test-mail-theme-site@test.com', false, 'TestPasswd01', `http://${host}/simple-directory`)
+    const emails: any[] = (await maildevAx.get('/email')).data
+    const email = emails.find(m => m.to[0].address === 'test-mail-theme-site@test.com' && m.from[0].address === 'portal@test.com')
+    assert.ok(email, 'the creation mail is sent with the sender of the site')
+    const html: string = email.html
+
+    assert.ok(html.includes(`src="http://${host}/portal/api/images/logo-id"`), 'a root-relative logo is resolved on the site')
+    assert.ok(html.includes('alt="Portail &#34;test&#34;"'), 'the logo has the escaped site title as alt text')
+    assert.ok(html.match(new RegExp(`background: ?${site.theme.colors.primary}; ?color: ?${site.theme.colors['on-primary']}`)), 'the button text uses on-primary')
+    assert.ok(html.match(new RegExp(`background-color: ?${site.theme.colors.background}`)), 'the background is the theme background')
+    assert.ok(!html.match(/#212121|#757575/i), 'no hard-coded text color is left')
+    assert.ok(html.match(new RegExp(`<a href="[^"]*" style="color: ?${site.theme.colors['text-primary']}`)), 'the links use text-primary')
+    assert.ok(html.includes('<html lang="fr"'), 'the language is the one of the request')
+    assert.ok(!html.includes('<title></title>'), 'the title is the subject')
+    assert.ok(html.match(new RegExp(`font-family: ?'${site.theme.bodyFontFamily}', Helvetica, Arial, sans-serif`)), 'the theme font comes first, with fallbacks')
+    assert.ok(html.includes(`src:url(http://${host}/simple-directory/fonts/`), 'the font faces are resolved on the site')
   })
 })

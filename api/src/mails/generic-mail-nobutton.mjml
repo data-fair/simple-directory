@@ -1,13 +1,37 @@
-<mjml>
-  <mj-body>
-    <mj-section>
+<mjml lang="{lang}">
+  <mj-head>
+    <mj-title>{title}</mj-title>
+    <mj-preview>{preview}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="{fontFamily}"></mj-all>
+      <mj-text color="{theme.colors.on-background}"></mj-text>
+    </mj-attributes>
+    <mj-raw>
+      <meta name="color-scheme" content="light">
+      <meta name="supported-color-schemes" content="light">
+      <!--[if mso]><style>body, table, td, div, p, a, span { font-family: Helvetica, Arial, sans-serif !important; }</style><![endif]-->
+      {fontCss}
+    </mj-raw>
+    <mj-style inline="inline">
+      a {
+        color: {theme.colors.text-primary};
+      }
+    </mj-style>
+    <mj-style>
+      .raw-link div {
+        word-break: break-all !important;
+      }
+    </mj-style>
+  </mj-head>
+  <mj-body background-color="{theme.colors.background}">
+    <mj-section background-color="{theme.colors.background}">
       <mj-column>
-        <mj-image width="100px" src="{logo}"></mj-image>
-        <mj-text font-size="14px" font-weight="500" line-height="21px" color="#212121" font-family="helvetica" padding-top="16px" padding-bottom="32px">
+        <mj-image width="100px" src="{logo}" alt="{logoAlt}"></mj-image>
+        <mj-text font-size="14px" font-weight="500" line-height="21px" padding-top="16px" padding-bottom="32px">
           {htmlMsg}
         </mj-text>
-        <mj-divider border-width="1px" border-color="#757575" padding="0px 25px"></mj-divider>
-        <mj-text font-size="12px" font-weight="400" line-height="18px" color="#424242" font-family="helvetica" padding-top="32px">
+        <mj-divider border-width="1px" border-color="{theme.colors.on-background}" padding="0px 25px"></mj-divider>
+        <mj-text font-size="12px" font-weight="400" line-height="18px" padding-top="32px">
           {htmlCaption}
         </mj-text>
       </mj-column>

@@ -151,6 +151,7 @@ router.post('/contact', async (req, res) => {
 
   await sendMail(site.mails?.contact ?? config.contact, {
     replyTo: req.body.from,
+    lang: localeCode,
     host: site.host,
     path: site.path,
     subject: req.body.subject,
