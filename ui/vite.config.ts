@@ -15,7 +15,7 @@ import { commonjsDeps } from '@koumoul/vjsf/utils/build.js'
 const devSitePath = ''
 
 // https://vite.dev/config/
-export default defineConfig({
+export default defineConfig(({ command }) => ({
   base: devSitePath + '/simple-directory',
   optimizeDeps: { include: commonjsDeps },
   resolve: {
@@ -46,7 +46,8 @@ export default defineConfig({
     }), */
     VueRouter({
       dts: './dts/typed-router.d.ts',
-      exclude: process.env.NODE_ENV === 'development' ? [] : ['src/pages/dev.vue']
+      // dev pages are never bundled; the vite command is reliable where an inherited NODE_ENV is not
+      exclude: command === 'build' ? ['src/pages/dev.vue'] : []
     }),
     Vue({ template: { compilerOptions: { isCustomElement: (tag) => ['d-frame'].includes(tag) || tag.startsWith('cropper-') } } }),
     VueI18nPlugin(),
@@ -146,4 +147,4 @@ export default defineConfig({
       // 'content-security-policy': "default-src 'self' 'unsafe-inline' https:;connect-src ws: http:",
     }
   }
-})
+}))
