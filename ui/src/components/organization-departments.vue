@@ -1,15 +1,15 @@
 <template>
   <v-container
-    fluid
     class="pa-0"
+    fluid
   >
     <v-row class="mt-3 mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiFamilyTree"
           size="small"
           color="primary"
           style="top:-2px"
-          :icon="mdiFamilyTree"
         />
         {{ orga.departmentLabel || $t('common.departments') }} <span>({{ quotaLabel }})</span>
         <add-department-menu
@@ -37,10 +37,10 @@
         <v-text-field
           v-model="q"
           :label="$t('common.search')"
+          :append-inner-icon="mdiMagnify"
           name="search"
           variant="solo"
           density="comfortable"
-          :append-inner-icon="mdiMagnify"
           clearable
           @click:clear="$nextTick(() => $nextTick(() => filterDeps()))"
           @click:append-inner="filterDeps"
@@ -52,9 +52,9 @@
         <v-select
           v-model="sort"
           :items="sortItems"
+          :prepend-inner-icon="mdiSort"
           name="sort"
           density="comfortable"
-          :prepend-inner-icon="mdiSort"
           @update:model-value="filterDeps"
         />
       </v-col>

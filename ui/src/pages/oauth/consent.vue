@@ -1,7 +1,7 @@
 <template>
   <v-row
-    data-iframe-height
     class="mt-6 justify-space-around"
+    data-iframe-height
   >
     <v-col
       cols="12"
@@ -46,8 +46,8 @@
               <img
                 v-if="logoUri"
                 :src="logoUri"
-                referrerpolicy="no-referrer"
                 :alt="details.client.name"
+                referrerpolicy="no-referrer"
                 style="max-width:48px;max-height:48px;"
                 class="mr-3"
               >

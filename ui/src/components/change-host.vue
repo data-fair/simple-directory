@@ -22,16 +22,16 @@
     <p>
       <v-checkbox
         v-model="confirmMigration"
-        color="warning"
         :label="$t('pages.changeHost.confirmMigration', {host, mainHost: mainPublicUrl.host})"
+        color="warning"
       />
     </p>
     <v-card-actions>
       <v-spacer />
       <v-btn
+        :disabled="!confirmMigration"
         color="warning"
         variant="flat"
-        :disabled="!confirmMigration"
         @click="confirmChangeHost.execute()"
       >
         {{ $t('common.validate') }}

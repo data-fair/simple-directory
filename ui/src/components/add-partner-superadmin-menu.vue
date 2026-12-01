@@ -7,17 +7,17 @@
       <v-btn
         :title="$t('pages.organization.addPartner')"
         :aria-label="$t('pages.organization.addPartner')"
+        :icon="mdiPlus"
         size="small"
         color="admin"
         class="mx-2"
-        :icon="mdiPlus"
         v-bind="props"
       />
     </template>
 
     <v-card
-      data-iframe-height
       :width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.addPartner') }}
@@ -29,20 +29,20 @@
         >
           <v-autocomplete
             v-model="selectedOrg"
-            hide-details="auto"
             :label="$t('common.organization')"
             :items="orgItems"
             :loading="search.loading.value"
+            :rules="[v => !!v || '']"
+            hide-details="auto"
             item-title="name"
             item-value="id"
-            return-object
-            no-filter
-            :rules="[v => !!v || '']"
             name="partnerOrg"
-            required
             density="compact"
             variant="outlined"
             autocomplete="off"
+            return-object
+            no-filter
+            required
             @update:search="onSearch"
           />
         </v-form>

@@ -11,8 +11,8 @@
         :title="$t('pages.organization.deleteDepartment', {departmentLabel})"
         :aria-label="$t('pages.organization.deleteDepartment', {departmentLabel})"
         variant="text"
-        icon
         color="warning"
+        icon
         v-bind="props"
       >
         <v-icon :icon="mdiDelete" />
@@ -21,8 +21,8 @@
     <p>{{ $t('common.id') }} = {{ department.id }}</p>
     <v-progress-circular
       v-if="!members"
-      indeterminate
       color="primary"
+      indeterminate
     />
     <v-alert
       v-else-if="members.count"

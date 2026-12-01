@@ -1,15 +1,15 @@
 <template>
   <v-container
-    fluid
     class="pa-0"
+    fluid
   >
     <v-row class="mt-3 mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiGraph"
           size="small"
           color="primary"
           style="top:-2px"
-          :icon="mdiGraph"
         />
         {{ $t('common.partners') }} <span>({{ quotaLabel }})</span>
         <add-partner-menu
@@ -48,10 +48,10 @@
         <v-text-field
           v-model="q"
           :label="$t('common.search')"
+          :append-inner-icon="mdiMagnify"
           name="search"
           variant="solo"
           density="comfortable"
-          :append-inner-icon="mdiMagnify"
           clearable
           @click:clear="$nextTick(() => $nextTick(() => filterPartners()))"
           @click:append-inner="filterPartners"

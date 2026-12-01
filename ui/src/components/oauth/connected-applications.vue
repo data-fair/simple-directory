@@ -5,10 +5,10 @@
   >
     <h2 class="text-headline-medium mt-10 mb-4">
       <v-icon
+        :icon="mdiApplicationCog"
         size="small"
         color="primary"
         style="top:-2px"
-        :icon="mdiApplicationCog"
       />
       {{ $t('pages.me.connectedApplications') }}
     </h2>
@@ -19,8 +19,8 @@
         :key="grant.id"
       >
         <v-list-item
-          lines="three"
           :data-grant-id="grant.id"
+          lines="three"
         >
           <v-list-item-title>{{ grant.clientName }}</v-list-item-title>
           <v-list-item-subtitle>
@@ -41,9 +41,9 @@
           </v-list-item-subtitle>
           <template #append>
             <confirm-menu
-              yes-color="warning"
               :title="$t('pages.me.revokeApplicationTitle', { name: grant.clientName })"
               :alert="$t('pages.me.revokeApplicationWarning', { duration: duration($uiConfig.jwtDurations.idToken * 1000).humanize() })"
+              yes-color="warning"
               location="top end"
               @confirm="revoke.execute(grant.id)"
             >
@@ -53,8 +53,8 @@
                   :aria-label="$t('pages.me.revokeApplication')"
                   v-bind="props"
                   variant="text"
-                  icon
                   color="warning"
+                  icon
                 >
                   <v-icon :icon="mdiDelete" />
                 </v-btn>

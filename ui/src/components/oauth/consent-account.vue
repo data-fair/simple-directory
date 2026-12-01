@@ -2,15 +2,15 @@
   <v-select
     v-model="selected"
     :items="items"
+    :label="$t('pages.oauthConsent.account')"
     item-title="title"
     item-value="key"
     item-props="props"
-    :label="$t('pages.oauthConsent.account')"
     density="comfortable"
     variant="outlined"
+    name="account"
     rounded
     hide-details
-    name="account"
   />
 </template>
 

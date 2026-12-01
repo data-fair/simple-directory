@@ -4,11 +4,11 @@
       <v-text-field
         v-model="q"
         :label="$t('common.search')"
+        :append-inner-icon="mdiMagnify"
         name="search"
         variant="solo"
         density="comfortable"
         style="max-width:300px;"
-        :append-inner-icon="mdiMagnify"
         hide-details
         clearable
         @click:clear="validQ = ''"
@@ -26,20 +26,20 @@
       :items="users.data.value?.results"
       :items-length="users.data.value?.count || 0"
       :loading="users.loading.value"
-      class="site-users-table border-sm"
-      density="compact"
-      item-key="id"
       :items-per-page-options="[10, 25, 100]"
       :multi-sort="false"
       :must-sort="true"
+      class="site-users-table border-sm"
+      density="compact"
+      item-key="id"
     >
       <template #item="props">
         <tr>
           <td v-if="$uiConfig.avatars.users">
             <v-avatar
               :size="36"
-              class="ml-2"
               :image="$sdUrl + '/api/avatars/user/' + props.item.id + '/avatar.png'"
+              class="ml-2"
             />
           </td>
           <td class="py-1">
@@ -135,8 +135,8 @@
                   <v-btn
                     :title="$t('common.confirmDeleteTitle', {name: props.item.name})"
                     :aria-label="$t('common.confirmDeleteTitle', {name: props.item.name})"
-                    color="warning"
                     :icon="mdiDelete"
+                    color="warning"
                     size="small"
                     variant="text"
                     v-bind="activatorProps"

@@ -8,9 +8,9 @@
       <v-btn
         :title="$t('pages.admin.sites.createSite')"
         :aria-label="$t('pages.admin.sites.createSite')"
+        :icon="mdiPlus"
         size="small"
         color="primary"
-        :icon="mdiPlus"
         class="mx-2"
         v-bind="props"
       />
@@ -18,8 +18,8 @@
 
     <v-card
       v-if="site"
-      data-iframe-height
       :width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.admin.sites.createSite') }}
@@ -45,10 +45,10 @@
           {{ $t('common.confirmCancel') }}
         </v-btn>
         <v-btn
-          color="primary"
-          variant="flat"
           :disabled="postSite.loading.value"
           :loading="postSite.loading.value"
+          color="primary"
+          variant="flat"
           @click="confirmPost"
         >
           {{ $t('common.confirmOk') }}

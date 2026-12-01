@@ -18,8 +18,8 @@
         <span>{{ tooltip }}</span>
       </v-tooltip>-->
       <slot
-        name="activator"
         :props="props"
+        name="activator"
       >
         <v-btn
           :color="yesColor"
@@ -30,9 +30,9 @@
       </slot>
     </template>
     <v-card
-      data-iframe-height
       :width="500"
       :loading="loading"
+      data-iframe-height
     >
       <v-card-title>
         {{ title || $t('common.confirmTitle') }}
@@ -66,8 +66,8 @@
         </v-btn>
         <v-btn
           :color="yesColor"
-          variant="flat"
           :disabled="disabled || loading || (!!checkText && !checked)"
+          variant="flat"
           @click="$emit('confirm'); menu= false"
         >
           {{ $t('common.confirmOk') }}

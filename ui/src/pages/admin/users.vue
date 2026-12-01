@@ -29,11 +29,11 @@
       <v-text-field
         v-model="q"
         :label="$t('common.search')"
+        :append-inner-icon="mdiMagnify"
         name="search"
         variant="solo"
         density="comfortable"
         style="max-width:300px;"
-        :append-inner-icon="mdiMagnify"
         clearable
         @click:clear="validQ = ''"
         @click:append-inner="validQ = q"
@@ -50,20 +50,20 @@
       :items="users.data.value?.results"
       :items-length="users.data.value?.count || 0"
       :loading="users.loading.value"
-      class="users-table border-sm"
-      density="compact"
-      item-key="id"
       :items-per-page-options="[10, 25, 100]"
       :multi-sort="false"
       :must-sort="true"
+      class="users-table border-sm"
+      density="compact"
+      item-key="id"
     >
       <template #item="props">
         <tr>
           <td v-if="$uiConfig.avatars.users">
             <v-avatar
               :size="36"
-              class="ml-2"
               :image="$sdUrl + '/api/avatars/user/' + props.item.id + '/avatar.png'"
+              class="ml-2"
             />
           </td><td class="text-no-wrap">
             {{ props.item.email }}
@@ -90,8 +90,8 @@
                 :label="$t('common.email')"
                 variant="outlined"
                 density="compact"
-                hide-details
                 class="mt-4"
+                hide-details
               />
             </confirm-menu>
           </td>
@@ -137,8 +137,8 @@
             >
               <span style="white-space:nowrap">
                 <router-link
-                  class="text-primary"
                   :to="`/organization/${orga.id}`"
+                  class="text-primary"
                 >{{ orga.name }}</router-link>
                 <template v-if="orga.department"> / {{ orga.departmentName || orga.department }}</template>
                 ({{ orga.roleLabel || orga.role }})
@@ -198,8 +198,8 @@
                 v-if="!props.item.isAdmin"
                 :title="$t('pages.admin.users.transferTitle', {name: props.item.name})"
                 :alert="$t('pages.admin.users.transferText')"
-                yes-color="warning"
                 :disabled="!transferTarget"
+                yes-color="warning"
                 @update:model-value="(open: boolean) => { if (open) transferTarget = undefined }"
                 @confirm="transferUser.execute(props.item)"
               >
@@ -218,11 +218,11 @@
                   :items="transferSiteItems"
                   :label="$t('pages.admin.users.transferTargetSite')"
                   item-title="title"
-                  return-object
                   variant="outlined"
                   density="compact"
-                  hide-details
                   class="mt-4"
+                  return-object
+                  hide-details
                 />
               </confirm-menu>
             </td>
@@ -235,8 +235,8 @@
                   v-if="$uiConfig.asAdmin"
                   :title="$t('common.asAdmin')"
                   :aria-label="$t('common.asAdmin')"
-                  color="admin"
                   :icon="mdiAccountSwitch"
+                  color="admin"
                   variant="text"
                   @click="asAdmin(props.item)"
                 />
@@ -249,8 +249,8 @@
                     <v-btn
                       :title="$t('common.delete')"
                       :aria-label="$t('common.delete')"
-                      color="warning"
                       :icon="mdiDelete"
+                      color="warning"
                       variant="text"
                       v-bind="activatorProps"
                     />
@@ -266,8 +266,8 @@
                 <v-btn
                   :title="$t('common.asAdmin')"
                   :aria-label="$t('common.asAdmin')"
-                  color="admin"
                   :icon="mdiAccountSwitch"
+                  color="admin"
                   variant="text"
                   @click="asAdmin(props.item)"
                 />

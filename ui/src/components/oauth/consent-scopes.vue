@@ -14,8 +14,8 @@
         <v-icon
           :icon="scope.broad ? mdiShieldAlert : mdiCheck"
           :color="scope.broad ? 'warning' : 'success'"
-          size="small"
           :title="scope.broad ? $t('pages.oauthConsent.broadScope') : undefined"
+          size="small"
         />
       </template>
       <v-list-item-title style="white-space:normal;">

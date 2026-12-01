@@ -6,11 +6,11 @@
     <template #activator="{props}">
       <v-btn
         v-if="mode === 'icon'"
+        v-bind="props"
         :title="$t('common.createOrganization')"
         :aria-label="$t('common.createOrganization')"
-        color="primary"
-        v-bind="props"
         :icon="mdiPlus"
+        color="primary"
         size="small"
         class="mb-2 mx-2"
       />
@@ -41,24 +41,24 @@
         >
           <v-text-field
             v-model="editOrganization.name"
-            hide-details="auto"
-            class="mb-2"
             :label="$t('common.name')"
             :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
+            hide-details="auto"
+            class="mb-2"
             name="name"
-            required
             variant="outlined"
             density="compact"
             autocomplete="off"
+            required
           />
           <v-textarea
             v-model="editOrganization.description"
-            hide-details
             :label="$t('common.description')"
             name="description"
             variant="outlined"
             density="compact"
             autocomplete="off"
+            hide-details
           />
         </v-form>
       </v-card-text>

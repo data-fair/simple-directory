@@ -8,18 +8,18 @@
       <v-btn
         :title="$t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()})"
         :aria-label="$t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()})"
+        :icon="mdiPencil"
         size="small"
         color="primary"
         class="mx-2"
-        :icon="mdiPencil"
         v-bind="props"
       />
     </template>
 
     <v-card
       v-if="editDepartment"
-      data-iframe-height
       :width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()}) }}
@@ -31,24 +31,24 @@
         >
           <v-text-field
             v-model="editDepartment.id"
-            hide-details="auto"
-            class="mb-2"
             :label="$t('common.id')"
             :rules="[v => !!v || '', v => v && !!v.match(/^[ a-zA-Z0-9]*$/) || $t('pages.organization.departmentIdInvalid')]"
+            hide-details="auto"
+            class="mb-2"
             name="id"
-            required
             density="compact"
             variant="outlined"
+            required
           />
           <v-text-field
             v-model="editDepartment.name"
-            hide-details="auto"
             :label="$t('common.name')"
             :rules="[v => !!v || '']"
+            hide-details="auto"
             name="name"
-            required
             density="compact"
             variant="outlined"
+            required
           />
         </v-form>
       </v-card-text>
@@ -61,9 +61,9 @@
           {{ $t('common.confirmCancel') }}
         </v-btn>
         <v-btn
+          :disabled="patchOrganization.loading.value"
           color="primary"
           variant="flat"
-          :disabled="patchOrganization.loading.value"
           @click="confirmCreate.execute()"
         >
           {{ $t('common.confirmOk') }}

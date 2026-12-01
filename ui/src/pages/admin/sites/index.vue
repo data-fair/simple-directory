@@ -15,18 +15,18 @@
       :headers="headers"
       :items="sites.data.value?.results"
       :loading="sites.loading.value"
+      :items-per-page="10000"
       item-key="id"
       class="border-sm"
       density="compact"
       hide-default-footer
-      :items-per-page="10000"
     >
       <template #item="props">
         <tr>
           <td v-if="props.item.theme.logo">
             <img
-              style="max-height: 100%"
               :src="props.item.theme.logo.startsWith('/') ? `${protocol}//${props.item.host}${props.item.theme.logo}` : props.item.theme.logo"
+              style="max-height: 100%"
             >
           </td>
           <td
@@ -64,20 +64,20 @@
               :key="authProvider.type + ':' + authProvider.id"
               :color="authProvider.color as string"
               size="small"
-              rounded
               variant="flat"
               class="pl-0 pr-3 mr-2 mb-1 text-none text-white"
               style="cursor:default"
+              rounded
             >
               <v-avatar
-                size="28"
                 :style="`left:-1px;top:-1px;background-color: ${$vuetify.theme.current.colors.surface};`"
+                size="28"
                 class="elevation-1"
               >
                 <v-icon
                   v-if="authProvider.icon"
-                  size="25"
                   :color="authProvider.color as string"
+                  size="25"
                 >
                   {{ authProvider.icon }}
                 </v-icon>
@@ -94,9 +94,9 @@
             <v-btn
               :title="$t('common.editTitle', {name: props.item.host})"
               :aria-label="$t('common.editTitle', {name: props.item.host})"
-              variant="text"
               :to="`/admin/sites/${props.item._id}`"
               :icon="mdiPencil"
+              variant="text"
             />
             <confirm-menu
               yes-color="warning"
@@ -108,8 +108,8 @@
                   :aria-label="$t('common.delete')"
                   v-bind="activatorProps"
                   variant="text"
-                  icon
                   color="warning"
+                  icon
                 >
                   <v-icon :icon="mdiDelete" />
                 </v-btn>
@@ -118,8 +118,8 @@
             <v-btn
               :title="$t('pages.admin.sites.loginOnSite')"
               :aria-label="$t('pages.admin.sites.loginOnSite')"
-              variant="text"
               :icon="mdiLoginVariant"
+              variant="text"
               @click="siteRedirect(props.item)"
             />
             <v-menu v-if="allWarnings(props.item).length">
@@ -127,10 +127,10 @@
                 <v-btn
                   :title="$t('pages.admin.sites.colorWarnings')"
                   :aria-label="$t('pages.admin.sites.colorWarnings')"
+                  :icon="mdiThemeLightDark"
                   color="warning"
                   class="mx-2"
                   variant="text"
-                  :icon="mdiThemeLightDark"
                   v-bind="colorWarningsMenuProps"
                 />
               </template>

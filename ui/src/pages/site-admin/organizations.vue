@@ -17,11 +17,11 @@
       <v-text-field
         v-model="q"
         :label="$t('common.search')"
+        :append-inner-icon="mdiMagnify"
         name="search"
         variant="solo"
         density="comfortable"
         style="max-width:300px;"
-        :append-inner-icon="mdiMagnify"
         clearable
         @click:clear="validQ = ''"
         @click:append-inner="validQ = q"
@@ -38,20 +38,20 @@
       :items="organizations.data.value?.results"
       :items-length="organizations.data.value?.count || 0"
       :loading="organizations.loading.value"
-      class="border-sm"
-      density="compact"
-      item-key="id"
       :items-per-page-options="[10, 25, 100]"
       :multi-sort="false"
       :must-sort="true"
+      class="border-sm"
+      density="compact"
+      item-key="id"
     >
       <template #item="props">
         <tr>
           <td v-if="$uiConfig.avatars.orgs">
             <v-avatar
               :size="36"
-              class="ml-2"
               :image="$sdUrl + '/api/avatars/organization/' + props.item.id + '/avatar.png'"
+              class="ml-2"
             />
           </td>
           <td>{{ props.item.name }}</td>
@@ -78,8 +78,8 @@
                     <v-btn
                       :title="$t('common.delete')"
                       :aria-label="$t('common.delete')"
-                      color="warning"
                       :icon="mdiDelete"
+                      color="warning"
                       variant="text"
                       v-bind="activatorProps"
                     />

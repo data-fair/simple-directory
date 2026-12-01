@@ -7,16 +7,16 @@
       <v-btn
         :title="$t('pages.organization.editDepartment', {departmentLabel})"
         :aria-label="$t('pages.organization.editDepartment', {departmentLabel})"
-        variant="text"
         :icon="mdiPencil"
+        variant="text"
         v-bind="props"
       />
     </template>
 
     <v-card
       v-if="editDepartment"
-      data-iframe-height
       :width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.confirmEditDepartmentTitle', {name: department.name, departmentLabel}) }}
@@ -29,34 +29,34 @@
           :owner="{type: 'organization', id: orga.id, department: department.id}"
           :department-name="department.name"
           :disabled="$uiConfig.readonly"
-          hide-validate
           class="mb-4"
+          hide-validate
         />
 
         <v-text-field
           v-model="editDepartment.name"
-          hide-details="auto"
           :label="$t('common.name')"
           :rules="[v => !!v || '']"
+          hide-details="auto"
           name="name"
-          required
           density="compact"
           variant="outlined"
+          required
         />
       </v-card-text>
       <v-card-actions>
         <v-spacer />
         <v-btn
-          variant="text"
           :disabled="loading"
+          variant="text"
           @click="menu = false"
         >
           {{ $t('common.confirmCancel') }}
         </v-btn>
         <v-btn
+          :disabled="loading"
           color="primary"
           variant="flat"
-          :disabled="loading"
           @click="confirmEdit.execute()"
         >
           {{ $t('common.confirmOk') }}

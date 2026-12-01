@@ -6,18 +6,18 @@
     <template #activator="{props}">
       <v-btn
         :icon="mdiSend"
+        :title="$t('pages.organization.sendInvitationLink')"
+        :aria-label="$t('pages.organization.sendInvitationLink')"
         color="warning"
         variant="text"
         size="small"
-        :title="$t('pages.organization.sendInvitationLink')"
-        :aria-label="$t('pages.organization.sendInvitationLink')"
         v-bind="props"
       />
     </template>
     <v-card
       v-if="menu && !loadingRedirects"
-      data-iframe-height
       width="500px"
+      data-iframe-height
     >
       <v-card-title
         v-if="!link"
@@ -29,49 +29,49 @@
         <template v-if="!link">
           <v-text-field
             v-model="invitation.email"
-            hide-details
-            class="mb-2"
             :label="$t('pages.organization.inviteEmail')"
+            class="mb-2"
             name="email"
-            disabled
             variant="outlined"
             density="compact"
+            hide-details
+            disabled
           />
           <v-select
             v-model="invitation.role"
-            hide-details
-            class="mb-2"
             :items="roleItems"
             :label="$t('common.role')"
-            disabled
+            class="mb-2"
             variant="outlined"
             density="compact"
+            hide-details
+            disabled
           />
           <v-select
             v-if="invitation.departments?.length"
             v-model="invitation.departments"
-            hide-details
-            class="mb-2"
             :items="orga.departments"
             :label="orga.departmentLabel || $t('common.departments')"
+            class="mb-2"
             item-value="id"
             item-title="name"
-            disabled
             variant="outlined"
             density="compact"
+            hide-details
+            disabled
           />
           <v-select
             v-if="redirects && redirects.length > 1"
             v-model="invitationRedirect"
-            hide-details
             :label="$t('common.redirectSite')"
             :items="redirects"
             item-value="value"
             item-title="title"
             name="host"
-            disabled
             density="compact"
             variant="outlined"
+            hide-details
+            disabled
           />
         </template>
         <v-alert

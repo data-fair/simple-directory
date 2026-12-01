@@ -1,16 +1,16 @@
 <template>
   <v-container
     v-if="adminMode || nhis?.count"
-    fluid
     class="pa-0"
+    fluid
   >
     <v-row class="mt-3 mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiRobot"
           size="small"
           color="primary"
           style="top:-2px"
-          :icon="mdiRobot"
         />
         {{ $t('pages.organization.nhisTitle') }} <span v-if="nhis">({{ $n(nhis.count) }})</span>
         <add-nhi-menu
@@ -101,9 +101,9 @@
             {{ $t('pages.organization.nhiClientId') }} = {{ nhi.id }}
             <v-btn
               :title="$t('pages.organization.nhiClientId')"
+              :icon="mdiContentCopy"
               variant="text"
               density="compact"
-              :icon="mdiContentCopy"
               @click="copy(nhi.id)"
             />
           </v-list-item-subtitle>

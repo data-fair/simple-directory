@@ -9,8 +9,8 @@
         :title="$t('pages.organization.deletePartner')"
         :aria-label="$t('pages.organization.deletePartner')"
         variant="text"
-        icon
         color="warning"
+        icon
         v-bind="props"
       >
         <v-icon :icon="mdiDelete" />

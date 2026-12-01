@@ -10,8 +10,8 @@
       v-bind="btnProps"
     >
       <v-avatar
-        size="29"
         :style="`left:-1px;top:-1px;background-color: ${$vuetify.theme.current.colors.surface};`"
+        size="29"
         class="elevation-1"
       >
         <v-img
@@ -31,8 +31,8 @@
       v-bind="btnProps"
     >
       <v-avatar
-        size="29"
         :style="`left:-1px;top:-1px;background-color: ${$vuetify.theme.current.colors.surface};`"
+        size="29"
         class="elevation-1"
       >
         <v-img
@@ -42,10 +42,10 @@
         />
         <v-icon
           v-else
-          size="25"
           :alt="authProvider.title"
           :icon="authProvider.icon ?? mdiConnection"
           :color="authProvider.color"
+          size="25"
         />
       </v-avatar>
       &nbsp;{{ authProvider.title }}

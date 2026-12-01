@@ -11,8 +11,8 @@
       <v-btn
         :title="$t('pages.organization.deleteMember')"
         :aria-label="$t('pages.organization.deleteMember')"
-        variant="text"
         :icon="mdiDelete"
+        variant="text"
         density="compact"
         color="warning"
         v-bind="props"
