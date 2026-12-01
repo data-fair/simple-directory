@@ -791,8 +791,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ActionPayload, ShortenedInvitation } from '@sd/api/types'
-import { jwtDecode } from 'jwt-decode'
+import type { ActionPayload, ShortenedInvitation } from '@sd/api/types'
 import type { VForm } from 'vuetify/components'
 import type { PostUserReq } from '@sd/api/doc/users/post-req/index.ts'
 import type { PatchUserReq } from '@sd/api/doc/users/patch-req/index.ts'
@@ -800,6 +799,7 @@ import type { PostOrganizationReq } from '@sd/api/doc/organizations/post-req/ind
 import type { PostPasswordlessAuthReq } from '@sd/api/doc/auth/post-passwordless-req/index.ts'
 import type { PostPasswordAuthReq } from '@sd/api/doc/auth/post-password-req/index.ts'
 import type { PostActionAuthReq } from '@sd/api/doc/auth/post-action-req/index.ts'
+import { jwtDecode } from 'jwt-decode'
 import UiNotifAlert from '@data-fair/lib-vuetify/ui-notif-alert.vue'
 import LangSwitcher from '@data-fair/lib-vuetify/lang-switcher.vue'
 import debugModule from 'debug'

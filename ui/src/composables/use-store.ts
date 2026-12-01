@@ -1,6 +1,6 @@
 import type { User, PublicAuthProvider, Organization, SitePublic } from '../../../api/types/index.ts'
-import { SitePost } from '../../../api/doc/sites/post-req-body/index.ts'
-import { SitePatch } from '../../../api/doc/sites/patch-req-body/index.ts'
+import type { SitePost } from '../../../api/doc/sites/post-req-body/index.ts'
+import type { SitePatch } from '../../../api/doc/sites/patch-req-body/index.ts'
 
 function createStore () {
   const { sendUiNotif } = useUiNotif()

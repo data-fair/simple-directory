@@ -100,8 +100,8 @@
 
 <script setup lang="ts">
 import type { AccountKeys } from '@data-fair/lib-vue/session'
-import 'cropperjs'
 import type { CropperSelection } from 'cropperjs'
+import 'cropperjs'
 
 const { owner, disabled, hideValidate, departmentName } = defineProps({
   owner: { type: Object as () => AccountKeys, required: true },

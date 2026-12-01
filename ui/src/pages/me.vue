@@ -291,8 +291,8 @@
 </template>
 
 <script setup lang="ts">
-import { FetchError } from 'ofetch'
 import type { VForm } from 'vuetify/components'
+import { FetchError } from 'ofetch'
 
 const { user, keepalive } = useSession()
 const { dayjs, duration } = useLocaleDayjs()

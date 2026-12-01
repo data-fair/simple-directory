@@ -125,8 +125,8 @@
 </template>
 
 <script setup lang="ts">
-import { type OrganizationMembership } from '@data-fair/lib-vue/session'
-import { type Organization, type ShortenedPartnerInvitation } from '@sd/api/types'
+import type { OrganizationMembership } from '@data-fair/lib-vue/session'
+import type { Organization, ShortenedPartnerInvitation } from '@sd/api/types'
 import { jwtDecode } from 'jwt-decode'
 
 const reactiveSearchParams = useReactiveSearchParams()

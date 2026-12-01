@@ -73,7 +73,7 @@
 
 <script setup lang="ts">
 import type { VForm } from 'vuetify/components'
-import { Organization } from '@sd/api/types'
+import type { Organization } from '@sd/api/types'
 
 const i18n = useI18n()
 const { patchOrganization } = useStore()
