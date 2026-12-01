@@ -183,7 +183,7 @@ export class LdapStorage implements SdStorage {
   }
 
   async init () {
-    await this.checkConnection()
+    await this.withClient(async () => {})
     return this
   }
 
