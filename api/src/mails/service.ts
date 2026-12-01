@@ -11,6 +11,8 @@ import { getSiteByUrl, getSiteByHost, isMainSiteDoc } from '#services'
 import { getEffectiveMainSite } from '../sites/main-site.ts'
 import { mailLimiter } from '../utils/limiter.ts'
 import log from '@data-fair/lib-node/log.js'
+import { defaultLocale, messages as allMessages } from '#i18n'
+import { escapeAttr } from './escape.ts'
 
 export const events = new EventEmitter()
 
@@ -91,6 +93,7 @@ export const sendMailI18n = async (key: string, messages: any, to: string, param
     params.origin = linkUrl.origin
     params.path = linkUrl.pathname
   }
+  params.lang = Object.keys(allMessages).find(locale => allMessages[locale] === messages)
   await sendMail(to, { ...params, ...getI18NParams(key, messages, params) })
 }
 
@@ -121,9 +124,12 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
   if (mainSite) site = undefined
 
   const flatTheme: FlatTheme = flatten({ theme: config.theme })
+  let theme = config.theme
   let logo = config.theme.logo || defaultLogoUrl
   let from = config.mails.from
   let contact = config.contact
+  let siteTitle: string | undefined
+  let themedSite: typeof site
   // the main site keeps the main template in both cases — it *is* the main
   // site, only its colours and sender can change
   let template = params.htmlButton ? mainSiteTemplate : mainSiteNoButtonTemplate
@@ -131,28 +137,59 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
   if (mainSite) {
     const effectiveSite = await getEffectiveMainSite()
     Object.assign(flatTheme, flatten({ theme: effectiveSite.theme }))
+    theme = effectiveSite.theme
     logo = effectiveSite.theme.logo || logo
+    siteTitle = effectiveSite.title
     from = effectiveSite.mails?.from ?? from
     contact = effectiveSite.mails?.contact ?? contact
   } else {
     if (site?.mails?.from) {
       from = site.mails.from
       Object.assign(flatTheme, flatten({ theme: site.theme }))
+      theme = site.theme
       logo = site.theme.logo || logo
+      siteTitle = site.title
+      themedSite = site
       template = params.htmlButton ? genericTemplate : genericNoButtonTemplate
     }
     if (site?.mails?.contact) contact = site.mails.contact
   }
+  // text-primary is optional in a theme, primary stands in for it
+  flatTheme['theme.colors.text-primary'] = theme.colors['text-primary'] || theme.colors.primary
 
   // a mail without caption (the contact form for instance) does not need the divider that announces it
-  // ponytail: matches the divider + caption block shape of the bundled and documented custom templates only
-  if (!params.htmlCaption) template = template.replace(/<mj-divider[^>]*>\s*<\/mj-divider>\s*<mj-text[^>]*>\s*\{htmlCaption\}\s*<\/mj-text>/, '')
+  // ponytail: matches the caption block, with the divider before it in custom templates, of the bundled and documented templates only
+  if (!params.htmlCaption) template = template.replace(/(<mj-divider[^>]*>\s*<\/mj-divider>\s*)?<mj-text[^>]*>\s*\{htmlCaption\}\s*<\/mj-text>/, '')
+
+  // a mail client has no base url: the theme's root-relative urls (logo, fonts) are resolved on the site that owns the theme
+  const siteUrl = new URL(config.publicUrl)
+  if (themedSite) siteUrl.host = themedSite.host
+  const sitePrefix = siteUrl.origin + (themedSite?.path ?? '')
+  const absolute = (url: string) => url.replace(/^\/(?!\/)/, siteUrl.origin + '/')
+
+  const bodyFontFamily = theme.bodyFontFamily || config.theme.bodyFontFamily
+  let fontCss = ''
+  const bodyFontFamilyCss = theme.bodyFontFamilyCss ?? config.theme.bodyFontFamilyCss
+  if (bodyFontFamilyCss) {
+    const css = microTemplate(bodyFontFamilyCss, { SITE_PATH: sitePrefix })
+      .replace(/url\((['"]?)\/(?!\/)/g, (_, quote) => `url(${quote}${siteUrl.origin}/`)
+    // only some clients (Apple Mail, Thunderbird) load web fonts, Outlook falls back to Times New Roman on an unknown face
+    fontCss = `<!--[if !mso]><!--><style>${css}</style><!--<![endif]-->`
+  }
 
   const tmplParams: SendMailTmplParams = {
     ...params,
     ...flatTheme,
     contact,
-    logo,
+    logo: absolute(logo),
+    lang: params.lang ?? defaultLocale,
+    title: escapeAttr(params.subject ?? ''),
+    preview: escapeAttr((params.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 140)),
+    logoAlt: escapeAttr(siteTitle ?? siteUrl.host),
+    siteHost: escapeAttr(siteUrl.host),
+    siteOrigin: sitePrefix,
+    fontFamily: [bodyFontFamily && `'${bodyFontFamily.replace(/['"<>]/g, '')}'`, 'Helvetica', 'Arial', 'sans-serif'].filter(Boolean).join(', '),
+    fontCss,
     ...config.mails.extraParams // override with extra params from config, default to {}
   }
 

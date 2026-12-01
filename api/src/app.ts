@@ -147,6 +147,12 @@ if (process.env.NODE_ENV !== 'test') {
     if (isConsentPage(req.path)) res.setHeader('X-Frame-Options', 'DENY')
     next()
   })
+  // the theme's font faces are also loaded by the mails, so by webmails of any origin
+  app.use('/fonts/', (req, res, next) => {
+    res.setHeader('Access-Control-Allow-Origin', '*')
+    res.setHeader('Cross-Origin-Resource-Policy', 'cross-origin')
+    next()
+  })
   app.use(await createSpaMiddleware(resolve(import.meta.dirname, '../../ui/dist'), uiConfig, {
     csp: { nonce: true, header: (req) => isConsentPage(req.path) ? consentCSPDirectives : true },
     getSiteExtraParams

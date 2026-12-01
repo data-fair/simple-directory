@@ -1,30 +1,68 @@
-<mjml>
+<mjml lang="{lang}">
   <mj-head>
+    <mj-title>{title}</mj-title>
+    <mj-preview>{preview}</mj-preview>
+    <mj-attributes>
+      <mj-all font-family="{fontFamily}"></mj-all>
+      <mj-text color="{theme.colors.on-background}" font-size="14px" line-height="21px"></mj-text>
+      <mj-class name="card" color="{theme.colors.on-surface}" padding-left="32px" padding-right="32px"></mj-class>
+    </mj-attributes>
+    <mj-raw>
+      <meta name="color-scheme" content="light">
+      <meta name="supported-color-schemes" content="light">
+      <!--[if mso]><style>body, table, td, div, p, a, span { font-family: Helvetica, Arial, sans-serif !important; }</style><![endif]-->
+      {fontCss}
+    </mj-raw>
+    <mj-style inline="inline">
+      a {
+        color: {theme.colors.text-primary};
+      }
+    </mj-style>
     <mj-style>
       .raw-link div {
         word-break: break-all !important;
       }
     </mj-style>
   </mj-head>
-  <mj-body>
-    <mj-section>
+  <mj-body background-color="{theme.colors.background}">
+    <!-- Header: the logo, it usually carries the site name -->
+    <mj-section padding="32px 0 24px">
       <mj-column>
-        <mj-image width="100px" src="{logo}"></mj-image>
-        <mj-text font-size="14px" font-weight="500" line-height="21px" color="#212121" font-family="helvetica" padding-top="16px" padding-bottom="32px">
-          {htmlMsg}
+        <mj-text align="center" padding="0">
+          <img src="{logo}" alt="{logoAlt}" height="56" style="display:inline-block;height:56px;width:auto;max-width:240px;border:0;">
         </mj-text>
-        <mj-button background-color="{theme.colors.primary}" color="#fff" href="{link}" border-radius="4px">
-          {htmlButton}
-        </mj-button>
-        <mj-text font-size="14px" font-weight="500" line-height="21px" color="#212121" font-family="helvetica" padding-top="25px">
-          {htmlAlternativeLink}
-        </mj-text>
-        <mj-text font-size="10px" font-weight="400" line-height="14px" color="#424242" font-family="helvetica" padding-top="0px" padding-bottom="32px" css-class="raw-link">
-          {link}
-        </mj-text>
-        <mj-divider border-width="1px" border-color="#757575" padding="0px 25px"></mj-divider>
-        <mj-text font-size="12px" font-weight="400" line-height="18px" color="#424242" font-family="helvetica" padding-top="32px">
+      </mj-column>
+    </mj-section>
+    <!-- Card -->
+    <mj-wrapper background-color="{theme.colors.surface}" border-top="4px solid {theme.colors.primary}" border-radius="8px" padding="24px 0">
+      <mj-section padding="0">
+        <mj-column>
+          <mj-text mj-class="card" font-size="20px" font-weight="700" line-height="26px" padding-top="8px" padding-bottom="8px">
+            {title}
+          </mj-text>
+          <mj-text mj-class="card" font-size="15px" line-height="24px" padding-bottom="24px">
+            {htmlMsg}
+          </mj-text>
+          <mj-button background-color="{theme.colors.primary}" color="{theme.colors.on-primary}" href="{link}" font-size="15px" font-weight="700" border-radius="6px" inner-padding="12px 28px">
+            {htmlButton}
+          </mj-button>
+          <mj-text mj-class="card" font-size="13px" line-height="20px" padding-top="24px">
+            {htmlAlternativeLink}
+          </mj-text>
+          <mj-text mj-class="card" font-size="11px" line-height="16px" padding-top="0px" css-class="raw-link">
+            {link}
+          </mj-text>
+        </mj-column>
+      </mj-section>
+    </mj-wrapper>
+    <!-- Footer -->
+    <mj-section padding="24px 0 32px">
+      <mj-column>
+        <mj-text align="center" font-size="13px" line-height="20px" padding-left="32px" padding-right="32px">
           {htmlCaption}
+        </mj-text>
+        <mj-text align="center" font-size="14px" font-weight="700" padding-top="16px">
+          <a href="{siteOrigin}">{siteHost}</a>
         </mj-text>
       </mj-column>
     </mj-section>

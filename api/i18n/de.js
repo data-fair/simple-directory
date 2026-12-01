@@ -526,129 +526,125 @@ Mögliche Werte: 'anonymous', 'authenticated' oder 'admin'.`,
     creation: {
       subject: 'Willkommen bei {host}',
       text: `
-Über {host} wurde die Erstellung eines Kontos beantragt. Um das Konto zu aktivieren, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 15 Minuten lang gültig.
+Über {host} wurde die Erstellung eines Kontos beantragt. Um das Konto zu aktivieren, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers. Er ist 15 Minuten lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder kein Konto auf {host} beantragt haben, kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: 'Über <a href="{origin}">{host}</a> wurde die Erstellung eines Kontos beantragt. Um das Konto zu aktivieren, klicken Sie auf die Schaltfläche unten. Der Link ist 15 Minuten lang gültig.',
       htmlButton: 'Kontoerstellung bestätigen',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder kein Konto auf <a href="{origin}">{host}</a> beantragt haben, kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     login: {
       subject: 'Anmeldung bei {host}',
       text: `
-Über {host} wurde eine Anmeldung angefordert. Um sie zu bestätigen, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 15 Minuten lang gültig.
+Über {host} wurde eine Anmeldung angefordert. Um sie zu bestätigen, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers. Er ist 15 Minuten lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder diese Anmeldung bei {host} nicht angefordert haben, kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: 'Über <a href="{origin}">{host}</a> wurde eine Anmeldung angefordert. Um sie zu bestätigen, klicken Sie auf die Schaltfläche unten. Der Link ist 15 Minuten lang gültig.',
-      htmlButton: 'Bei {host} anmelden',
+      htmlButton: 'Anmelden',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder diese Anmeldung bei <a href="{origin}">{host}</a> nicht angefordert haben, kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     noCreation: {
-      subject: 'Authentifizierung bei {host} fehlgeschlagen',
+      subject: 'Anmeldung bei {host} fehlgeschlagen',
       text: `
 Über {host} wurde eine Anmeldung angefordert, aber abgelehnt, da diese E-Mail-Adresse unbekannt ist oder noch nicht bestätigt wurde.
 
-Kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: 'Über <a href="{origin}">{host}</a> wurde eine Anmeldung angefordert, aber abgelehnt, da diese E-Mail-Adresse unbekannt ist oder noch nicht bestätigt wurde.',
-      htmlCaption: 'Kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     conflict: {
       subject: 'Kontoerstellung auf {host} fehlgeschlagen',
       text: `
 Über {host} wurde die Erstellung eines Kontos beantragt, aber abgelehnt, da diese E-Mail-Adresse bereits mit einem Konto verknüpft ist.
 
-Kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: 'Über <a href="{origin}">{host}</a> wurde die Erstellung eines Kontos beantragt, aber abgelehnt, da diese E-Mail-Adresse bereits mit einem Konto verknüpft ist.',
-      htmlCaption: 'Kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     invitation: {
       subject: 'Treten Sie der Organisation {organization} auf {host} bei',
       text: `
-Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr beizutreten. Um diese Einladung anzunehmen, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 10 Tage lang gültig.
+Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr beizutreten. Um diese Einladung anzunehmen, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers. Er ist 10 Tage lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: `
 Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr beizutreten. Um diese Einladung anzunehmen, klicken Sie auf die Schaltfläche unten. Der Link ist 10 Tage lang gültig.
       `,
       htmlButton: 'Einladung annehmen',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     invitationSecondary: {
       subject: 'Treten Sie der Organisation {organization} auf {host} bei',
       text: `
-Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr auf {host} beizutreten, um auf {secondaryHost} zuzugreifen. Um diese Einladung anzunehmen, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 10 Tage lang gültig.
+Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr auf {host} beizutreten, um auf {secondaryHost} zuzugreifen. Um diese Einladung anzunehmen, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers. Er ist 10 Tage lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
       htmlMsg: `
 Ein Administrator der Organisation {organization} hat Sie eingeladen, ihr auf {host} beizutreten, um auf <b>{secondaryHost}</b> zuzugreifen. Um diese Einladung anzunehmen, klicken Sie auf die Schaltfläche unten. Der Link ist 10 Tage lang gültig.
       `,
       htmlButton: 'Einladung annehmen',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     partnerInvitation: {
-      subject: 'Die Organisation {organization} auf {host} möchte {partner} als Partner hinzufügen',
+      subject: '{organization} möchte {partner} auf {host} als Partner hinzufügen',
       text: `
-Ein Administrator der Organisation {organization} lädt Sie als Kontaktperson der Organisation {partner} ein, ihr auf {host} beizutreten. Um diese Einladung anzunehmen, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 10 Tage lang gültig.
+Die Organisation {organization} möchte {partner} auf {host} zu ihren Partnerorganisationen hinzufügen. Sie erhalten diese Nachricht als Kontaktperson von {partner}. Um diese Partnerschaft anzunehmen, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers: Sie können dann die Organisation auswählen oder erstellen, die {partner} vertritt. Er ist 10 Tage lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns bitte unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
-      htmlMsg: `
-Ein Administrator der Organisation {organization} lädt Sie als Kontaktperson der Organisation {partner} ein, ihr auf {host} beizutreten. Um diese Einladung anzunehmen, klicken Sie auf die Schaltfläche unten. Der Link ist 10 Tage lang gültig.
-      `,
-      htmlButton: 'Einladung annehmen',
+      htmlMsg: 'Die Organisation {organization} möchte {partner} auf {host} zu ihren Partnerorganisationen hinzufügen. Sie erhalten diese Nachricht als Kontaktperson von {partner}. Um diese Partnerschaft anzunehmen, klicken Sie auf die Schaltfläche unten: Sie können dann die Organisation auswählen oder erstellen, die {partner} vertritt. Der Link ist 10 Tage lang gültig.',
+      htmlButton: 'Partnerschaft annehmen',
       htmlAlternativeLink: 'Wenn die Schaltfläche oben nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder diese Einladung verdächtig finden, kontaktieren Sie uns bitte unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     action: {
-      subject: 'Aktion für Ihr Konto auf {host} ausführen',
+      subject: 'Passwort für {host} zurücksetzen',
       text: `
-Für diese Adresse wurde eine Aktion ausgelöst, die eine Bestätigung per E-Mail erfordert. Um diese Aktion zu bestätigen, kopieren Sie die folgende URL in die Adressleiste Ihres Browsers. Diese URL ist 15 Minuten lang gültig.
+Für Ihr Konto auf {host} wurde das Zurücksetzen des Passworts angefordert. Um ein neues Passwort zu wählen, kopieren Sie den folgenden Link in die Adressleiste Ihres Browsers. Er ist 15 Minuten lang gültig.
 
 {link}
 
-Wenn Sie ein Problem mit Ihrem Konto haben oder diese Nachricht verdächtig finden, kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie dies nicht angefordert haben, ignorieren Sie diese Nachricht: Ihr Passwort bleibt unverändert. Bei Problemen kontaktieren Sie uns unter {contact}.
       `,
-      htmlMsg: `
-Für diese Adresse wurde eine Aktion ausgelöst, die eine Bestätigung per E-Mail erfordert. Um diese Aktion zu bestätigen, klicken Sie auf die Schaltfläche unten. Der Link ist 15 Minuten lang gültig.
-      `,
-      htmlButton: 'Bestätigen',
+      htmlMsg: 'Für Ihr Konto auf <a href="{origin}">{host}</a> wurde das Zurücksetzen des Passworts angefordert. Um ein neues Passwort zu wählen, klicken Sie auf die Schaltfläche unten. Der Link ist 15 Minuten lang gültig.',
+      htmlButton: 'Neues Passwort wählen',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Wenn Sie ein Problem mit Ihrem Konto haben oder diese Nachricht verdächtig finden, kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Wenn Sie dies nicht angefordert haben, ignorieren Sie diese Nachricht: Ihr Passwort bleibt unverändert. Bei Problemen kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.'
     },
     plannedDeletion: {
       subject: 'Geplante Löschung Ihres Kontos auf {host}',
       text: `
-Der Benutzer {user} und alle zugehörigen Daten werden am {plannedDeletion} endgültig gelöscht. {cause}
+Ihr Konto {user} und alle zugehörigen Daten werden am {plannedDeletion} endgültig gelöscht{cause}. Um es zu behalten, melden Sie sich einfach vor diesem Datum über diesen Link an:
 
-Um die Löschung abzubrechen, können Sie sich über diesen Link anmelden: {link}.
+{link}
 
-Kontaktieren Sie uns gerne unter {contact}.
+Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter {contact}.
       `,
-      htmlMsg: 'Der Benutzer {user} und alle zugehörigen Daten werden am {plannedDeletion} endgültig gelöscht. {cause}',
-      htmlButton: 'Anmelden, um die Löschung abzubrechen',
+      htmlMsg: 'Ihr Konto {user} und alle zugehörigen Daten werden am {plannedDeletion} endgültig gelöscht{cause}. Um es zu behalten, melden Sie sich einfach vor diesem Datum an.',
+      htmlButton: 'Anmelden, um mein Konto zu behalten',
       htmlAlternativeLink: 'Wenn die Schaltfläche nicht funktioniert, können Sie diesen Link in die Adressleiste Ihres Browsers kopieren:',
-      htmlCaption: 'Kontaktieren Sie uns gerne unter <a href="mailto:{contact}">{contact}</a>.',
-      causeInactivity: 'Dieser Vorgang wurde automatisch ausgelöst, weil dieses Konto seit dem {date} inaktiv ist.'
+      htmlCaption: 'Wenn Sie diese Nachricht nicht veranlasst haben oder ein Problem auftritt, kontaktieren Sie uns unter <a href="mailto:{contact}">{contact}</a>.',
+      causeInactivity: ', da es seit dem {date} inaktiv ist'
     }
   },
   notifications: {
