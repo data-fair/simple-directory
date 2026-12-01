@@ -526,129 +526,125 @@ Pode ser 'anonymous', 'authenticated' ou 'admin'.`,
     creation: {
       subject: 'Boas-vindas a {host}',
       text: `
-Uma solicitação de criação de conta foi feita a partir de {host} para este endereço de e-mail. Para ativar a conta, copie o URL abaixo em um navegador. Este URL é válido por 15 minutos.
+Uma solicitação de criação de conta foi feita a partir de {host} para este endereço de e-mail. Para ativar a conta, copie o link abaixo no seu navegador. Ele é válido por 15 minutos.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se não solicitou a criação de uma conta em {host}, entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: 'Uma solicitação de criação de conta foi feita a partir de <a href="{origin}">{host}</a> para este endereço de e-mail. Para confirmá-la, clique no botão abaixo. O link é válido por 15 minutos.',
       htmlButton: 'Confirmar a criação da conta',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se não solicitou a criação de uma conta em <a href="{origin}">{host}</a>, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     login: {
       subject: 'Login em {host}',
       text: `
-Uma solicitação de login foi feita a partir de {host}. Para confirmá-la, copie o URL abaixo em um navegador. Este URL é válido por 15 minutos.
+Uma solicitação de login foi feita a partir de {host}. Para confirmá-la, copie o link abaixo no seu navegador. Ele é válido por 15 minutos.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se não solicitou o login em {host}, entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: 'Uma solicitação de login foi feita a partir de <a href="{origin}">{host}</a>. Para confirmá-la, clique no botão abaixo. O link é válido por 15 minutos.',
-      htmlButton: 'Entrar em {host}',
+      htmlButton: 'Entrar',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se não solicitou o login em <a href="{origin}">{host}</a>, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     noCreation: {
-      subject: 'Falha de autenticação em {host}',
+      subject: 'Falha de login em {host}',
       text: `
 Uma solicitação de login foi feita a partir de {host}, mas foi recusada porque este endereço de e-mail é desconhecido ou não foi validado.
 
-Entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: 'Uma solicitação de login foi feita a partir de <a href="{origin}">{host}</a>, mas foi recusada porque este endereço de e-mail é desconhecido ou não foi validado.',
-      htmlCaption: 'Entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     conflict: {
       subject: 'Falha na criação de conta em {host}',
       text: `
 Uma solicitação de criação de conta foi feita a partir de {host}, mas foi recusada porque este endereço de e-mail já está associado a uma conta.
 
-Entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: 'Uma solicitação de criação de conta foi feita a partir de <a href="{origin}">{host}</a>, mas foi recusada porque este endereço de e-mail já está associado a uma conta.',
-      htmlCaption: 'Entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     invitation: {
       subject: 'Participe da organização {organization} em {host}',
       text: `
-Um administrador da organização {organization} convidou você para participar dela. Para aceitar este convite, copie o URL abaixo em um navegador. Este URL é válido por 10 dias.
+Um administrador da organização {organization} convidou você para participar dela. Para aceitar este convite, copie o link abaixo no seu navegador. Ele é válido por 10 dias.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: `
 Um administrador da organização {organization} convidou você para participar dela. Para aceitar este convite, clique no botão abaixo. O link é válido por 10 dias.
       `,
       htmlButton: 'Aceitar o convite',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     invitationSecondary: {
       subject: 'Participe da organização {organization} em {host}',
       text: `
-Um administrador da organização {organization} convidou você para participar dela em {host} para acessar {secondaryHost}. Para aceitar este convite, copie o URL abaixo em um navegador. Este URL é válido por 10 dias.
+Um administrador da organização {organization} convidou você para participar dela em {host} para acessar {secondaryHost}. Para aceitar este convite, copie o link abaixo no seu navegador. Ele é válido por 10 dias.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
       htmlMsg: `
 Um administrador da organização {organization} convidou você para participar dela em {host} para acessar <b>{secondaryHost}</b>. Para aceitar este convite, clique no botão abaixo. O link é válido por 10 dias.
       `,
       htmlButton: 'Aceitar o convite',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     partnerInvitation: {
-      subject: 'A organização {organization} em {host} quer adicionar {partner} como parceiro',
+      subject: '{organization} deseja adicionar {partner} aos seus parceiros em {host}',
       text: `
-Um administrador da organização {organization} convida você, como contato da organização {partner}, a se juntar a ela em {host}. Para aceitar este convite, copie o URL abaixo em um navegador. Este URL é válido por 10 dias.
+A organização {organization} deseja adicionar {partner} às suas organizações parceiras em {host}. Você recebe esta mensagem como contato de {partner}. Para aceitar esta parceria, copie o link abaixo no seu navegador: você poderá escolher ou criar a organização que representa {partner}. Ele é válido por 10 dias.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
-      htmlMsg: `
-Um administrador da organização {organization} convida você, como contato da organização {partner}, a se juntar a ela em {host}. Para aceitar este convite, clique no botão abaixo. O link é válido por 10 dias.
-      `,
-      htmlButton: 'Aceitar o convite',
+      htmlMsg: 'A organização {organization} deseja adicionar {partner} às suas organizações parceiras em {host}. Você recebe esta mensagem como contato de {partner}. Para aceitar esta parceria, clique no botão abaixo: você poderá escolher ou criar a organização que representa {partner}. O link é válido por 10 dias.',
+      htmlButton: 'Aceitar a parceria',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se achar este convite suspeito, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     action: {
-      subject: 'Realize uma ação na sua conta em {host}',
+      subject: 'Redefinição da sua senha em {host}',
       text: `
-Uma ação que exige confirmação por e-mail foi solicitada para este endereço. Para validar essa ação, copie o URL abaixo em um navegador. Este URL é válido por 15 minutos.
+Foi solicitada a redefinição da senha da sua conta em {host}. Para escolher uma nova senha, copie o link abaixo no seu navegador. Ele é válido por 15 minutos.
 
 {link}
 
-Se você tiver algum problema com sua conta ou se achar esta mensagem suspeita, entre em contato conosco pelo endereço {contact}.
+Se você não fez esta solicitação, ignore esta mensagem: sua senha não muda. Em caso de problema, entre em contato conosco em {contact}.
       `,
-      htmlMsg: `
-Uma ação que exige confirmação por e-mail foi solicitada para este endereço. Para validar essa ação, clique no botão abaixo. O link é válido por 15 minutos.
-      `,
-      htmlButton: 'Validar',
+      htmlMsg: 'Foi solicitada a redefinição da senha da sua conta em <a href="{origin}">{host}</a>. Para escolher uma nova senha, clique no botão abaixo. O link é válido por 15 minutos.',
+      htmlButton: 'Escolher uma nova senha',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Se você tiver algum problema com sua conta ou se achar esta mensagem suspeita, entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se você não fez esta solicitação, ignore esta mensagem: sua senha não muda. Em caso de problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.'
     },
     plannedDeletion: {
       subject: 'Exclusão de conta programada em {host}',
       text: `
-O usuário {user} e todos os dados associados a ele serão excluídos definitivamente em {plannedDeletion}. {cause}
+Sua conta {user} e todos os seus dados serão excluídos definitivamente em {plannedDeletion}{cause}. Para mantê-la, basta entrar antes dessa data com este link:
 
-Para cancelar a exclusão, você pode entrar com este link: {link}.
+{link}
 
-Entre em contato conosco pelo endereço {contact}.
+Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em {contact}.
       `,
-      htmlMsg: 'O usuário {user} e todos os dados associados a ele serão excluídos definitivamente em {plannedDeletion}. {cause}',
-      htmlButton: 'Entrar para cancelar a exclusão',
+      htmlMsg: 'Sua conta {user} e todos os seus dados serão excluídos definitivamente em {plannedDeletion}{cause}. Para mantê-la, basta entrar antes dessa data.',
+      htmlButton: 'Entrar para manter minha conta',
       htmlAlternativeLink: 'Se o botão acima não funcionar, você pode copiar este link na barra de endereço do seu navegador:',
-      htmlCaption: 'Entre em contato conosco pelo endereço <a href="mailto:{contact}">{contact}</a>.',
-      causeInactivity: 'Esta operação foi acionada automaticamente porque esta conta está inativa desde {date}.'
+      htmlCaption: 'Se você não originou esta mensagem ou tiver algum problema, entre em contato conosco em <a href="mailto:{contact}">{contact}</a>.',
+      causeInactivity: ', pois está inativa desde {date}'
     }
   },
   notifications: {

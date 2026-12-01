@@ -526,129 +526,125 @@ Can be 'anonymous', 'authenticated' or 'admin'.`,
     creation: {
       subject: 'Welcome to {host}',
       text: `
-An account creation request was made from {host}. To activate the account, you must copy the URL below into the address bar of your Web browser. This URL is valid for 15 minutes.
+An account creation request was made from {host}. To activate the account, copy the link below into the address bar of your browser. It is valid for 15 minutes.
 
 {link}
 
-If you encounter a problem with your account or if you didn't request an account on {host}, feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: 'An account creation request was made from <a href="{origin}">{host}</a>. To activate the account, click the button below. This link is valid for 15 minutes.',
       htmlButton: 'Validate the account creation',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'If you encounter a problem with your account or if you didn\'t request an account on <a href="{origin}">{host}</a>, feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     login: {
       subject: 'Log in to {host}',
       text: `
-A login request was made from {host}. To confirm, copy the URL below into the address bar of your Web browser. This URL is valid for 15 minutes.
+A login request was made from {host}. To confirm, copy the link below into the address bar of your browser. It is valid for 15 minutes.
 
 {link}
 
-If you encounter a problem with your account or if you didn't submit this login request to {host}, feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: 'A login request was made from <a href="{origin}">{host}</a>. To confirm, click the button below. This link is valid for 15 minutes.',
-      htmlButton: 'Log in to {host}',
+      htmlButton: 'Log in',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'If you encounter a problem with your account or if you didn\'t submit this login request to <a href="{origin}">{host}</a>, feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     noCreation: {
-      subject: 'Authentication failure on {host}',
+      subject: 'Login failed on {host}',
       text: `
 A login request was made from {host}, but it was rejected as this email address is unknown or has not been validated.
 
-Feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: 'A login request was made from <a href="{origin}">{host}</a>, but it was rejected as this email address is unknown or has not been validated.',
-      htmlCaption: 'Feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     conflict: {
       subject: 'Account creation failed on {host}',
       text: `
 An account creation request was made from {host}, but it was rejected as this email address is already associated with an account.
 
-Feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: 'An account creation request was made from <a href="{origin}">{host}</a>, but it was rejected as this email address is already associated with an account.',
-      htmlCaption: 'Feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     invitation: {
       subject: 'Join the organization {organization} on {host}',
       text: `
-An administrator from the organization {organization} invited you to join it. To accept this invitation, copy the URL below into the address bar of your Web browser. This URL is valid for 10 days.
+An administrator from the organization {organization} invited you to join it. To accept this invitation, copy the link below into the address bar of your browser. It is valid for 10 days.
 
 {link}
 
-If you encounter a problem with your account or if you find this invitation suspicious, feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: `
       An administrator from the organization {organization} invited you to join it. To accept this invitation, click the button below. The link is valid for 10 days.
       `,
       htmlButton: 'Accept the invitation',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'If you encounter a problem with your account or if you find this invitation suspicious, feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     invitationSecondary: {
       subject: 'Join the organization {organization} on {host}',
       text: `
-An administrator from the organization {organization} invited you to join it on {host} to access {secondaryHost}. To accept this invitation, copy the URL below into the address bar of your Web browser. This URL is valid for 10 days.
+An administrator from the organization {organization} invited you to join it on {host} to access {secondaryHost}. To accept this invitation, copy the link below into the address bar of your browser. It is valid for 10 days.
 
 {link}
 
-If you encounter a problem with your account or if you find this invitation suspicious, feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
       htmlMsg: `
       An administrator from the organization {organization} invited you to join it on {host} to access <b>{secondaryHost}</b>. To accept this invitation, click the button below. The link is valid for 10 days.
       `,
       htmlButton: 'Accept the invitation',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'If you encounter a problem with your account or if you find this invitation suspicious, feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     partnerInvitation: {
-      subject: 'The organization {organization} on {host} wants to add {partner} as a partner',
+      subject: '{organization} wants to add {partner} to its partners on {host}',
       text: `
-An administrator from the organization {organization} invites you as a contact for the organization {partner} to join it on {host}. To accept this invitation, copy the URL below into your browser. This URL is valid for 10 days.
+The organization {organization} wants to add {partner} to its partner organizations on {host}. You receive this message as the contact of {partner}. To accept this partnership, copy the link below into your browser: you will be able to choose or create the organization that represents {partner}. It is valid for 10 days.
 
 {link}
 
-If you encounter a problem with your account or find this invitation suspicious, please contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
-      htmlMsg: `
-An administrator from the organization {organization} invites you as a contact for the organization {partner} to join it on {host}. To accept this invitation, click the button below. The link is valid for 10 days.
-      `,
-      htmlButton: 'Accept the invitation',
+      htmlMsg: 'The organization {organization} wants to add {partner} to its partner organizations on {host}. You receive this message as the contact of {partner}. To accept this partnership, click the button below: you will be able to choose or create the organization that represents {partner}. The link is valid for 10 days.',
+      htmlButton: 'Accept the partnership',
       htmlAlternativeLink: 'If the button above doesn\'t work, you can copy this link into your browser\'s address bar:',
-      htmlCaption: 'If you encounter a problem with your account or find this invitation suspicious, please contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     action: {
-      subject: 'Perform an action on your account on {host}',
+      subject: 'Reset your password on {host}',
       text: `
-An action requiring confirmation by email was triggered on this address. To confirm this action, copy the URL below into your browser. This URL is valid for 15 minutes.
+A password reset was requested for your account on {host}. To choose a new password, copy the link below into your browser. It is valid for 15 minutes.
 
 {link}
 
-If you encounter a problem with your account or if you find this message suspicious, feel free to contact us at {contact}.
+If you did not request this, ignore this message: your password does not change. If you have any problem, contact us at {contact}.
       `,
-      htmlMsg: `
-An action requiring confirmation by email was triggered on this address. To confirm this action, click the button below. The link is valid for 15 minutes.
-      `,
-      htmlButton: 'Confirm',
+      htmlMsg: 'A password reset was requested for your account on <a href="{origin}">{host}</a>. To choose a new password, click the button below. The link is valid for 15 minutes.',
+      htmlButton: 'Choose a new password',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'If you encounter a problem with your account or if you find this message suspicious, feel free to contact us at <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'If you did not request this, ignore this message: your password does not change. If you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.'
     },
     plannedDeletion: {
       subject: 'Account deletion scheduled on {host}',
       text: `
-The user {user} and all their related data will be deleted on {plannedDeletion}. {cause}
+Your account {user} and all its data will be permanently deleted on {plannedDeletion}{cause}. To keep it, simply log in before that date with this link:
 
-To cancel the deletion, you can log in with this link: {link}.
+{link}
 
-Feel free to contact us at {contact}.
+If you did not initiate this message or if you have any problem, contact us at {contact}.
       `,
-      htmlMsg: 'The user {user} and all their related data will be deleted on {plannedDeletion}. {cause}',
-      htmlButton: 'Log in to cancel the deletion',
+      htmlMsg: 'Your account {user} and all its data will be permanently deleted on {plannedDeletion}{cause}. To keep it, simply log in before that date.',
+      htmlButton: 'Log in to keep my account',
       htmlAlternativeLink: 'If the button doesn\'t work, you can copy/paste this link into the address bar of your browser:',
-      htmlCaption: 'Feel free to contact us at <a href="mailto:{contact}">{contact}</a>.',
-      causeInactivity: 'This operation was automatically triggered because this account has been inactive since {date}.'
+      htmlCaption: 'If you did not initiate this message or if you have any problem, contact us at <a href="mailto:{contact}">{contact}</a>.',
+      causeInactivity: ', as it has been inactive since {date}'
     }
   },
   notifications: {

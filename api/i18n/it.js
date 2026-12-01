@@ -526,129 +526,125 @@ Può valere 'anonymous', 'authenticated' o 'admin'.`,
     creation: {
       subject: 'Benvenuto su {host}',
       text: `
-È stata effettuata da {host} una richiesta di creazione di un account per questo indirizzo e-mail. Per attivare l'account, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 15 minuti.
+È stata effettuata da {host} una richiesta di creazione di un account per questo indirizzo e-mail. Per attivare l'account, copi il link qui sotto nella barra degli indirizzi del suo browser. Il link è valido per 15 minuti.
 
 {link}
 
-Se riscontra un problema con il suo account o se non ha richiesto la creazione di un account su {host}, non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: 'È stata effettuata da <a href="{origin}">{host}</a> una richiesta di creazione di un account per questo indirizzo e-mail. Per confermarla, faccia clic sul pulsante qui sotto. Il link è valido per 15 minuti.',
       htmlButton: 'Confermare la creazione dell\'account',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se non ha richiesto la creazione di un account su <a href="{origin}">{host}</a>, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     login: {
       subject: 'Accesso a {host}',
       text: `
-È stata effettuata una richiesta di accesso da {host}. Per confermarla, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 15 minuti.
+È stata effettuata una richiesta di accesso da {host}. Per confermarla, copi il link qui sotto nella barra degli indirizzi del suo browser. Il link è valido per 15 minuti.
 
 {link}
 
-Se riscontra un problema con il suo account o se non ha richiesto di accedere a {host}, non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: 'È stata effettuata una richiesta di accesso da <a href="{origin}">{host}</a>. Per confermarla, faccia clic sul pulsante qui sotto. Il link è valido per 15 minuti.',
-      htmlButton: 'Accedere a {host}',
+      htmlButton: 'Accedere',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se non ha richiesto di accedere a <a href="{origin}">{host}</a>, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     noCreation: {
-      subject: 'Autenticazione non riuscita su {host}',
+      subject: 'Accesso non riuscito su {host}',
       text: `
 È stata effettuata una richiesta di accesso da {host}, ma è stata rifiutata perché questo indirizzo e-mail è sconosciuto o non è stato convalidato.
 
-Non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: 'È stata effettuata una richiesta di accesso da <a href="{origin}">{host}</a>, ma è stata rifiutata perché questo indirizzo e-mail è sconosciuto o non è stato convalidato.',
-      htmlCaption: 'Non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     conflict: {
       subject: 'Creazione dell\'account non riuscita su {host}',
       text: `
 È stata effettuata da {host} una richiesta di creazione di un account, ma è stata rifiutata perché questo indirizzo e-mail è già associato a un account.
 
-Non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: 'È stata effettuata da <a href="{origin}">{host}</a> una richiesta di creazione di un account, ma è stata rifiutata perché questo indirizzo e-mail è già associato a un account.',
-      htmlCaption: 'Non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     invitation: {
       subject: 'Si unisca all\'organizzazione {organization} su {host}',
       text: `
-Un amministratore dell'organizzazione {organization} la invita a unirsi a essa. Per accettare l'invito, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 10 giorni.
+Un amministratore dell'organizzazione {organization} la invita a unirsi a essa. Per accettare l'invito, copi il link qui sotto nella barra degli indirizzi del suo browser. Il link è valido per 10 giorni.
 
 {link}
 
-Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: `
 Un amministratore dell'organizzazione {organization} la invita a unirsi a essa. Per accettare l'invito, faccia clic sul pulsante qui sotto. Il link è valido per 10 giorni.
       `,
       htmlButton: 'Accettare l\'invito',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     invitationSecondary: {
       subject: 'Si unisca all\'organizzazione {organization} su {host}',
       text: `
-Un amministratore dell'organizzazione {organization} la invita a unirsi a essa su {host} per accedere a {secondaryHost}. Per accettare l'invito, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 10 giorni.
+Un amministratore dell'organizzazione {organization} la invita a unirsi a essa su {host} per accedere a {secondaryHost}. Per accettare l'invito, copi il link qui sotto nella barra degli indirizzi del suo browser. Il link è valido per 10 giorni.
 
 {link}
 
-Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
       htmlMsg: `
 Un amministratore dell'organizzazione {organization} la invita a unirsi a essa su {host} per accedere a <b>{secondaryHost}</b>. Per accettare l'invito, faccia clic sul pulsante qui sotto. Il link è valido per 10 giorni.
       `,
       htmlButton: 'Accettare l\'invito',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     partnerInvitation: {
-      subject: 'L\'organizzazione {organization} su {host} desidera aggiungere {partner} come partner',
+      subject: '{organization} desidera aggiungere {partner} ai suoi partner su {host}',
       text: `
-Un amministratore dell'organizzazione {organization} la invita, in qualità di contatto dell'organizzazione {partner}, a unirsi a essa su {host}. Per accettare l'invito, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 10 giorni.
+L'organizzazione {organization} desidera aggiungere {partner} alle sue organizzazioni partner su {host}. Riceve questo messaggio in qualità di contatto di {partner}. Per accettare questa partnership, copi il link qui sotto nella barra degli indirizzi del suo browser: potrà scegliere o creare l'organizzazione che rappresenta {partner}. Il link è valido per 10 giorni.
 
 {link}
 
-Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
-      htmlMsg: `
-Un amministratore dell'organizzazione {organization} la invita, in qualità di contatto dell'organizzazione {partner}, a unirsi a essa su {host}. Per accettare l'invito, faccia clic sul pulsante qui sotto. Il link è valido per 10 giorni.
-      `,
-      htmlButton: 'Accettare l\'invito',
+      htmlMsg: 'L\'organizzazione {organization} desidera aggiungere {partner} alle sue organizzazioni partner su {host}. Riceve questo messaggio in qualità di contatto di {partner}. Per accettare questa partnership, faccia clic sul pulsante qui sotto: potrà scegliere o creare l\'organizzazione che rappresenta {partner}. Il link è valido per 10 giorni.',
+      htmlButton: 'Accettare la partnership',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se ritiene sospetto questo invito, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     action: {
-      subject: 'Eseguire un\'azione sul suo account su {host}',
+      subject: 'Reimpostazione della password su {host}',
       text: `
-Su questo indirizzo è stata avviata un'azione che richiede una conferma via e-mail. Per convalidare l'azione, copi l'URL qui sotto nella barra degli indirizzi del suo browser. Questo URL è valido per 15 minuti.
+È stata richiesta la reimpostazione della password del suo account su {host}. Per scegliere una nuova password, copi il link qui sotto nella barra degli indirizzi del suo browser. Il link è valido per 15 minuti.
 
 {link}
 
-Se riscontra un problema con il suo account o se ritiene sospetto questo messaggio, non esiti a contattarci all'indirizzo {contact}.
+Se non ha richiesto questa operazione, ignori questo messaggio: la sua password non cambia. In caso di problemi, ci contatti a {contact}.
       `,
-      htmlMsg: `
-Su questo indirizzo è stata avviata un'azione che richiede una conferma via e-mail. Per convalidare l'azione, faccia clic sul pulsante qui sotto. Il link è valido per 15 minuti.
-      `,
-      htmlButton: 'Convalidare',
+      htmlMsg: 'È stata richiesta la reimpostazione della password del suo account su <a href="{origin}">{host}</a>. Per scegliere una nuova password, faccia clic sul pulsante qui sotto. Il link è valido per 15 minuti.',
+      htmlButton: 'Scegliere una nuova password',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Se riscontra un problema con il suo account o se ritiene sospetto questo messaggio, non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.'
+      htmlCaption: 'Se non ha richiesto questa operazione, ignori questo messaggio: la sua password non cambia. In caso di problemi, ci contatti a <a href="mailto:{contact}">{contact}</a>.'
     },
     plannedDeletion: {
       subject: 'Eliminazione dell\'account pianificata su {host}',
       text: `
-L'utente {user} e tutti i dati a esso associati verranno eliminati definitivamente il {plannedDeletion}. {cause}
+Il suo account {user} e tutti i suoi dati verranno eliminati definitivamente il {plannedDeletion}{cause}. Per conservarlo, basta accedere prima di questa data con questo link:
 
-Per annullare l'eliminazione, può accedere con questo link: {link}.
+{link}
 
-Non esiti a contattarci all'indirizzo {contact}.
+Se non è all'origine di questo messaggio o se riscontra un problema, ci contatti a {contact}.
       `,
-      htmlMsg: 'L\'utente {user} e tutti i dati a esso associati verranno eliminati definitivamente il {plannedDeletion}. {cause}',
-      htmlButton: 'Accedere per annullare l\'eliminazione',
+      htmlMsg: 'Il suo account {user} e tutti i suoi dati verranno eliminati definitivamente il {plannedDeletion}{cause}. Per conservarlo, basta accedere prima di questa data.',
+      htmlButton: 'Accedere per conservare il mio account',
       htmlAlternativeLink: 'Se il pulsante qui sopra non funziona, può copiare questo link nella barra degli indirizzi del suo browser:',
-      htmlCaption: 'Non esiti a contattarci all\'indirizzo <a href="mailto:{contact}">{contact}</a>.',
-      causeInactivity: 'Questa operazione è stata avviata automaticamente perché questo account è inattivo dal {date}.'
+      htmlCaption: 'Se non è all\'origine di questo messaggio o se riscontra un problema, ci contatti a <a href="mailto:{contact}">{contact}</a>.',
+      causeInactivity: ', poiché è inattivo dal {date}'
     }
   },
   notifications: {
