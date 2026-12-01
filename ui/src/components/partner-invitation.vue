@@ -84,14 +84,12 @@
           :label="userOrg.name"
           :disabled="userOrg.role !== 'admin' || !!userOrg.department"
           color="primary"
-          hide-details
           @update:model-value="v => toggleSelectedUserOrg(userOrg, v as boolean)"
         />
         <v-checkbox
           v-model="createNewOrg"
           :label="$t('pages.partnerInvitation.createOrg')"
           color="primary"
-          hide-details
           @update:model-value="selectedUserOrg = null"
         />
       </p>

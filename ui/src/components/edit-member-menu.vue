@@ -40,7 +40,6 @@
             density="compact"
             variant="outlined"
             class="mb-2"
-            hide-details
           />
           <v-autocomplete
             v-if="$uiConfig.manageDepartments && orga.departments && orga.departments.length && !department"
@@ -54,7 +53,6 @@
             density="compact"
             class="mb-2"
             clearable
-            hide-details
           />
           <v-alert
             v-if="isSelf && changed"

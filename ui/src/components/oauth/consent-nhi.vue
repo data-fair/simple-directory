@@ -58,7 +58,6 @@
           class="mt-4"
           name="lifetime"
           rounded
-          hide-details
         />
       </template>
     </template>

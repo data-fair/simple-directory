@@ -68,8 +68,7 @@
                 density="comfortable"
                 variant="outlined"
                 name="email"
-                class="mb-3"
-                hide-details="auto"
+                class="mb-4"
                 autocomplete="email"
                 rounded
                 @keyup.enter="preLogin"
@@ -115,8 +114,7 @@
                   density="comfortable"
                   variant="outlined"
                   name="email"
-                  class="mb-3"
-                  hide-details="auto"
+                  class="mb-4"
                   autocomplete="email"
                   rounded
                 />
@@ -144,7 +142,6 @@
                   name="password"
                   autocomplete="current-password"
                   class="mt-4"
-                  hide-details="auto"
                   rounded
                   @keyup.enter="passwordAuth.execute()"
                 >
@@ -164,7 +161,6 @@
                     variant="outlined"
                     density="compact"
                     class="mt-4"
-                    hide-details="auto"
                     rounded
                     @keyup.enter="passwordAuth.execute()"
                   >
@@ -201,7 +197,6 @@
                   :label="$t('pages.login.rememberMe')"
                   density="comfortable"
                   color="primary"
-                  hide-details
                 />
               </v-form>
               <v-row
@@ -289,14 +284,13 @@
           <v-window-item value="tos">
             <v-card-text>
               <p
-                class="mb-3"
+                class="mb-4"
                 v-html="sitePublic?.tosMessage || $t('pages.login.tosMsg', {tosUrl: $uiConfig.tosUrl})"
               />
               <v-checkbox
                 v-model="tosAccepted"
                 :label="$t('pages.login.tosConfirm')"
                 color="primary"
-                hide-details
               />
             </v-card-text>
 
@@ -335,7 +329,10 @@
                 :email="email"
                 :invit-token="invitToken"
               />
-              <v-form ref="createUserForm">
+              <v-form
+                ref="createUserForm"
+                class="d-flex flex-column ga-4"
+              >
                 <ui-notif-alert
                   :notif="createUser.notif.value"
                   :alert-props="{variant:'text'}"
@@ -497,8 +494,11 @@
 
           <v-window-item value="changePassword">
             <v-card-text>
-              <v-form ref="changePasswordForm">
-                <p class="mb-6">
+              <v-form
+                ref="changePasswordForm"
+                class="d-flex flex-column ga-4"
+              >
+                <p class="mb-2">
                   {{ $t('pages.login.newPasswordMsg') }}
                 </p>
 
@@ -522,7 +522,6 @@
                   autocomplete="new-password"
                   variant="outlined"
                   density="compact"
-                  class="mb-2"
                   rounded
                 >
                   <template #append-inner>
@@ -573,7 +572,7 @@
                 :value="true"
                 type="warning"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('errors.2FANotConfigured') }}
               </v-alert>
@@ -630,7 +629,7 @@
                 :value="true"
                 type="warning"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('pages.login.recovery2FAInfo') }}
               </v-alert>
@@ -668,7 +667,7 @@
                 :value="true"
                 type="info"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('pages.login.createUserOrganizationHelp') }}
               </v-alert>
@@ -681,6 +680,7 @@
               <v-switch
                 v-model="createOrganization.active"
                 :label="$t('pages.login.createUserOrganization')"
+                class="mb-2"
               />
               <template v-if="createOrganization.active">
                 <v-text-field

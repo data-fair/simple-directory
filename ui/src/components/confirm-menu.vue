@@ -52,7 +52,6 @@
             v-model="checked"
             :label="checkText"
             :color="yesColor"
-            hide-details
           />
         </template>
       </v-card-text>

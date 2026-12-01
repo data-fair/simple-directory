@@ -37,7 +37,6 @@
           v-model="editDepartment.name"
           :label="$t('common.name')"
           :rules="[v => !!v || '']"
-          hide-details="auto"
           name="name"
           density="compact"
           variant="outlined"

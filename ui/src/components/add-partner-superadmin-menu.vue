@@ -33,7 +33,6 @@
             :items="orgItems"
             :loading="search.loading.value"
             :rules="[v => !!v || '']"
-            hide-details="auto"
             item-title="name"
             item-value="id"
             name="partnerOrg"

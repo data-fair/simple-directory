@@ -12,11 +12,10 @@
       :disabled="!user.adminMode"
       class="mt-0"
       color="admin"
-      hide-details
     />
     <div
       v-if="orgStorage.active"
-      class="py-3"
+      class="py-4"
     >
       <a
         :href="loginOrg"
@@ -29,6 +28,7 @@
       :label="$t('pages.orgStorage.ldap')"
       :error-messages="configParsingError"
       rows="20"
+      class="mb-4"
     />
     <v-row class="ma-0">
       <v-spacer />

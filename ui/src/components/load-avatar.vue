@@ -8,7 +8,6 @@
       variant="outlined"
       density="compact"
       prepend-icon=""
-      hide-details="auto"
       clearable
     >
       <!-- the current avatar, the timestamp forces a reload after an upload or a reset -->

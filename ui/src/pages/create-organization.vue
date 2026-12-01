@@ -12,12 +12,14 @@
         :label="$t('common.name')"
         :rules="[v => !!v || '']"
         name="name"
+        class="mb-4"
         required
       />
       <v-textarea
         v-model="newOrga.description"
         :label="$t('common.description')"
         name="description"
+        class="mb-4"
         outlines
       />
       <v-checkbox

@@ -34,7 +34,6 @@
             name="email"
             variant="outlined"
             density="compact"
-            hide-details
             disabled
           />
           <v-select
@@ -44,7 +43,6 @@
             class="mb-2"
             variant="outlined"
             density="compact"
-            hide-details
             disabled
           />
           <v-select
@@ -57,7 +55,6 @@
             item-title="name"
             variant="outlined"
             density="compact"
-            hide-details
             disabled
           />
           <v-select
@@ -70,7 +67,6 @@
             name="host"
             density="compact"
             variant="outlined"
-            hide-details
             disabled
           />
         </template>

@@ -49,7 +49,6 @@
               v-model="invitation.email"
               :label="$t('pages.organization.inviteEmail')"
               :rules="[v => !!v || '']"
-              hide-details="auto"
               class="mb-2"
               name="email"
               variant="outlined"
@@ -62,7 +61,6 @@
               :items="roleItems"
               :label="$t('common.role')"
               :rules="[v => !!v || '']"
-              hide-details="auto"
               class="mb-2"
               name="role"
               variant="outlined"
@@ -79,7 +77,6 @@
               name="departments"
               variant="outlined"
               density="compact"
-              hide-details
               multiple
               clearable
             />
@@ -93,7 +90,6 @@
               name="host"
               density="compact"
               variant="outlined"
-              hide-details
               required
             />
           </v-form>

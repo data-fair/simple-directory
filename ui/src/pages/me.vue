@@ -56,7 +56,6 @@
             autocomplete="given-name"
             variant="outlined"
             density="compact"
-            hide-details="auto"
             @change="save.execute"
           />
         </v-col>
@@ -70,7 +69,6 @@
             autocomplete="family-name"
             variant="outlined"
             density="compact"
-            hide-details="auto"
             @change="save.execute"
           />
         </v-col>
@@ -89,7 +87,6 @@
             append-inner-icon="$calendar"
             variant="outlined"
             density="compact"
-            hide-details="auto"
             clearable
             @update:model-value="setBirthday"
           />
@@ -99,6 +96,7 @@
             :title="$t('pages.login.changePasswordTooltip')"
             color="primary"
             variant="text"
+            height="40"
             @click="changePasswordAction.execute()"
           >
             {{ $t('pages.login.changePassword') }}
@@ -253,6 +251,7 @@
           :label="$t('pages.me.ignorePersonalAccount')"
           :disabled="readonly"
           name="ignorePersonalAccount"
+          class="mb-4"
           @update:model-value="() => save.execute()"
         />
         <v-select

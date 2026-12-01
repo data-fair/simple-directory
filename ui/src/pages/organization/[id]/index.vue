@@ -28,12 +28,12 @@
     </p>
     <v-form
       ref="form"
+      class="d-flex flex-column ga-4"
     >
       <load-avatar
         v-if="$uiConfig.avatars.orgs"
         :owner="{...orga, type: 'organization'}"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
-        class="mb-4"
       />
       <v-text-field
         v-model="orga.name"
@@ -109,7 +109,7 @@
 
       <v-row
         v-if="orgRole === 'admin' && !$uiConfig.readonly"
-        class="mx-0 mb-0 mt-4"
+        class="ma-0"
       >
         <v-spacer />
         <v-btn

@@ -18,6 +18,7 @@
         :disabled="token.loading.value"
         :label="$t('pages.contact.from')"
         name="email"
+        class="mb-4"
         autocomplete="email"
         required
       />
@@ -27,6 +28,7 @@
         :disabled="token.loading.value"
         :label="$t('pages.contact.subject')"
         name="subject"
+        class="mb-4"
         required
       />
       <v-textarea
@@ -35,7 +37,7 @@
         :disabled="token.loading.value"
         :label="$t('pages.contact.text')"
         name="text"
-        variant="outlined"
+        class="mb-4"
         required
       />
       <v-row>

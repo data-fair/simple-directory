@@ -9,7 +9,6 @@
         variant="solo"
         density="comfortable"
         style="max-width:300px;"
-        hide-details
         clearable
         @click:clear="validQ = ''"
         @click:append-inner="validQ = q"

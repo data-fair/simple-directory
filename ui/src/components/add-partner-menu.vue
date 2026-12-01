@@ -45,7 +45,6 @@
               v-model="editPartner.name"
               :label="$t('common.orgName')"
               :rules="[v => !!v || '']"
-              hide-details="auto"
               class="mb-2"
               name="name"
               density="compact"
@@ -57,7 +56,6 @@
               v-model="editPartner.contactEmail"
               :label="$t('common.contactEmail')"
               :rules="[v => !!v || '']"
-              hide-details="auto"
               class="mb-2"
               name="contactEmail"
               density="compact"
@@ -73,7 +71,6 @@
               name="host"
               density="compact"
               variant="outlined"
-              hide-details
               required
             />
           </v-form>
