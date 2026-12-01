@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
-import config from '../../api/src/config.ts'
 import { axios, axiosAuth, testEnvAx } from '../support/axios.ts'
+import { initMongo, closeMongo } from '../support/unit.ts'
 
 test.describe('health', () => {
   test.beforeEach(async () => {
@@ -22,12 +22,25 @@ test.describe('health', () => {
     assert.equal(res.data.status, 'ok')
     assert.deepEqual(res.data.details.map((d: any) => d.name), ['mongodb', 'smtp'])
   })
+})
 
-  test('ldap connection check', async () => {
+test.describe('ldap health check', () => {
+  test.beforeAll(async () => {
+    // the LDAP storage prefills its cache in mongo
+    await initMongo()
+  })
+  test.afterAll(async () => {
+    await closeMongo()
+  })
+
+  test('connects and binds, fails on an unreachable directory', async () => {
+    // imported here, once support/axios.ts has set the config directory
+    const config = (await import('../../api/src/config.ts')).default
     const ldapStorage = await import('../../api/src/storages/ldap.ts')
-    const storage = await ldapStorage.init(JSON.parse(JSON.stringify(config.storage.ldap)))
+    const ldapConfig = JSON.parse(JSON.stringify(config.storage.ldap))
+    const storage = await ldapStorage.init(ldapConfig)
     await storage.checkConnection()
-    const unreachable = new ldapStorage.LdapStorage({ ...JSON.parse(JSON.stringify(config.storage.ldap)), url: 'ldap://localhost:1' })
+    const unreachable = new ldapStorage.LdapStorage({ ...ldapConfig, url: 'ldap://localhost:1' })
     await assert.rejects(unreachable.checkConnection())
   })
 })
