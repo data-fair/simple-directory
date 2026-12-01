@@ -46,7 +46,7 @@
   "devDependencies": {
     "@commitlint/cli": "^21.2.4",
     "@commitlint/config-conventional": "^21.2.4",
-    "@data-fair/lib-express": "^2.1.0",
+    "@data-fair/lib-express": "^2.2.0",
     "@data-fair/lib-node": "^3.0.0",
     "@data-fair/lib-utils": "^1.15.0",
     "@json-layout/core": "~2.13.1",
