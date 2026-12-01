@@ -198,9 +198,9 @@
       <site-users />
     </v-container>
 
-    <layout-navigation-right>
+    <df-navigation-right>
       <df-toc :sections="tocSections" />
-    </layout-navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
