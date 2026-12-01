@@ -8,7 +8,8 @@ import bodyParser from 'body-parser'
 import cookieParser from 'cookie-parser'
 import log, { withLogContext } from '@data-fair/lib-node/log.js'
 import { reqLogFields } from '@data-fair/lib-express/req-log-context.js'
-import { session, errorHandler, createSiteMiddleware, createSpaMiddleware, defaultNonceCSPDirectives, setReqUser, httpError } from '@data-fair/lib-express'
+import { session, errorHandler, createSiteMiddleware, createSpaMiddleware, defaultNonceCSPDirectives, setReqUser, httpError, createPingHandler } from '@data-fair/lib-express'
+import { ownChecks } from './admin/health.ts'
 import admin from './admin/router.ts'
 import anonymousAction from './anonymous-action/router.ts'
 import auth from './auth/router.ts'
@@ -88,6 +89,7 @@ const readApiKey: RequestHandler = async (req, res, next) => {
   next()
 }
 
+app.get('/api/ping', createPingHandler(ownChecks))
 app.get('/api/api-docs.json', (req, res) => res.send(apiDocs))
 app.use('/api/admin', admin)
 app.get('/api/auth/anonymous-action', anonymousAction)

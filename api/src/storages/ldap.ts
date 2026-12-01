@@ -187,19 +187,24 @@ export class LdapStorage implements SdStorage {
     return this
   }
 
-  private async withClient <T>(fn: (client: ldap.Client) => Promise<T>) {
-    const client = ldap.createClient({ url: this.ldapParams.url, timeout: 4000, ...this.ldapParams.clientOptions })
+  // connects and binds the service account, for the health checks (below their 3s timeout)
+  async checkConnection () {
+    await this.withClient(async () => {}, { timeout: 2500, connectTimeout: 2500 })
+  }
+
+  private async withClient <T>(fn: (client: ldap.Client) => Promise<T>, timeouts?: { timeout: number, connectTimeout: number }) {
+    const client = ldap.createClient({ url: this.ldapParams.url, timeout: 4000, ...this.ldapParams.clientOptions, ...timeouts })
     client.on('error', err => log.error('ldap client error', { code: 'ldap-client', err }))
 
     const bind = promisify(client.bind).bind(client)
 
-    if (this.ldapParams.searchUserDN && this.ldapParams.searchUserPassword) {
-      debug('bind service account', this.ldapParams.url, this.ldapParams.searchUserDN)
-      await bind(this.ldapParams.searchUserDN, decipher(this.ldapParams.searchUserPassword as any))
-    } else {
-      debug('no ldap search user credentials configured, proceed without binding a service account')
-    }
     try {
+      if (this.ldapParams.searchUserDN && this.ldapParams.searchUserPassword) {
+        debug('bind service account', this.ldapParams.url, this.ldapParams.searchUserDN)
+        await bind(this.ldapParams.searchUserDN, decipher(this.ldapParams.searchUserPassword as any))
+      } else {
+        debug('no ldap search user credentials configured, proceed without binding a service account')
+      }
       return await fn(client)
     } finally {
       client.destroy()

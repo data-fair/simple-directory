@@ -1,7 +1,8 @@
 import { resolve } from 'node:path'
 import { readFile } from 'node:fs/promises'
 import { Router } from 'express'
-import { session } from '@data-fair/lib-express/index.js'
+import { session, createStatusHandler } from '@data-fair/lib-express/index.js'
+import { ownChecks } from './health.ts'
 
 const router = Router()
 export default router
@@ -24,3 +25,5 @@ if (process.env.NODE_ENV === 'production') {
 router.get('/info', (req, res) => {
   res.send(info)
 })
+
+router.get('/status', createStatusHandler(ownChecks))

@@ -25,6 +25,12 @@ class MailsTransport {
     }
   }
 
+  // connects to the SMTP server, for the health checks
+  async verify () {
+    if (!this.transport) throw new Error('mails transport was not initialized')
+    await promisify(this.transport.verify).bind(this.transport)()
+  }
+
   async stop () {
     if (this.transport) this.transport.close()
   }
