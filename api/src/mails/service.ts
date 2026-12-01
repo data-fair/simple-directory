@@ -128,7 +128,7 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
   let logo = config.theme.logo || defaultLogoUrl
   let from = config.mails.from
   let contact = config.contact
-  let logoAlt: string | undefined
+  let siteTitle: string | undefined
   let themedSite: typeof site
   // the main site keeps the main template in both cases — it *is* the main
   // site, only its colours and sender can change
@@ -139,7 +139,7 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
     Object.assign(flatTheme, flatten({ theme: effectiveSite.theme }))
     theme = effectiveSite.theme
     logo = effectiveSite.theme.logo || logo
-    logoAlt = effectiveSite.title
+    siteTitle = effectiveSite.title
     from = effectiveSite.mails?.from ?? from
     contact = effectiveSite.mails?.contact ?? contact
   } else {
@@ -148,7 +148,7 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
       Object.assign(flatTheme, flatten({ theme: site.theme }))
       theme = site.theme
       logo = site.theme.logo || logo
-      logoAlt = site.title ?? site.host
+      siteTitle = site.title
       themedSite = site
       template = params.htmlButton ? genericTemplate : genericNoButtonTemplate
     }
@@ -156,8 +156,8 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
   }
 
   // a mail without caption (the contact form for instance) does not need the divider that announces it
-  // ponytail: matches the divider + caption block shape of the bundled and documented custom templates only
-  if (!params.htmlCaption) template = template.replace(/<mj-divider[^>]*>\s*<\/mj-divider>\s*<mj-text[^>]*>\s*\{htmlCaption\}\s*<\/mj-text>/, '')
+  // ponytail: matches the caption block, with the divider before it in custom templates, of the bundled and documented templates only
+  if (!params.htmlCaption) template = template.replace(/(<mj-divider[^>]*>\s*<\/mj-divider>\s*)?<mj-text[^>]*>\s*\{htmlCaption\}\s*<\/mj-text>/, '')
 
   // a mail client has no base url: the theme's root-relative urls (logo, fonts) are resolved on the site that owns the theme
   const siteUrl = new URL(config.publicUrl)
@@ -183,7 +183,9 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
     lang: params.lang ?? defaultLocale,
     title: escapeAttr(params.subject ?? ''),
     preview: escapeAttr((params.text ?? '').replace(/\s+/g, ' ').trim().slice(0, 140)),
-    logoAlt: escapeAttr(logoAlt ?? siteUrl.host),
+    logoAlt: escapeAttr(siteTitle ?? siteUrl.host),
+    siteHost: escapeAttr(siteUrl.host),
+    siteOrigin: sitePrefix,
     fontFamily: [bodyFontFamily && `'${bodyFontFamily.replace(/['"<>]/g, '')}'`, 'Helvetica', 'Arial', 'sans-serif'].filter(Boolean).join(', '),
     fontCss,
     ...config.mails.extraParams // override with extra params from config, default to {}
