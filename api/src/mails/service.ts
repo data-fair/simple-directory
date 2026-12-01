@@ -154,6 +154,8 @@ export const sendMail = async (to: string, params: SendMailParams, attachments?:
     }
     if (site?.mails?.contact) contact = site.mails.contact
   }
+  // text-primary is optional in a theme, primary stands in for it
+  flatTheme['theme.colors.text-primary'] = theme.colors['text-primary'] || theme.colors.primary
 
   // a mail without caption (the contact form for instance) does not need the divider that announces it
   // ponytail: matches the caption block, with the divider before it in custom templates, of the bundled and documented templates only
