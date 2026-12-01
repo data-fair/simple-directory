@@ -21,4 +21,13 @@ test.describe('memoized health check', () => {
     await assert.rejects(check(), /down/)
     assert.equal(calls, 2, 'a failure is memoized too: no burst of connections to a failing dependency')
   })
+
+  test('a side dependency that fails is a warning, not an error', async () => {
+    const { warningOnFailure } = await import('../../api/src/utils/memoize-check.ts')
+    assert.equal(await warningOnFailure('mails transport', async () => {})(), undefined)
+    assert.deepEqual(
+      await warningOnFailure('mails transport', async () => { throw new Error('ECONNREFUSED') })(),
+      { warning: 'mails transport: ECONNREFUSED' }
+    )
+  })
 })

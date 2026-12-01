@@ -20,7 +20,7 @@ test.describe('health', () => {
     const ax = await axiosAuth({ email: '_superadmin@test.com', password: 'Test1234', adminMode: true })
     const res = await ax.get('/api/admin/status')
     assert.equal(res.data.status, 'ok')
-    assert.deepEqual(res.data.details.map((d: any) => d.name), ['mongodb'])
+    assert.deepEqual(res.data.details.map((d: any) => d.name), ['mongodb', 'smtp'])
   })
 
   test('ldap connection check', async () => {
