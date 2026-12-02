@@ -62,7 +62,7 @@ services:
       - ldap-admin
     image: osixia/phpldapadmin:0.9.0
     ports:
-      # open over HTTPS https://localhost:6443/
+      # open over HTTPS https://localhost:${LDAP_ADMIN_PORT}/ (6062 in dev/default.env)
       # log with cn=admin,dc=example,dc=org / admin
       - ${LDAP_ADMIN_PORT}:443
     environment:

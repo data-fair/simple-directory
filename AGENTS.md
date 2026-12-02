@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-Simple Directory is an authentication and user/organization management service. Node.js + Express 5 + TypeScript API, Vue 3 frontend, MongoDB storage with optional LDAP backend.
+Simple Directory is the accounts and sessions service of Data Fair: authentication and user/organization management for the other services of the platform. Node.js + Express 5 + TypeScript API, Vue 3 frontend, MongoDB storage with optional LDAP backend.
 
 ## Dev environment
 
@@ -22,12 +22,6 @@ never overwritten. The 4 nginx ports (`NGINX_PORT1`..`NGINX_PORT4`) serve the mu
 (`MONGO_URL`, `PUBLIC_URL`, `ADMINS`, `OIDC_PROVIDERS`...) override `api/config/development.cjs`. Optional
 containers: `events` (notifications: set `EVENTS_PORT=6069` in `.env`, an empty one turns the integration off),
 `saml-provider` and `ldap-admin`. The API fetches the OIDC discovery of oidc-provider and keycloak at startup.
-
-- Read the logs before restarting: nodemon (api, mock-oidc) and vite (ui) already reload on file changes.
-- Do not start, stop or restart the dev processes or containers of the user: ask.
-- Never `npm ci` / `npm install` while the env runs.
-- If a service is down, do not try to fix the infrastructure: read its logs (`dev/logs/`, or
-  `docker compose logs <service>` for a container) and report the problem to the user with the relevant lines.
 
 **Another env file, another compose project.** When `.env` is not this checkout's own environment (a link that a
 larger dev environment manages, for example), the scripts and the tests read the file `DOTENV_CONFIG_PATH` names

@@ -2,8 +2,8 @@
 
 ## Development environment
 
-This project uses the following stack : Mongo, Express, VueJS, NodeJS. The primary language used is javascript with the ES7 syntax.
-You should use linters and beautifiers compliants with the ES7 syntax in your editor.
+This project uses the following stack : Mongo, Express, VueJS, NodeJS. The code is written in TypeScript; use an
+editor that runs the project's ESLint config (`npm run lint`).
 
 Switch to the appropriate nodejs version (`.nvmrc`):
 
@@ -36,54 +36,31 @@ docker build --progress=plain -t sd-dev .
 
 ## Working with Git Worktrees
 
-A second checkout of the repository needs its own ports and compose project: give it a `.env` with other ports
-than `dev/default.env`'s, and a `COMPOSE_PROJECT_NAME` (the folder name by default). `DOTENV_CONFIG_PATH` names
-another env file than `.env` (see AGENTS.md).
+A second checkout of the repository needs its own env file and compose project: see "Another env file, another
+compose project" in AGENTS.md.
 
 ## Git quality checks
 
-This project uses [husky](https://typicode.github.io/husky/) and  to ensure quality of commits. The pre-commit hook runs the docker image build, this way we get linting, testing, and building all checked in 1 step.
-
-The original setup was created like so:
-
-```
-npm i -D husky
-npm pkg set scripts.prepare="husky install"
-npm run prepare
-npx husky add .husky/pre-commit "npm run lint"
-
-npm i -D @commitlint/config-conventional @commitlint/cli
-echo "module.exports = { extends: ['@commitlint/config-conventional'] }" > commitlint.config.js
-npx husky add .husky/commit-msg 'npx --no-install commitlint --edit ""'
-```
+This project uses [husky](https://typicode.github.io/husky/) and [commitlint](https://commitlint.js.org/) to ensure
+quality of commits: the pre-commit hook runs `npm run lint`, the commit-msg hook checks the conventional commit
+format, and the pre-push hook runs a light test gate (`dev/pre-push.sh`, see AGENTS.md).
 
 ## Design
 
 The application applies the material design recommendations and uses vue and vuetify
 
-## Embedded documentation
-
-Documentation is maintained in ./doc as a small separate nuxt project. Its content is built and pushed on gitlab-pages by the Travis build.
-
-The pages are also linked to the main nuxt project, so that any Simple Directory instance embeds its full documentation.
-
-Run the documentation development server:
-
-```
-npm run doc
-```
-
-Then open http://localhost:3000/simple-directory/
-
 ## Work on LDAP storage
 
-Edit config/development.js to use LDAP storage.
+Set `storage.type` to `'ldap'` in `api/config/development.cjs` (or `STORAGE_TYPE=ldap` in `.env`) to use LDAP
+storage.
 
-Open https://localhost:6443 and login using "cn=admin,dc=example,dc=org" and "admin".
+Start the dev environment with the `ldap-admin` profile (`npm run dev -- --profile ldap-admin`), open
+`https://localhost:<LDAP_ADMIN_PORT>` (6062 in `dev/default.env`) and login using "cn=admin,dc=example,dc=org" and
+"admin".
 
 Add a test user:
 
 ```
 apt-get install ldap-utils
-ldapadd -x -W -D "cn=admin,dc=example,dc=org" -f dev/resources/ldap-user.ldif
+ldapadd -x -H ldap://localhost:6061 -W -D "cn=admin,dc=example,dc=org" -f dev/resources/ldap-user.ldif
 ```
