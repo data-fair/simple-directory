@@ -7,18 +7,18 @@
       <v-btn
         :title="$t('pages.organization.addPartner')"
         :aria-label="$t('pages.organization.addPartner')"
+        :icon="mdiPlus"
         size="small"
         color="primary"
         class="mx-2"
-        :icon="mdiPlus"
         v-bind="props"
       />
     </template>
 
     <v-card
-      data-iframe-height
       :width="500"
       :loading="!editPartner || loadingRedirects"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.addPartner') }}
@@ -43,38 +43,38 @@
           >
             <v-text-field
               v-model="editPartner.name"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('common.orgName')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="name"
-              required
               density="compact"
               variant="outlined"
               autocomplete="off"
+              required
             />
             <v-text-field
               v-model="editPartner.contactEmail"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('common.contactEmail')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="contactEmail"
-              required
               density="compact"
               variant="outlined"
               autocomplete="off"
+              required
             />
             <v-select
               v-if="redirects && redirects.length > 1"
               v-model="editPartner.redirect"
-              hide-details
               :label="$t('common.redirectSite')"
               :items="redirects"
               name="host"
-              required
               density="compact"
               variant="outlined"
+              hide-details
+              required
             />
           </v-form>
         </v-card-text>

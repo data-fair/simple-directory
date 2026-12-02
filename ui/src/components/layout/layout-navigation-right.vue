@@ -27,8 +27,8 @@
   >
     <v-icon :icon="mdiDotsVertical" />
     <v-menu
-      activator="parent"
       :close-on-content-click="false"
+      activator="parent"
     >
       <v-card
         max-width="300"

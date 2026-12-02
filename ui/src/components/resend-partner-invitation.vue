@@ -6,19 +6,19 @@
     <template #activator="{props}">
       <v-btn
         :icon="mdiSend"
+        :title="$t('pages.organization.sendInvitationLink')"
+        :aria-label="$t('pages.organization.sendInvitationLink')"
         color="warning"
         variant="text"
         size="small"
-        :title="$t('pages.organization.sendInvitationLink')"
-        :aria-label="$t('pages.organization.sendInvitationLink')"
         v-bind="props"
       />
     </template>
     <v-card
       v-if="menu"
-      data-iframe-height
-      width="500px"
       :loading="!editPartner || loadingRedirects"
+      width="500px"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.sendInvitationLink') }}
@@ -36,38 +36,38 @@
         <v-card-text>
           <v-text-field
             v-model="editPartner.name"
-            hide-details="auto"
-            class="mb-2"
             :label="$t('common.orgName')"
             :rules="[v => !!v || '']"
+            hide-details="auto"
+            class="mb-2"
             name="name"
-            required
             density="compact"
             variant="outlined"
+            required
             disabled
           />
           <v-text-field
             v-model="editPartner.contactEmail"
-            hide-details="auto"
-            class="mb-2"
             :label="$t('common.contactEmail')"
             :rules="[v => !!v || '']"
+            hide-details="auto"
+            class="mb-2"
             name="contactEmail"
-            required
             density="compact"
             variant="outlined"
+            required
             disabled
           />
           <v-select
             v-if="$uiConfig.manageSites && redirects && redirects.length > 1"
             v-model="editPartner.redirect"
-            hide-details
             :label="$t('common.redirectSite')"
             :items="redirects"
             name="host"
-            required
             density="compact"
             variant="outlined"
+            hide-details
+            required
           />
         </v-card-text>
         <v-card-actions>

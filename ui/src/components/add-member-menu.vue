@@ -8,18 +8,18 @@
       <v-btn
         :title="$t('pages.organization.addMember')"
         :aria-label="$t('pages.organization.addMember')"
+        :icon="mdiPlus"
         size="small"
         color="primary"
         class="mx-2"
-        :icon="mdiPlus"
         v-bind="props"
       />
     </template>
     <v-card
       v-if="orga && menu"
-      data-iframe-height
-      width="500px"
       :loading="!invitation || loadingRedirects"
+      width="500px"
+      data-iframe-height
     >
       <v-card-title
         v-if="!link"
@@ -47,23 +47,23 @@
             <v-text-field
               id="id"
               v-model="invitation.email"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('pages.organization.inviteEmail')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="email"
-              required
               variant="outlined"
               density="compact"
               autocomplete="off"
+              required
             />
             <v-select
               v-model="invitation.role"
-              hide-details="auto"
-              class="mb-2"
               :items="roleItems"
               :label="$t('common.role')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="role"
               variant="outlined"
               density="compact"
@@ -71,30 +71,30 @@
             <v-autocomplete
               v-if="$uiConfig.manageDepartments && orga.departments && orga.departments.length && !department"
               v-model="invitation.departments"
-              hide-details
-              class="mb-2"
               :items="orga.departments"
               :label="orga.departmentLabel || $t('common.departments')"
+              class="mb-2"
               item-value="id"
               item-title="name"
               name="departments"
-              multiple
-              clearable
               variant="outlined"
               density="compact"
+              hide-details
+              multiple
+              clearable
             />
             <v-select
               v-if="redirects && redirects.length > 1"
               v-model="invitation.redirect"
-              hide-details
               :label="$t('common.redirectSite')"
               :items="redirects"
               item-value="value"
               item-title="title"
               name="host"
-              required
               density="compact"
               variant="outlined"
+              hide-details
+              required
             />
           </v-form>
           <v-alert

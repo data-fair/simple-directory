@@ -1,8 +1,8 @@
 <template lang="html">
   <v-container
-    data-iframe-height
     :fluid="$route.query.fluid === 'true'"
     :class="{'pa-0': $route.query.fluid === 'true'}"
+    data-iframe-height
   >
     <h2 class="text-headline-small mb-3">
       {{ $t('pages.contact.title') }}

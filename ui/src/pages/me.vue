@@ -1,16 +1,16 @@
 <template lang="html">
   <v-container
-    data-iframe-height
     :fluid="$route.query.fluid === 'true'"
     :class="{'pa-0': $route.query.fluid === 'true'}"
     :style="$route.query.fluid === 'true' ? '' : 'max-width:600px;'"
+    data-iframe-height
   >
     <h2 class="text-headline-medium mb-4">
       <v-icon
+        :icon="mdiAccountCircle"
         size="large"
         color="primary"
         style="top:-2px"
-        :icon="mdiAccountCircle"
       />
       {{ $t('common.myAccount') }}
     </h2>
@@ -51,9 +51,9 @@
             v-model="patch.firstName"
             :label="$t('common.firstName')"
             :disabled="!userDetailsFetch.data.value || readonlyPersonalInfo"
+            :rules="[v => (!v || v.length < 100) || $t('common.tooLong')]"
             name="firstName"
             autocomplete="given-name"
-            :rules="[v => (!v || v.length < 100) || $t('common.tooLong')]"
             variant="outlined"
             density="compact"
             hide-details="auto"
@@ -65,9 +65,9 @@
             v-model="patch.lastName"
             :label="$t('common.lastName')"
             :disabled="!userDetailsFetch.data.value || readonlyPersonalInfo"
+            :rules="[v => (!v || v.length < 100) || $t('common.tooLong')]"
             name="lastName"
             autocomplete="family-name"
-            :rules="[v => (!v || v.length < 100) || $t('common.tooLong')]"
             variant="outlined"
             density="compact"
             hide-details="auto"
@@ -96,9 +96,9 @@
         </v-col>
         <v-col v-if="!readonlyPersonalInfo">
           <v-btn
+            :title="$t('pages.login.changePasswordTooltip')"
             color="primary"
             variant="text"
-            :title="$t('pages.login.changePasswordTooltip')"
             @click="changePasswordAction.execute()"
           >
             {{ $t('pages.login.changePassword') }}
@@ -117,19 +117,19 @@
           :href="identity.user.url"
           target="_blank"
           size="small"
-          rounded
           variant="flat"
           class="pl-0 pr-3 mr-2 mb-1 text-none text-white"
+          rounded
         >
           <v-avatar
-            size="28"
             :style="`left:-1px;top:-1px;background-color: ${$vuetify.theme.current.colors.surface};`"
+            size="28"
             class="elevation-1"
           >
             <v-icon
               v-if="identity.icon"
-              size="25"
               :color="identity.color"
+              size="25"
             >
               {{ identity.icon }}
             </v-icon>
@@ -145,11 +145,11 @@
 
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiAccountGroup"
           size="small"
           color="primary"
           style="top:-2px"
           class="mb-1"
-          :icon="mdiAccountGroup"
         />
         {{ $t('common.myOrganizations') }}
       </h2>
@@ -187,10 +187,10 @@
       <template v-if="$uiConfig.manageSessions">
         <h2 class="text-headline-medium mt-10 mb-4">
           <v-icon
+            :icon="mdiMonitorCellphoneStar"
             size="small"
             color="primary"
             style="top:-2px"
-            :icon="mdiMonitorCellphoneStar"
           />
           {{ $t('pages.me.sessions') }}
         </h2>
@@ -205,9 +205,9 @@
               <v-list-item-subtitle>{{ dayjs(session.createdAt).format('LLL') }}{{ session.lastKeepalive ? ' - ' + dayjs(session.lastKeepalive).format('LLL') : '' }}</v-list-item-subtitle>
               <template #append>
                 <confirm-menu
-                  yes-color="warning"
                   :title="$t('pages.me.deleteSession', session)"
                   :alert="$t('pages.me.deleteSessionWarning', {duration: duration($uiConfig.jwtDurations.idToken * 1000).humanize()})"
+                  yes-color="warning"
                   location="top end"
                   @confirm="deleteSession.execute(session.id)"
                 >
@@ -217,8 +217,8 @@
                       :aria-label="$t('common.delete')"
                       v-bind="props"
                       variant="text"
-                      icon
                       color="warning"
+                      icon
                     >
                       <v-icon :icon="mdiDelete" />
                     </v-btn>
@@ -235,10 +235,10 @@
 
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiCog"
           size="small"
           color="primary"
           style="top:-2px"
-          :icon="mdiCog"
         />
         {{ $t('pages.me.settings') }}
       </h2>
@@ -260,11 +260,11 @@
           v-model="defaultOrg"
           :label="$t('pages.me.defaultOrg')"
           :disabled="readonly"
-          name="defaultOrg"
           :items="defaultOrgItems"
-          clearable
+          name="defaultOrg"
           variant="outlined"
           density="compact"
+          clearable
           @update:model-value="() => save.execute()"
         />
       </template>

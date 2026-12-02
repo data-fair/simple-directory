@@ -6,18 +6,18 @@
     <template #activator="{props}">
       <v-fab
         :title="$t('pages.organization.addNhi')"
+        :icon="mdiPlus"
         size="small"
         color="admin"
         class="mx-2"
-        :icon="mdiPlus"
         v-bind="props"
       />
     </template>
 
     <v-card
-      data-iframe-height
       :width="500"
       :loading="!editNhi"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.addNhi') }}
@@ -39,61 +39,61 @@
           >
             <v-text-field
               v-model="editNhi.name"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('common.name')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="name"
-              required
               density="compact"
               variant="outlined"
               autocomplete="off"
+              required
             />
             <v-select
               v-model="editNhi.role"
-              hide-details="auto"
-              class="mb-2"
               :items="roleItems"
               :label="$t('common.role')"
               :rules="[v => !!v || '']"
+              hide-details="auto"
+              class="mb-2"
               name="role"
-              required
               density="compact"
               variant="outlined"
+              required
             />
             <v-select
               v-if="$uiConfig.manageDepartments && orga.departments && orga.departments.length"
               v-model="editNhi.department"
-              hide-details
-              class="mb-2"
               :items="orga.departments"
               :label="orga.departmentLabel || $t('common.department')"
+              class="mb-2"
               item-value="id"
               item-title="name"
               name="department"
-              clearable
               density="compact"
               variant="outlined"
+              hide-details
+              clearable
             />
             <v-text-field
               v-model="editNhi.provider.issuer"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('pages.organization.nhiIssuer')"
               :hint="$t('pages.organization.nhiKeyBindingHint')"
-              persistent-hint
               :rules="[v => !!v || !editNhi.subject || '']"
+              hide-details="auto"
+              class="mb-2"
               name="issuer"
               density="compact"
               variant="outlined"
               autocomplete="off"
+              persistent-hint
             />
             <v-text-field
               v-model="editNhi.subject"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('pages.organization.nhiSubject')"
               :rules="[v => !!v || !editNhi.provider.issuer || '']"
+              hide-details="auto"
+              class="mb-2"
               name="subject"
               density="compact"
               variant="outlined"
@@ -101,54 +101,54 @@
             />
             <v-textarea
               v-model="jwks"
-              hide-details
-              class="mb-2"
               :label="$t('pages.organization.nhiJwks')"
+              class="mb-2"
               name="jwks"
               rows="4"
               density="compact"
               variant="outlined"
+              hide-details
             />
             <v-combobox
               v-model="allowedIps"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('pages.organization.nhiAllowedIps')"
               :hint="$t('pages.organization.nhiAllowedIpsHint')"
-              persistent-hint
+              hide-details="auto"
+              class="mb-2"
               name="allowedIps"
+              density="compact"
+              variant="outlined"
+              persistent-hint
               multiple
               chips
               closable-chips
               clearable
-              density="compact"
-              variant="outlined"
             />
             <v-checkbox
               v-model="ipBinding"
-              hide-details="auto"
-              class="mb-2"
               :label="$t('pages.organization.nhiIpBinding')"
               :hint="$t('pages.organization.nhiIpBindingHint')"
-              persistent-hint
+              hide-details="auto"
+              class="mb-2"
               name="ipBinding"
               density="compact"
+              persistent-hint
             />
             <v-autocomplete
               v-model="scopes"
-              hide-details="auto"
               :items="scopeItems"
-              item-props
               :label="$t('pages.organization.nhiScopes')"
               :hint="$t('pages.organization.nhiScopesHint')"
-              persistent-hint
+              hide-details="auto"
               name="scopes"
+              density="compact"
+              variant="outlined"
+              item-props
+              persistent-hint
               multiple
               chips
               closable-chips
               clearable
-              density="compact"
-              variant="outlined"
             />
           </v-form>
         </v-card-text>

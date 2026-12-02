@@ -7,18 +7,18 @@
       <v-btn
         :title="$t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()})"
         :aria-label="$t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()})"
+        :icon="mdiPlus"
         size="small"
         color="primary"
         class="mx-2"
-        :icon="mdiPlus"
         v-bind="props"
       />
     </template>
 
     <v-card
       v-if="editDepartment"
-      data-iframe-height
       :width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.addDepartment', {departmentLabel: departmentLabel.toLowerCase()}) }}
@@ -39,14 +39,14 @@
         >
           <v-text-field
             v-model="editDepartment.name"
-            hide-details="auto"
             :label="$t('common.name')"
             :rules="[v => !!v || '']"
+            hide-details="auto"
             name="name"
-            required
             density="compact"
             variant="outlined"
             autocomplete="off"
+            required
             @keyup.enter="confirmCreate"
           />
         </v-form>
@@ -60,9 +60,9 @@
           {{ $t('common.confirmCancel') }}
         </v-btn>
         <v-btn
+          :disabled="limitReached || patchOrganization.loading.value"
           color="primary"
           variant="flat"
-          :disabled="limitReached || patchOrganization.loading.value"
           @click="confirmCreate"
         >
           {{ $t('common.confirmOk') }}

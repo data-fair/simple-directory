@@ -19,8 +19,8 @@
         </a>
         <router-link
           v-else
-          to="/"
           :title="$t('common.home')"
+          to="/"
         >
           <img
             v-if="$uiConfig.theme.logo"

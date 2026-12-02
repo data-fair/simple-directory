@@ -3,16 +3,16 @@
   <v-app-bar
     v-show="!delayedRendering"
     density="comfortable"
-    flat
     style="background-color: transparent;"
+    flat
   >
     <v-spacer />
     <lang-switcher :locales="$uiConfig.i18n.locales" />
   </v-app-bar>
   <v-row
     v-show="!delayedRendering"
-    data-iframe-height
     class="mt-6 justify-space-around"
+    data-iframe-height
   >
     <v-col
       cols="12"
@@ -23,8 +23,8 @@
           <img
             v-if="logoUrl"
             :src="logoUrl"
-            style="max-width:250px;max-height:120px;"
             :alt="sitePublic?.title || $t('pages.login.siteLogo')"
+            style="max-width:250px;max-height:120px;"
           >
           <logo
             v-else
@@ -62,16 +62,16 @@
               <v-text-field
                 id="email"
                 v-model="email"
-                density="comfortable"
-                rounded
-                variant="outlined"
                 :autofocus="true"
                 :label="$t('pages.login.emailLabel')"
                 :error-messages="emailError"
+                density="comfortable"
+                variant="outlined"
                 name="email"
                 class="mb-3"
                 hide-details="auto"
                 autocomplete="email"
+                rounded
                 @keyup.enter="preLogin"
               />
             </v-card-text>
@@ -108,17 +108,17 @@
                 <v-text-field
                   id="email"
                   v-model="email"
-                  density="comfortable"
-                  rounded
-                  variant="outlined"
                   :autofocus="!email"
                   :label="$t('pages.login.emailLabel')"
                   :error-messages="emailError"
+                  :disabled="separateEmailPasswordSteps"
+                  density="comfortable"
+                  variant="outlined"
                   name="email"
                   class="mb-3"
                   hide-details="auto"
                   autocomplete="email"
-                  :disabled="separateEmailPasswordSteps"
+                  rounded
                 />
                 <p
                   v-if="$uiConfig.passwordless && !adminMode"
@@ -136,16 +136,16 @@
                 <v-text-field
                   id="password"
                   v-model="password"
-                  density="comfortable"
-                  rounded
-                  variant="outlined"
                   :autofocus="!!email"
                   :label="$t('common.password')"
-                  name="password"
                   :type="showPassword ? 'text' : 'password'"
+                  density="comfortable"
+                  variant="outlined"
+                  name="password"
                   autocomplete="current-password"
                   class="mt-4"
                   hide-details="auto"
+                  rounded
                   @keyup.enter="passwordAuth.execute()"
                 >
                   <template #append-inner>
@@ -158,14 +158,14 @@
                     v-model="twoFACode"
                     :label="$t('pages.login.2FACode')"
                     :error-messages="twoFAError"
+                    :autofocus="true"
                     name="2fa"
                     autocomplete="one-time-code"
                     variant="outlined"
                     density="compact"
-                    rounded
                     class="mt-4"
                     hide-details="auto"
-                    :autofocus="true"
+                    rounded
                     @keyup.enter="passwordAuth.execute()"
                   >
                     <template #append>
@@ -178,11 +178,11 @@
                           <v-icon
                             v-bind="props"
                             :aria-label="$t('pages.login.2FAInfo')"
+                            :icon="mdiInformation"
                             aria-hidden="false"
                             role="img"
                             tabindex="0"
                             color="info"
-                            :icon="mdiInformation"
                           />
                         </template>
                         <div>{{ $t('pages.login.2FAInfo') }}</div>
@@ -198,10 +198,10 @@
                   v-if="!adminMode"
                   id="rememberMe"
                   v-model="rememberMe"
-                  density="comfortable"
                   :label="$t('pages.login.rememberMe')"
-                  hide-details
+                  density="comfortable"
                   color="primary"
+                  hide-details
                 />
               </v-form>
               <v-row
@@ -266,19 +266,19 @@
             </v-card-text>
             <v-card-actions>
               <v-btn
-                variant="text"
                 :disabled="passwordAuth.loading.value"
+                variant="text"
                 @click="declineAdminMode"
               >
                 {{ $t('pages.login.adminModePromptDecline') }}
               </v-btn>
               <v-spacer />
               <v-btn
+                :disabled="passwordAuth.loading.value"
+                :loading="passwordAuth.loading.value"
                 color="admin"
                 variant="flat"
                 class="text-uppercase"
-                :disabled="passwordAuth.loading.value"
-                :loading="passwordAuth.loading.value"
                 @click="acceptAdminMode"
               >
                 {{ $t('pages.login.adminModePromptAccept') }}
@@ -346,13 +346,13 @@
                   :autofocus="true"
                   :label="$t('pages.login.emailLabel')"
                   :rules="[v => !!v || '']"
+                  :disabled="!!invitPayload"
                   name="createuser-email"
-                  required
                   variant="outlined"
                   density="compact"
-                  rounded
                   autocomplete="email"
-                  :disabled="!!invitPayload"
+                  required
+                  rounded
                 />
 
                 <v-text-field
@@ -362,8 +362,8 @@
                   name="firstname"
                   variant="outlined"
                   density="compact"
-                  rounded
                   autocomplete="given-name"
+                  rounded
                   @keyup.enter="createUser.execute()"
                 />
 
@@ -374,8 +374,8 @@
                   name="lastname"
                   variant="outlined"
                   density="compact"
-                  rounded
                   autocomplete="family-name"
+                  rounded
                   @keyup.enter="createUser.execute()"
                 />
 
@@ -383,9 +383,9 @@
                   id="newUserPassword"
                   v-model="newUser.password"
                   :label="$t('common.password')"
-                  name="newUserPassword"
                   :rules="newUserPasswordErrors"
                   :type="showNewUserPassword ? 'text' : 'password'"
+                  name="newUserPassword"
                   validate-on="invalid-input"
                   autocomplete="new-password"
                   variant="outlined"
@@ -402,8 +402,8 @@
                   v-model="newUserPassword2"
                   :label="$t('pages.login.newPassword2')"
                   :rules="newUserPassword2Errors"
-                  name="newUserPassword2"
                   :type="showNewUserPassword2 ? 'text' : 'password'"
+                  name="newUserPassword2"
                   validate-on="invalid-input"
                   autocomplete="new-password"
                   variant="outlined"
@@ -427,10 +427,10 @@
               </v-btn>
               <v-spacer />
               <v-btn
+                :disabled="createUser.loading.value"
                 color="primary"
                 variant="flat"
                 class="text-uppercase"
-                :disabled="createUser.loading.value"
                 @click="createUser.execute()"
               >
                 {{ $t('pages.login.createUserConfirm') }}
@@ -516,14 +516,14 @@
                   :autofocus="true"
                   :label="$t('pages.login.newPassword')"
                   :rules="newPasswordErrors"
-                  name="newPassword"
                   :type="showNewPassword ? 'text' : 'password'"
+                  name="newPassword"
                   validate-on="invalid-input"
                   autocomplete="new-password"
                   variant="outlined"
                   density="compact"
-                  rounded
                   class="mb-2"
+                  rounded
                 >
                   <template #append-inner>
                     <password-reveal v-model="showNewPassword" />
@@ -533,8 +533,8 @@
                   v-model="newPassword2"
                   :label="$t('pages.login.newPassword2')"
                   :rules="newPassword2Errors"
-                  name="newPassword2"
                   :type="showNewPassword2 ? 'text' : 'password'"
+                  name="newPassword2"
                   validate-on="invalid-input"
                   autocomplete="new-password"
                   variant="outlined"
@@ -592,13 +592,13 @@
                 <v-text-field
                   v-model="configure2FACode"
                   :label="$t('pages.login.configure2FACode')"
+                  :autofocus="true"
                   autocomplete="one-time-code"
                   inputmode="numeric"
                   density="compact"
                   variant="outlined"
-                  rounded
                   style="max-width: 210px;"
-                  :autofocus="true"
+                  rounded
                   @keyup.enter="validate2FA.execute()"
                 />
               </template>
@@ -642,10 +642,10 @@
                 <v-btn
                   :title="$t('pages.login.recovery2FADownload')"
                   :aria-label="$t('pages.login.recovery2FADownload')"
+                  :icon="mdiDownload"
                   variant="text"
                   class="mx-0"
                   color="warning"
-                  :icon="mdiDownload"
                   @click="downloadRecovery"
                 />
               </p>
@@ -689,9 +689,9 @@
                   :rules="[v => !!v || '']"
                   name="organizationName"
                   autocomplete="organization"
-                  required
                   variant="outlined"
                   density="compact"
+                  required
                   rounded
                 />
               </template>
@@ -710,9 +710,9 @@
               </v-btn>
               <v-btn
                 v-else
+                :href="redirect"
                 color="primary"
                 variant="flat"
-                :href="redirect"
               >
                 {{ $t('common.continue') }}
               </v-btn>
@@ -727,10 +727,10 @@
             <v-card-actions>
               <v-spacer />
               <v-btn
+                :href="redirect"
                 color="primary"
                 variant="flat"
                 class="text-uppercase"
-                :href="redirect"
               >
                 {{ $t('common.continue') }}
               </v-btn>
@@ -782,8 +782,8 @@
         class="mt-4"
       >
         <a
-          class="text-primary"
           :href="$uiConfig.maildev.url"
+          class="text-primary"
         >{{ $t('pages.login.maildevLink') }}</a>
       </p>
     </v-col>

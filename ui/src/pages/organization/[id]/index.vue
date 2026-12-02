@@ -2,19 +2,19 @@
 <template lang="html">
   <v-container
     v-if="orga"
-    data-iframe-height
     style="max-width:650px;"
+    data-iframe-height
   >
     <h2
       id="info"
-      class="text-headline-medium"
       :class="orga.created ? 'mb-0' : 'mb-4'"
+      class="text-headline-medium"
     >
       <v-icon
+        :icon="mdiAccountGroup"
         size="large"
         color="primary"
         style="top:-2px"
-        :icon="mdiAccountGroup"
         class="mb-2"
       />
       {{ $t('common.organization') + ' ' + orga.name }}
@@ -41,10 +41,10 @@
         :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
         name="name"
-        required
         variant="outlined"
         density="compact"
         autocomplete="off"
+        required
       />
       <v-textarea
         v-model="orga.description"
@@ -73,8 +73,8 @@
             <template #activator="{props}">
               <v-icon
                 v-bind="props"
-                color="info"
                 :icon="mdiInformation"
+                color="info"
               />
             </template>
             <div v-html="$t('pages.organization.departmentLabelHelp', {defaultDepartmentLabel: $uiConfig.defaultDepartmentLabel || t('common.department')})" />
@@ -100,10 +100,10 @@
         :messages="[$t('pages.organization.2FARolesMsg')]"
         :placeholder="$t('pages.organization.2FARoles')"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
-        multiple
         name="2FARoles"
         density="compact"
         style="max-width:650px"
+        multiple
         @update:model-value="set2FARoles"
       />
 
@@ -113,10 +113,10 @@
       >
         <v-spacer />
         <v-btn
+          :disabled="patchOrganization.loading.value"
           color="primary"
           variant="elevated"
           class="text-uppercase"
-          :disabled="patchOrganization.loading.value"
           @click="save"
         >
           {{ $t('common.save') }}
@@ -176,16 +176,16 @@
     <v-container
       v-if="isSiteAdmin"
       id="site-users"
-      fluid
       class="pa-0"
+      fluid
     >
       <v-row class="mt-3 mx-0">
         <h2 class="text-headline-medium mt-10 mb-4">
           <v-icon
+            :icon="mdiAccountMultiple"
             size="small"
             color="primary"
             style="top:-2px"
-            :icon="mdiAccountMultiple"
           />
           {{ $t('pages.organization.siteUsersTitle') }}
         </h2>

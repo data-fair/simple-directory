@@ -1,18 +1,18 @@
 <template>
   <v-alert
+    :icon="mdiShieldAlert"
     border="start"
     color="admin"
     class="my-4"
     variant="outlined"
-    :icon="mdiShieldAlert"
   >
     <v-switch
       v-model="orgStorage.active"
       :label="$t('pages.orgStorage.activate')"
+      :disabled="!user.adminMode"
       class="mt-0"
       color="admin"
       hide-details
-      :disabled="!user.adminMode"
     />
     <div
       v-if="orgStorage.active"
@@ -27,16 +27,16 @@
       v-if="orgStorage.active && user.adminMode"
       v-model="ldapConfig"
       :label="$t('pages.orgStorage.ldap')"
-      rows="20"
       :error-messages="configParsingError"
+      rows="20"
     />
     <v-row class="ma-0">
       <v-spacer />
       <v-btn
         v-if="user.adminMode"
+        :disabled="patch.loading.value || !diff"
         color="admin"
         class="text-uppercase"
-        :disabled="patch.loading.value || !diff"
         @click="patch.execute()"
       >
         {{ $t('common.save') }}

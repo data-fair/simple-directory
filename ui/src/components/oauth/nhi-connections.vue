@@ -12,8 +12,8 @@
     <div
       v-for="client of clients"
       :key="client.clientId"
-      class="d-flex align-center"
       :data-client-id="client.clientId"
+      class="d-flex align-center"
     >
       <!-- the name of a dynamic client is chosen by whoever registered it: text only -->
       <span class="text-body-medium">
@@ -24,9 +24,9 @@
         - {{ client.scopes.join(' ') }}
       </span>
       <confirm-menu
-        yes-color="warning"
         :title="$t('pages.organization.revokeNhiConnectionsTitle', { name: client.name })"
         :alert="$t('pages.organization.revokeNhiConnectionsWarning', { duration: duration($uiConfig.jwtDurations.nhiToken * 1000).humanize() })"
+        yes-color="warning"
         location="top end"
         @confirm="revoke.execute(client.clientId)"
       >
@@ -37,8 +37,8 @@
             v-bind="props"
             variant="text"
             density="compact"
-            icon
             color="warning"
+            icon
           >
             <v-icon :icon="mdiDelete" />
           </v-btn>

@@ -34,12 +34,12 @@
           :items="nhiItems"
           :label="$t('pages.oauthConsent.nhi')"
           :hint="$t('pages.oauthConsent.nhiHint')"
-          persistent-hint
           density="comfortable"
           variant="outlined"
-          rounded
           class="mt-4"
           name="nhi"
+          persistent-hint
+          rounded
         />
 
         <template v-if="chosenNhi">
@@ -55,10 +55,10 @@
           :label="$t('pages.oauthConsent.lifetime')"
           density="comfortable"
           variant="outlined"
-          rounded
-          hide-details
           class="mt-4"
           name="lifetime"
+          rounded
+          hide-details
         />
       </template>
     </template>

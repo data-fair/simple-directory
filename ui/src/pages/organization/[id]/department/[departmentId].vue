@@ -1,15 +1,15 @@
 <template lang="html">
   <v-container
     v-if="orga.data.value && department"
-    data-iframe-height
     style="max-width:650px;"
+    data-iframe-height
   >
     <h2 class="text-headline-medium mb-4">
       <v-icon
+        :icon="mdiAccountGroup"
         size="large"
         color="primary"
         style="top:-2px"
-        :icon="mdiAccountGroup"
       />
       {{ orga.data.value.name }} - {{ department.name }} ({{ department.id }})
     </h2>

@@ -14,10 +14,10 @@
       :headers="headers"
       :items="oauthTokens.data.value?.results"
       :loading="oauthTokens.loading.value"
+      :items-per-page="10000"
       class="elevation-1"
       item-key="id"
       hide-default-footer
-      :items-per-page="10000"
     >
       <template #item="props">
         <tr>

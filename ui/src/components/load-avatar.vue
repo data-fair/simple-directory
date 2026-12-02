@@ -14,8 +14,8 @@
       <!-- the current avatar, the timestamp forces a reload after an upload or a reset -->
       <template #prepend>
         <v-avatar
-          size="40"
           :image="`${avatarUrl}?t=${timestamp}`"
+          size="40"
         />
       </template>
       <!-- a declared slot renders its container and margin even when empty -->
@@ -25,30 +25,30 @@
       >
         <v-btn
           v-if="canValidate"
-          color="primary"
-          size="small"
           :icon="mdiCheck"
           :title="$t('common.validate')"
           :aria-label="$t('common.validate')"
           :loading="validate.loading.value"
+          color="primary"
+          size="small"
           @click="validate.execute()"
         />
         <confirm-menu
           v-else
-          yes-color="warning"
           :title="$t('pages.avatar.reset')"
+          yes-color="warning"
           location="top end"
           @confirm="reset.execute()"
         >
           <template #activator="{props}">
             <v-btn
-              color="warning"
-              variant="text"
-              size="small"
               :icon="mdiDelete"
               :title="$t('pages.avatar.reset')"
               :aria-label="$t('pages.avatar.reset')"
               :loading="reset.loading.value"
+              color="warning"
+              variant="text"
+              size="small"
               v-bind="props"
             />
           </template>

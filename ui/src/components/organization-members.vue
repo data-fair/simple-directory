@@ -1,15 +1,15 @@
 <template>
   <v-container
-    fluid
     class="pa-0"
+    fluid
   >
     <v-row class="mt-3 mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
+          :icon="mdiAccount"
           size="small"
           color="primary"
           style="top:-2px"
-          :icon="mdiAccount"
         />
         {{ orgStorage === 'true' ? $t('common.orgStorageMembers') : $t('common.members') }} <span v-if="members">({{ $n(members.count) }})</span>
         <add-member-menu
@@ -28,13 +28,13 @@
         />
         <v-btn
           v-if="isAdminOrga"
-          icon
-          color="primary"
-          class="mx-2"
-          size="small"
           :href="csvUrl"
           :title="$t('common.downloadCsv')"
           :aria-label="$t('common.downloadCsv')"
+          color="primary"
+          class="mx-2"
+          size="small"
+          icon
         >
           <v-icon :icon="mdiFileTable" />
         </v-btn>
@@ -53,12 +53,12 @@
         <v-text-field
           v-model="q"
           :label="$t('common.search')"
+          :append-inner-icon="mdiMagnify"
           name="search"
           variant="solo"
           density="comfortable"
-          :append-inner-icon="mdiMagnify"
-          clearable
           hide-details="auto"
+          clearable
         />
       </v-col>
       <v-col :cols="filterMemberCols">
@@ -69,8 +69,8 @@
           name="role"
           variant="solo"
           density="comfortable"
-          clearable
           hide-details="auto"
+          clearable
         />
       </v-col>
       <v-col
@@ -83,11 +83,11 @@
           :label="orga.departmentLabel || $t('common.department')"
           item-value="id"
           item-title="name"
-          clearable
           name="department"
           variant="solo"
           density="comfortable"
           hide-details="auto"
+          clearable
         />
       </v-col>
       <v-col
@@ -100,11 +100,11 @@
           :label="$t('common.creationStep')"
           item-value="id"
           item-title="name"
-          clearable
           name="storage"
           variant="solo"
           density="comfortable"
           hide-details="auto"
+          clearable
         />
       </v-col>
     </v-row>
@@ -182,10 +182,10 @@
                 :title="$t('common.asAdmin')"
                 :aria-label="$t('common.asAdmin')"
                 :icon="mdiAccountSwitch"
+                :disabled="!member.emailConfirmed"
                 color="admin"
                 variant="text"
                 density="compact"
-                :disabled="!member.emailConfirmed"
                 @click="asAdmin(member)"
               />
             </v-list-item-action>

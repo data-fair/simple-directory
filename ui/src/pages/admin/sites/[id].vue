@@ -71,11 +71,11 @@
     <v-row class="ma-0 mt-4">
       <v-spacer />
       <v-btn
+        :disabled="patchSite.loading.value || site.loading.value || sites.loading.value"
+        :loading="patchSite.loading.value || site.loading.value"
         color="primary"
         variant="flat"
         class="text-uppercase"
-        :disabled="patchSite.loading.value || site.loading.value || sites.loading.value"
-        :loading="patchSite.loading.value || site.loading.value"
         @click="confirmEdit"
       >
         {{ $t('common.save') }}

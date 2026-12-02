@@ -7,17 +7,17 @@
       <v-btn
         :title="$t('pages.organization.editMember')"
         :aria-label="$t('pages.organization.editMember')"
-        variant="text"
         :icon="mdiPencil"
+        variant="text"
         density="compact"
         v-bind="props"
       />
     </template>
     <v-card
       v-if="editMember"
-      data-iframe-height
-      width="500"
       :loading="loading"
+      width="500"
+      data-iframe-height
     >
       <v-card-title>
         {{ $t('pages.organization.confirmEditMemberTitle', {name: member.name}) }}
@@ -39,8 +39,8 @@
             :label="$t('common.role')"
             density="compact"
             variant="outlined"
-            hide-details
             class="mb-2"
+            hide-details
           />
           <v-autocomplete
             v-if="$uiConfig.manageDepartments && orga.departments && orga.departments.length && !department"
@@ -50,11 +50,11 @@
             item-value="id"
             item-title="name"
             name="department"
-            clearable
             variant="outlined"
             density="compact"
-            hide-details
             class="mb-2"
+            clearable
+            hide-details
           />
           <v-alert
             v-if="isSelf && changed"
@@ -75,9 +75,9 @@
           {{ $t('common.confirmCancel') }}
         </v-btn>
         <v-btn
+          :disabled="member.readOnly || blocked || loading"
           variant="flat"
           color="warning"
-          :disabled="member.readOnly || blocked || loading"
           @click="menu = false;$emit('save', editMember)"
         >
           {{ $t('common.confirmOk') }}

@@ -1,12 +1,12 @@
 <template>
   <v-container
     v-if="invit"
-    fluid
     class="pa-0"
+    fluid
   >
     <v-alert
-      color="info"
       :value="true"
+      color="info"
       variant="outlined"
       density="compact"
       class="mb-2"
@@ -42,10 +42,10 @@
       <p>
         <v-btn
           :text="$t('common.login')"
+          :href="loginUrl(undefined, {email: invit.e})"
           variant="flat"
           color="primary"
           class="text-uppercase"
-          :href="loginUrl(undefined, {email: invit.e})"
         />
       </p>
       <p class="my-4">
@@ -54,10 +54,10 @@
       <p>
         <v-btn
           :text="$t('common.signin')"
+          :href="loginUrl(undefined, {email: invit.e, step: 'createUser'})"
           variant="flat"
           color="primary"
           class="text-uppercase"
-          :href="loginUrl(undefined, {email: invit.e, step: 'createUser'})"
         />
       </p>
     </template>
@@ -81,16 +81,16 @@
           v-for="userOrg in otherUserOrgs"
           :key="userOrg.id"
           :model-value="!!(selectedUserOrg && selectedUserOrg.id === userOrg.id)"
-          color="primary"
           :label="userOrg.name"
-          hide-details
           :disabled="userOrg.role !== 'admin' || !!userOrg.department"
+          color="primary"
+          hide-details
           @update:model-value="v => toggleSelectedUserOrg(userOrg, v as boolean)"
         />
         <v-checkbox
           v-model="createNewOrg"
-          color="primary"
           :label="$t('pages.partnerInvitation.createOrg')"
+          color="primary"
           hide-details
           @update:model-value="selectedUserOrg = null"
         />
@@ -106,10 +106,10 @@
       <p v-if="createNewOrg">
         <v-text-field
           v-model="createOrganizationName"
+          :label="$t('pages.partnerInvitation.newOrgName')"
           class="create-org-name"
           density="compact"
           variant="outlined"
-          :label="$t('pages.partnerInvitation.newOrgName')"
         >
           <template #append>
             <v-btn

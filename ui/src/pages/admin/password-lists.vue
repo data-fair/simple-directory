@@ -18,17 +18,17 @@
     <v-file-input
       v-model="file"
       v-container
-      accept=".csv,.txt"
       :label="$t('pages.admin.passwordLists.newFile')"
+      accept=".csv,.txt"
       variant="outlined"
       density="compact"
       style="max-width:650px;"
     >
       <template #append>
         <v-btn
-          color="primary"
           :disabled="!file"
           :loading="upload.loading.value"
+          color="primary"
           @click="upload.execute()"
         >
           {{ $t('common.load') }}
@@ -58,8 +58,8 @@
         </template>
         <template #append>
           <confirm-menu
-            yes-color="warning"
             :title="$t('pages.admin.passwordLists.confirmDelete')"
+            yes-color="warning"
             @confirm="deletePasswordList.execute(passwordList)"
           >
             <template #activator="{props}">
@@ -68,8 +68,8 @@
                 :aria-label="$t('common.delete')"
                 v-bind="props"
                 variant="text"
-                icon
                 color="warning"
+                icon
               >
                 <v-icon :icon="mdiDelete" />
               </v-btn>

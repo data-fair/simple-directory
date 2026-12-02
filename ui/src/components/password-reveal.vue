@@ -1,12 +1,12 @@
 <template>
   <v-btn
+    :icon="visible ? mdiEyeOffOutline : mdiEyeOutline"
+    :title="label"
+    :aria-label="label"
     type="button"
     variant="text"
     density="comfortable"
     size="small"
-    :icon="visible ? mdiEyeOffOutline : mdiEyeOutline"
-    :title="label"
-    :aria-label="label"
     @click="toggle"
   />
   <!--
