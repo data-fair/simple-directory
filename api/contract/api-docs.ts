@@ -93,6 +93,28 @@ export default {
         }
       }
     },
+    '/api/auth/my-session': {
+      get: {
+        tags: ['Authentication'],
+        summary: 'Read the state of the current session',
+        operationId: 'getMySession',
+        // the scope gate lets every scoped session read it (who am I): an oauth2 requirement with no scope
+        security: [{ oauth2: [] }],
+        responses: {
+          200: {
+            description: 'The session state: the user, the active account and its role, the scopes the session is restricted to. Empty without a session.',
+            content: { 'application/json': { schema: { type: 'object' } } }
+          }
+        },
+        'x-agent': {
+          name: 'get_session',
+          title: { en: 'Read my session', fr: 'Lire ma session' },
+          description: 'Who you act as: the user or machine identity (NHI) of the session, the active account (an organization, with its department if any, or a user) with your role in it, and the scopes the session is restricted to (absent: unrestricted). Use the account\'s type and id where a tool asks for the active account.',
+          annotations: { readOnlyHint: true, openWorldHint: false },
+          response: { concise: ['user', 'account', 'accountRole', 'scopes'], detailed: true }
+        }
+      }
+    },
     '/api/auth/passwordless': {
       post: {
         tags: ['Authentication'],
