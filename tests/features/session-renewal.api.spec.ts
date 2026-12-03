@@ -73,4 +73,42 @@ test.describe('Session renewal', () => {
     editIdToken(ax, p => { p.id = 'test_sd_ccherryholme1' })
     await assert.rejects(ax.post('/api/auth/keepalive'), { status: 401 })
   })
+
+  test('renewal of a switched session takes the names from the stored users', async () => {
+    const ax = await axiosAuth({ email: 'admin@test.com', adminMode: true }) as AxiosAuthInstance
+    await ax.post('/api/auth/asadmin', { id: 'test_sd_dmeadus0' })
+    const switched = decodePayload(readIdToken(ax))
+    editIdToken(ax, p => { p.name = 'Someone Else'; p.asAdmin = { ...p.asAdmin, name: 'Another Admin' } })
+    const payload = readSetIdToken(await ax.post('/api/auth/keepalive'))
+    assert.equal(payload.name, switched.name)
+    assert.equal(payload.asAdmin.name, switched.asAdmin.name)
+  })
+
+  test('renewal of a switched session keeps the organization of the superadmin only if they are a member', async () => {
+    const ax = await axiosAuth({ email: 'admin@test.com', adminMode: true }) as AxiosAuthInstance
+    await ax.post('/api/auth/asadmin', { id: 'test_sd_dmeadus0' })
+    editIdToken(ax, p => { p.asAdminOrg = { id: 'test_sd_KWqAGZ4mG', name: 'Not a member', role: 'admin' } })
+    const payload = readSetIdToken(await ax.post('/api/auth/keepalive'))
+    assert.ok(!payload.asAdminOrg)
+  })
+
+  test('leaving a switch restores the admin mode only in the session that made the switch', async () => {
+    // a session of the superadmin without admin mode
+    const normalAx = await axiosAuth({ email: 'admin@test.com' }) as AxiosAuthInstance
+    // another one, with admin mode, switched to an account
+    const adminAx = await axiosAuth({ email: 'admin@test.com', adminMode: true }) as AxiosAuthInstance
+    await adminAx.post('/api/auth/asadmin', { id: 'test_sd_dmeadus0' })
+    // the switched id_token carried into the session without admin mode
+    for (const key of ['id_token', 'id_token_sign']) {
+      const cookie = adminAx.cookieJar.getCookiesSync(directoryUrl + '/').find(c => c.key === key)
+      assert.ok(cookie)
+      normalAx.cookieJar.setCookieSync(`${key}=${cookie.value}; Path=/`, cookieUrl)
+    }
+    await assert.rejects(normalAx.delete('/api/auth/asadmin'), { status: 401 })
+    assert.ok(!(await normalAx.get('/api/auth/me').catch(() => ({ data: {} }))).data.adminMode)
+
+    // the session that made the switch gets its admin mode back
+    await adminAx.delete('/api/auth/asadmin')
+    assert.ok((await adminAx.get('/api/auth/me')).data.adminMode)
+  })
 })

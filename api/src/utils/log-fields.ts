@@ -5,6 +5,7 @@
 // different notion and uses the owner* names.
 // Config-free on purpose.
 import type { LogContext } from '@data-fair/lib-node/log.js'
+import type { SessionState } from '@data-fair/lib-express'
 
 // mutable bag of explicit fields, filled along a route as the user / owner become known
 export type LogFields = LogContext
@@ -26,4 +27,17 @@ export function ownerLogFields (owner: AccountLike): { ownerKey: string, ownerDe
 
 export function orgLogFields (org: { id: string, name?: string }, department?: string) {
   return ownerLogFields({ type: 'organization', id: org.id, name: org.name, department })
+}
+
+// on a route where the session middleware only decoded the id_token (keepalive), its claims are not an
+// actor: the actor fields of the context are emptied and the claimed user is kept apart
+export function unverifiedActorFields (session: SessionState): LogContext {
+  return { userId: undefined, userName: undefined, accountKey: undefined, accountDep: undefined, accountName: undefined, claimedUserId: session.user?.id }
+}
+
+// the actor of a session built from the stored user and a membership checked against it
+export function sessionActorFields (userId: string, name: string | undefined, org?: { id: string, name?: string, department?: string }): LogContext {
+  const userName = name || undefined
+  if (org) return { userId, userName, accountKey: 'organization.' + org.id, accountDep: org.department || undefined, accountName: org.name || undefined }
+  return { userId, userName, accountKey: 'user.' + userId, accountDep: undefined, accountName: userName }
 }

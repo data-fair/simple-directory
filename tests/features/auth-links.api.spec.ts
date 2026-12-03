@@ -39,6 +39,22 @@ test.describe('Links of the authentication emails and redirects', () => {
     }
   })
 
+  test('a form login redirects only where a login redirect is allowed', async () => {
+    const config = await getServerConfig()
+    const ax = await axios()
+    const form = (redirect: string) => ax.post('/api/auth/password', new URLSearchParams({ email: 'dmeadus0@answers.com', password: 'TestPasswd01' }), {
+      params: { redirect },
+      headers: { 'content-type': 'application/x-www-form-urlencoded' },
+      validateStatus: () => true
+    })
+    const refused = await form('https://other.example/')
+    assert.equal(refused.status, 400)
+    assert.ok(!refused.headers['set-cookie']?.some((c: string) => c.startsWith('id_token=') && !c.startsWith('id_token=;')))
+    const accepted = await form(config.publicUrl + '/me')
+    assert.equal(accepted.status, 302)
+    assert.equal(accepted.headers.location, config.publicUrl + '/me')
+  })
+
   test('a login redirect is refused on an url that only shares a prefix with the current site', async () => {
     const config = await getServerConfig()
     const ax = await axios()
