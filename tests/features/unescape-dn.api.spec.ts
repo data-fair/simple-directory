@@ -2,7 +2,7 @@ import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
 import { mock } from 'node:test'
 import { testEnvAx } from '../support/axios.ts'
-import { initMongo, closeMongo } from '../support/unit.ts'
+import { initMongo } from '../support/unit.ts'
 import { unescapeNonAsciiInDn } from '../../api/src/utils/dn.ts'
 import ldap from 'ldapjs'
 
@@ -62,7 +62,6 @@ test.describe('LDAP checkPassword sends unescaped DN to bind', () => {
 
   test.afterAll(async () => {
     await cleanTestData()
-    await closeMongo()
   })
 
   test('bind DN contains raw e, not hex-escaped \\c3\\a9', async () => {
