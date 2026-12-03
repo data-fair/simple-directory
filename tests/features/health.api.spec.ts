@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
 import { axios, axiosAuth, testEnvAx } from '../support/axios.ts'
-import { initMongo, closeMongo } from '../support/unit.ts'
+import { initMongo } from '../support/unit.ts'
 
 test.describe('health', () => {
   test.beforeEach(async () => {
@@ -28,9 +28,6 @@ test.describe('ldap health check', () => {
   test.beforeAll(async () => {
     // the LDAP storage prefills its cache in mongo
     await initMongo()
-  })
-  test.afterAll(async () => {
-    await closeMongo()
   })
 
   test('connects and binds, fails on an unreachable directory', async () => {
