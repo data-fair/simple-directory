@@ -182,8 +182,6 @@ export const exchangeTokenCurrent = (serverSession: ServerSession, jti: string |
   return !!jti && jti === serverSession.previousJti && inGraceWindow
 }
 
-// the server session of the request's exchange token, when it is a live and current session of this
-// user: the id_token alone (short lived, readable by scripts) does not identify one
 // the verified exchange token of the request, if any
 export const reqExchangeInfo = async (req: Request): Promise<SessionInfoPayload | undefined> => {
   const exchangeToken = req.cookies?.id_token_ex
@@ -195,6 +193,8 @@ export const reqExchangeInfo = async (req: Request): Promise<SessionInfoPayload 
   }
 }
 
+// the server session of the request's exchange token, when it is a live and current session of this
+// user: the id_token alone (short lived, readable by scripts) does not identify one
 export const reqServerSessionId = async (req: Request, user: User): Promise<string | undefined> => {
   const info = await reqExchangeInfo(req)
   if (!info) return undefined
@@ -477,11 +477,10 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
   if (sessionState.user.rememberMe) payload.rememberMe = 1
   if (adminUser) {
     payload.asAdmin = { id: adminUser.id, name: adminUser.name }
-    // the organization the superadmin switched from, kept only if they are still a member of it
-    const asAdminOrg = sessionState.user.asAdminOrg
-    if (asAdminOrg && adminUser.organizations.some(o => o.id === asAdminOrg.id && (o.department || null) === (asAdminOrg.department || null))) {
-      payload.asAdminOrg = asAdminOrg
-    }
+    // the organization the superadmin switched from, as stored, kept only if they are still a member of it
+    const claimedOrg = sessionState.user.asAdminOrg
+    const asAdminOrg = claimedOrg && adminUser.organizations.find(o => o.id === claimedOrg.id && (o.department || null) === (claimedOrg.department || null))
+    if (asAdminOrg) payload.asAdminOrg = asAdminOrg
     payload.name = user.name + ' (administration)'
     delete payload.isAdmin
   } else {
