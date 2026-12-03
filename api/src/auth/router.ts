@@ -28,6 +28,7 @@ import { OidcValidationError, issuerParameterMatches } from '../oauth/oidc-jwt.t
 import { type Saml2RelayState, getUserAttrs as getSamlUserAttrs } from '../saml2/service.ts'
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { setLoginBinding, checkLoginBinding } from './login-binding.ts'
+import { urlUnder } from '../utils/url-under.ts'
 import dayjs from 'dayjs'
 import { userLogFields, type LogFields } from '../utils/log-fields.ts'
 
@@ -716,7 +717,9 @@ router.post('/action', async (req, res, next) => {
   let user = await storage.getUserByEmail(body.email, accountMainSite)
   Object.assign(logFields, userLogFields(user))
   let action = body.action as ActionPayload['action']
-  const requestedTarget = body.target || `${reqSiteUrl(req)}/simple-directory/login`
+  // the link carries the action token: it stays on the simple-directory pages of the current site
+  const defaultTarget = `${reqSiteUrl(req)}/simple-directory/login`
+  const requestedTarget = body.target && urlUnder(body.target, `${reqSiteUrl(req)}/simple-directory`) ? body.target : defaultTarget
   let linkTarget = requestedTarget
   let redirectAfter: string | undefined
 

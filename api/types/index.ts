@@ -83,6 +83,8 @@ export type SessionInfoPayload = {
   session: string
   user: string
   adminMode?: 1
+  // id of the account a superadmin switched to (POST /api/auth/asadmin), user stays the superadmin
+  asAdmin?: string
   // IP address the session is bound to, cf config.adminSessionIpBinding
   ip?: string
   // id of this token, rotated at each keepalive to detect the replay of a stolen token
