@@ -234,10 +234,11 @@ export const setSessionCookies = async (req: Request, res: Response, sitePath: s
   // or options.exp is set, in which case the caller (an NHI exchange) always passes a non-null
   // marker string — see the route in auth/router.ts.
   const sessionInfo: SessionInfoPayload = { user: payload.id, session: serverSessionId as string, adminMode: payload.adminMode }
-  // case of asAdmin
-  if (existingServerSessionInfo && existingServerSessionInfo.adminMode && payload.id !== existingServerSessionInfo.user) {
+  // case of asAdmin: the server session still belongs to the superadmin, the account switched to is recorded
+  if (existingServerSessionInfo && existingServerSessionInfo.adminMode && existingServerSessionInfo.session === serverSessionId && payload.id !== existingServerSessionInfo.user) {
     sessionInfo.adminMode = 1
     sessionInfo.user = existingServerSessionInfo.user
+    sessionInfo.asAdmin = payload.id
   }
 
   // (the NHI exchange sets payload.boundIp itself, see the /nhi-token route: it is an opt-in
@@ -416,15 +417,17 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
     throw httpError(401, 'session bound to another IP address')
   }
   let serverSession: ServerSession | undefined
-  if (sessionState.user.asAdmin) {
-    const adminUser = await storage.getUser(sessionState.user.asAdmin.id)
-    if (!adminUser) throw httpError(401, 'unknown user')
-    if (!adminUser.isAdmin) throw httpError(401, 'the "asAdmin" user is not a superadmin')
-    if (serverSessionInfo.user !== adminUser.id) {
+  let adminUser: User | undefined
+  if (serverSessionInfo.asAdmin) {
+    // a switched session: the exchange token belongs to the superadmin and names the account switched to
+    if (serverSessionInfo.asAdmin !== user.id) {
       await logout(req, res)
-      log.info('a user in asAdmin mode with another user\'s exchange token tried to prolongate a session', { code: 'sd.auth.keepalive.fail' })
+      log.info('a user in asAdmin mode with an exchange token switched to another account tried to prolongate a session', { code: 'sd.auth.keepalive.fail' })
       throw httpError(401, 'missing session information')
     }
+    adminUser = await storage.getUser(serverSessionInfo.user)
+    if (!adminUser) throw httpError(401, 'unknown user')
+    if (!adminUser.isAdmin) throw httpError(401, 'the "asAdmin" user is not a superadmin')
     serverSession = adminUser.sessions?.find(s => s.id === serverSessionInfo.session)
     if (!serverSession) {
       await logout(req, res)
@@ -460,12 +463,13 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
 
   const site = await reqSite(req)
   const payload = getTokenPayload(user, site)
-  if (sessionState.user.isAdmin && sessionState.user.adminMode && !removeAdminMode) payload.adminMode = 1
+  // payload.isAdmin comes from the stored user (getTokenPayload), adminMode from the exchange token
+  if (payload.isAdmin && serverSessionInfo.adminMode && !adminUser && !removeAdminMode) payload.adminMode = 1
   if (sessionState.user.rememberMe) payload.rememberMe = 1
-  if (sessionState.user.asAdmin) {
-    payload.asAdmin = sessionState.user.asAdmin
+  if (adminUser) {
+    payload.asAdmin = { id: adminUser.id, name: adminUser.name }
     payload.asAdminOrg = sessionState.user.asAdminOrg
-    payload.name = sessionState.user.name
+    payload.name = user.name + ' (administration)'
     delete payload.isAdmin
   } else {
     if (!storage.readonly) {

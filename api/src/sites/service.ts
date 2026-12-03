@@ -7,6 +7,7 @@ import mongo from '#mongo'
 import memoize from 'memoizee'
 import Debug from 'debug'
 import { ownerFilter } from '../utils/owner-filter.ts'
+import { urlUnder } from '../utils/url-under.ts'
 
 const debugRedirectSite = Debug('redirect-site')
 
@@ -42,7 +43,7 @@ export const getSiteBaseUrl = (site: Site) => {
 // It is honoured for presentation only — reqSite() below still returns
 // undefined on that host, so identity and trust rules are untouched.
 // See docs/architecture/main-site-config.md
-export const isMainSiteUrl = (siteUrl: string) => config.publicUrl.startsWith(siteUrl)
+export const isMainSiteUrl = (siteUrl: string) => urlUnder(config.publicUrl, siteUrl)
 
 export const isMainSiteDoc = (site: Pick<Site, 'host' | 'path'>) =>
   isMainSiteUrl(`${publicUrl.protocol}//${site.host}${site.path ?? ''}`)
@@ -59,7 +60,7 @@ export const getMainSiteDoc = memoize(async (): Promise<Site | undefined> => {
 export const getRedirectSite = async (req: Request, redirect: string) => {
   const currentSiteUrl = reqSiteUrl(req)
   const currentSite = await reqSite(req)
-  if (redirect.startsWith(currentSiteUrl)) return currentSite
+  if (urlUnder(redirect, currentSiteUrl)) return currentSite
   const redirectSite = await getSiteByUrl(redirect)
   const user = reqUser(req)
   if (user?.adminMode) return redirectSite
@@ -103,7 +104,7 @@ export const getRedirectSite = async (req: Request, redirect: string) => {
 
 export const reqSite = async (req: Request): Promise<Site | undefined> => {
   const siteUrl = reqSiteUrl(req)
-  if (siteUrl && !config.publicUrl.startsWith(siteUrl) && siteUrl !== `http://simple-directory:${config.port}`) {
+  if (siteUrl && !urlUnder(config.publicUrl, siteUrl) && siteUrl !== `http://simple-directory:${config.port}`) {
     if (!config.manageSites) throw httpError(400, `multi-sites not supported by this install of simple-directory, url=${siteUrl}, declared url=${config.publicUrl}`)
     const site = await getSiteByUrl(siteUrl)
     if (!site && !config.acceptUnknownSite) throw httpError(404, 'unknown site')
