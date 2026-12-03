@@ -16,6 +16,7 @@ import type { OAuthProvider } from '../oauth/service.ts'
 import type { OpenIDConnect1 } from '../../config/type/index.ts'
 import { lastIpInfo } from '../utils/ip-info.ts'
 import { revokeGrants } from '../oauth-server/grants.ts'
+import { sessionActorFields } from '../utils/log-fields.ts'
 
 // delay during which the previous exchange token is still accepted, so that concurrent
 // keepalives (multiple tabs) do not look like a stolen token being replayed.
@@ -181,17 +182,22 @@ export const exchangeTokenCurrent = (serverSession: ServerSession, jti: string |
   return !!jti && jti === serverSession.previousJti && inGraceWindow
 }
 
-// the server session of the request's exchange token, when it is a live and current session of this
-// user: the id_token alone (short lived, readable by scripts) does not identify one
-export const reqServerSessionId = async (req: Request, user: User): Promise<string | undefined> => {
+// the verified exchange token of the request, if any
+export const reqExchangeInfo = async (req: Request): Promise<SessionInfoPayload | undefined> => {
   const exchangeToken = req.cookies?.id_token_ex
   if (typeof exchangeToken !== 'string' || !exchangeToken) return undefined
-  let info: SessionInfoPayload
   try {
-    info = await session.verifyToken(exchangeToken) as SessionInfoPayload
+    return await session.verifyToken(exchangeToken) as SessionInfoPayload
   } catch {
     return undefined
   }
+}
+
+// the server session of the request's exchange token, when it is a live and current session of this
+// user: the id_token alone (short lived, readable by scripts) does not identify one
+export const reqServerSessionId = async (req: Request, user: User): Promise<string | undefined> => {
+  const info = await reqExchangeInfo(req)
+  if (!info) return undefined
   const serverSession = info.user === user.id ? user.sessions?.find(s => s.id === info.session) : undefined
   if (!serverSession || !exchangeTokenCurrent(serverSession, info.jti)) return undefined
   return info.session
@@ -416,6 +422,9 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
     log.alert('a session bound to another IP tried to prolongate a session', { code: 'sd.auth.keepalive.ip' })
     throw httpError(401, 'session bound to another IP address')
   }
+  // on this route the id_token is only decoded: its claims say which session the client holds, they
+  // never grant anything. Privileges, names and the switched account come from the stored users and
+  // from the verified exchange token
   let serverSession: ServerSession | undefined
   let adminUser: User | undefined
   if (serverSessionInfo.asAdmin) {
@@ -468,7 +477,10 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
   if (sessionState.user.rememberMe) payload.rememberMe = 1
   if (adminUser) {
     payload.asAdmin = { id: adminUser.id, name: adminUser.name }
-    payload.asAdminOrg = sessionState.user.asAdminOrg
+    // the organization the superadmin switched from, as stored, kept only if they are still a member of it
+    const claimedOrg = sessionState.user.asAdminOrg
+    const asAdminOrg = claimedOrg && adminUser.organizations.find(o => o.id === claimedOrg.id && (o.department || null) === (claimedOrg.department || null))
+    if (asAdminOrg) payload.asAdminOrg = asAdminOrg
     payload.name = user.name + ' (administration)'
     delete payload.isAdmin
   } else {
@@ -495,7 +507,7 @@ export const keepalive = async (req: Request, res: Response, _user?: User, remov
   }
   await setSessionCookies(req, res, reqSitePath(req), payload, serverSessionInfo.session, userOrg, { keepExchangeJti })
 
-  log.info('a session was successfully prolongated', { code: 'sd.auth.keepalive.ok' })
+  log.info('a session was successfully prolongated', { code: 'sd.auth.keepalive.ok', ...sessionActorFields(user.id, payload.name, userOrg) })
 }
 
 // after validating auth (password, passwordless or oaut), we prepare a redirect to /token_callback

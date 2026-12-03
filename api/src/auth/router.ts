@@ -5,11 +5,11 @@ import { reqUser, reqIp, reqSiteUrl, reqUserAuthenticated, session, httpError, r
 import bodyParser from 'body-parser'
 import Cookies from 'cookies'
 import Debug from 'debug'
-import { sendMailI18n, postUserIdentityWebhook, getOidcProviderId, oauthGlobalProviders, initOidcProvider, getOAuthProviderById, getOAuthProviderByState, reqSite, reqAccountMainSite, getSiteByUrl, getSiteBaseUrl, getRedirectSite, check2FASession, is2FAValid, is2FARequired, cookie2FAName, getTokenPayload, prepareCallbackUrl, signToken, decodeToken, setSessionCookies, getDefaultUserOrg, logout, keepalive, logoutOAuthToken, readOAuthToken, writeOAuthToken, authProviderMemberInfo, patchCoreAuthUser, saml2ServiceProvider, initServerSession, getSamlProviderById, authProviderLoginCallback, getDefaultLoginRedirect } from '#services'
+import { sendMailI18n, postUserIdentityWebhook, getOidcProviderId, oauthGlobalProviders, initOidcProvider, getOAuthProviderById, getOAuthProviderByState, reqSite, reqAccountMainSite, getSiteByUrl, getSiteBaseUrl, getRedirectSite, check2FASession, is2FAValid, is2FARequired, cookie2FAName, getTokenPayload, prepareCallbackUrl, signToken, decodeToken, setSessionCookies, getDefaultUserOrg, logout, keepalive, logoutOAuthToken, readOAuthToken, writeOAuthToken, authProviderMemberInfo, patchCoreAuthUser, saml2ServiceProvider, initServerSession, getSamlProviderById, authProviderLoginCallback, getDefaultLoginRedirect, reqExchangeInfo } from '#services'
 import type { OrganizationMembership } from '@data-fair/lib-express'
 import type { SdStorage } from '../storages/interface.ts'
 import type { ActionPayload, ServerSession, Site, User } from '#types'
-import log from '@data-fair/lib-node/log.js'
+import log, { withLogContext } from '@data-fair/lib-node/log.js'
 import emailValidator from 'email-validator'
 import { reqI18n, __, I18nHttpError } from '#i18n'
 import limiter from '../utils/limiter.ts'
@@ -30,7 +30,7 @@ import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { setLoginBinding, checkLoginBinding } from './login-binding.ts'
 import { urlUnder } from '../utils/url-under.ts'
 import dayjs from 'dayjs'
-import { userLogFields, type LogFields } from '../utils/log-fields.ts'
+import { userLogFields, unverifiedActorFields, type LogFields } from '../utils/log-fields.ts'
 
 const debug = Debug('auth')
 
@@ -290,12 +290,15 @@ router.post('/password', rejectCoreIdUser, async (req, res, next) => {
   log.info('a user successfully authenticated using password', { code: 'sd.auth.password.ok', ...logFields })
   // this is used by data-fair app integrated login
   if (req.is('application/x-www-form-urlencoded')) {
+    // same rule as the callback url of the other mode (prepareCallbackUrl), before any session is created
+    const redirect = getDefaultLoginRedirect(reqSiteUrl(req), query.redirect)
+    await getRedirectSite(req, redirect)
     const serverSession = initServerSession(req)
     await storage.addUserSession(user.id, serverSession)
     await confirmLog(storage, user, serverSession)
     await setSessionCookies(req, res, reqSitePath(req), payload, serverSession.id, getDefaultUserOrg(user, site, orgId, depId))
     debug(`Password based authentication of user ${user.name}, form mode`)
-    res.redirect(getDefaultLoginRedirect(reqSiteUrl(req), query.redirect))
+    res.redirect(redirect)
   } else {
     const redirectSite = query.redirect ? (await getSiteByUrl(query.redirect)) : site
     const callbackUrl = (await prepareCallbackUrl(req, payload, query.redirect, getDefaultUserOrg(user, redirectSite, orgId, depId), body.orgStorage)).href
@@ -599,7 +602,9 @@ router.get('/token_callback', async (req, res, next) => {
   res.send(token)
 }) */
 
-router.post('/keepalive', async (req, res, next) => {
+// the session middleware only decoded the id_token on this route (onlyDecode): no actor in the log
+// context until keepalive has verified the session
+router.post('/keepalive', (req, res, next) => withLogContext(unverifiedActorFields(reqSession(req)), next), async (req, res, next) => {
   // session.init was configured so that on this route we only decode the token not validate it
   const session = reqSessionAuthenticated(req)
   const loggedUser = session.user
@@ -803,14 +808,21 @@ router.post('/asadmin', async (req, res, next) => {
 router.delete('/asadmin', async (req, res, next) => {
   const loggedUser = reqUserAuthenticated(req)
   if (!loggedUser.asAdmin) throw httpError(403, 'This functionality is for admins only')
+  // the switch is undone in the server session that made it, recorded in its verified exchange token
+  const exchangeInfo = await reqExchangeInfo(req)
+  if (!exchangeInfo || exchangeInfo.asAdmin !== loggedUser.id || exchangeInfo.user !== loggedUser.asAdmin.id) {
+    log.info('a user in asAdmin mode with a session that was not switched to this account tried to leave it', { code: 'sd.auth.asadmin.fail' })
+    throw httpError(401, 'missing session information')
+  }
   const storage = storages.globalStorage
-  const user = await storage.getUser(loggedUser.asAdmin.id)
+  const user = await storage.getUser(exchangeInfo.user)
   if (!user) return res.status(401).send('User does not exist anymore')
   const site = await reqSite(req)
   const payload = getTokenPayload(user, site)
-  if (payload.isAdmin) payload.adminMode = 1
+  if (payload.isAdmin && exchangeInfo.adminMode) payload.adminMode = 1
   debug(`Exchange session token for user ${user.name} from an asAdmin session`)
-  await setSessionCookies(req, res, reqSitePath(req), payload, null, loggedUser.asAdminOrg ?? getDefaultUserOrg(user, site))
+  const asAdminOrg = loggedUser.asAdminOrg && user.organizations.find(o => o.id === loggedUser.asAdminOrg?.id && (o.department || null) === (loggedUser.asAdminOrg?.department || null))
+  await setSessionCookies(req, res, reqSitePath(req), payload, null, asAdminOrg ?? getDefaultUserOrg(user, site))
 
   log.info('a session as a user from an admin session was terminated', { code: 'sd.auth.asadmin.done' })
 

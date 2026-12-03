@@ -28,35 +28,7 @@ test.describe('Session management', () => {
     await assert.rejects(axiosAuth('notauser@test.com'), () => true)
   })
 
-  // TODO: this test manipulates cookies directly and doesn't work against external server
-  // because the session exchange token flow behaves differently through nginx
-  test.skip('Refresh token', async () => {
-    const ax = await axiosAuth('dmeadus0@answers.com')
-    let res = await ax.post('/api/auth/keepalive')
-    assert.equal(res.status, 204)
-    assert.ok(res.headers['set-cookie']?.[0].startsWith('id_token='))
-    assert.ok(res.headers['set-cookie']?.[1].startsWith('id_token_sign='))
-
-    // if the main token is finished, exchange should still work
-    ax.cookieJar.setCookie('id_token_sign=; Path=/', cookieUrl)
-    await assert.rejects(ax.get('/api/auth/me'), { status: 404 })
-    res = await ax.post('/api/auth/keepalive')
-    assert.equal(res.status, 204)
-    assert.ok(res.headers['set-cookie']?.[0].startsWith('id_token='))
-    assert.ok(res.headers['set-cookie']?.[1].startsWith('id_token_sign='))
-    res = await ax.get('/api/auth/me')
-
-    ax.cookieJar.setCookie('id_token_sign=; Path=/', cookieUrl)
-    ax.cookieJar.setCookie('id_token_ex=; Path=/simple-directory/', cookieUrl)
-    // Create a fake JWT that will be rejected (no valid signature)
-    const fakePayloadHeader = Buffer.from(JSON.stringify({ alg: 'RS256', kid: 'simple-directory' })).toString('base64url')
-    const fakePayloadBody = Buffer.from(JSON.stringify({ id: '_superadmin', isAdmin: true, adminMode: true, organizations: [] })).toString('base64url')
-    const fakeToken = `${fakePayloadHeader}.${fakePayloadBody}`
-    ax.cookieJar.setCookie(`id_token=${fakeToken}; Path=/`, cookieUrl)
-    await assert.rejects(ax.post('/api/auth/keepalive'), { status: 401 })
-  })
-
-  // TODO: same as above — cookie manipulation doesn't work through nginx
+  // TODO: cookie manipulation doesn't work through nginx
   test.skip('Store a user sessions info', async () => {
     const ax = await axiosAuth('dmeadus0@answers.com')
     let user = (await ax.get('/api/users/test_sd_dmeadus0')).data

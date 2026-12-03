@@ -25,6 +25,34 @@ below are concentrated on the keepalive route. The `id_token` remains usable
 until it expires: this is the accepted 15 minute window, narrowed for
 superadmins by the IP binding below.
 
+## What keepalive trusts
+
+The renewal must work with an expired `id_token`, so on `POST /api/auth/keepalive`
+the session middleware only **decodes** it (`onlyDecode`, `api/src/utils/session-only-decode.ts`):
+its signature is not checked, and every claim in it may have been written by the
+client. Its claims only say which session the client holds; nothing in the renewed
+token is copied from them:
+
+- the user, its memberships and `isAdmin` come from storage (`getTokenPayload`);
+- `adminMode` is kept only when the stored user is a superadmin **and** the
+  verified exchange token carries `adminMode`, and never in a switched session;
+- an account switch (`POST /api/auth/asadmin`) is recorded in the exchange
+  token (`asAdmin`, the id of the account switched to, `user` staying the
+  superadmin): only that record makes a session a switched one, and the `id`
+  of the `id_token` must match it. The names (`name`, `asAdmin.name`) are rebuilt
+  from the stored users, `asAdminOrg` is kept only if the superadmin is a member
+  of it. `DELETE /api/auth/asadmin` checks the same record, and gives the admin
+  mode back only if the exchange token carries it;
+- the organization of the renewed session (`id_token_org`, `id_token_dep`,
+  `id_token_role`) must be one of the stored memberships;
+- the log lines of the route carry no actor from the decoded token: the context
+  keeps it apart as `claimedUserId`, and the success line names the verified
+  actor (`unverifiedActorFields`, `sessionActorFields` in `api/src/utils/log-fields.ts`).
+
+A new claim read at keepalive follows the same rule: from storage or from the
+verified exchange token, never from the `id_token`. `tests/features/session-renewal.api.spec.ts`
+forges the decoded claims; extend it with the claim.
+
 ## Server sessions
 
 Each authentication creates a `ServerSession` (`user.sessions`, stored in mongo
