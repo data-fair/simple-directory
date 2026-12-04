@@ -5,7 +5,20 @@ import { axios, createUser, deleteAllEmails, loginBindingCookie, mockOidcControl
 
 // a token_callback url turns into a session for whoever opens it: redirect flows make it single use,
 // links sent by email stay reusable (mail scanners prefetch them)
-const open = (url: string) => axios()(url, { validateStatus: (s: number) => s === 302 })
+const open = (url: string, cookies?: string[]) => axios()(url, {
+  validateStatus: (s: number) => s === 302,
+  headers: cookies ? { Cookie: cookies.map(c => c.split(';')[0]).join('; ') } : {}
+})
+
+// a second opening (a security proxy that fetches the url before the browser) creates no session
+// and shows no error: it goes on with the session the first one created, or to the login form
+const assertReusedToLogin = (res: any, email: string) => {
+  assert.ok(!res.headers['set-cookie']?.length)
+  const location = new URL(res.headers.location)
+  assert.ok(location.pathname.endsWith('/simple-directory/login'), location.href)
+  assert.equal(location.searchParams.get('error'), null)
+  assert.equal(location.searchParams.get('email'), email)
+}
 
 test.describe('token_callback single use', () => {
   test.beforeEach(async () => {
@@ -20,8 +33,48 @@ test.describe('token_callback single use', () => {
     assert.ok((first.headers['set-cookie']?.length ?? 0) >= 3)
     assert.ok(!first.headers.location.includes('error='))
     const second = await open(callbackUrl)
+    assertReusedToLogin(second, 'single@test.com')
+  })
+
+  test('a callback url opened again with the session it created goes on to its redirect', async () => {
+    await createUser('again@test.com')
+    const callbackUrl = (await axios().post('/api/auth/password', { email: 'again@test.com', password: 'TestPasswd01' })).data
+    const first = await open(callbackUrl)
+    const second = await open(callbackUrl, first.headers['set-cookie'])
     assert.ok(!second.headers['set-cookie']?.length)
-    assert.equal(new URL(second.headers.location).searchParams.get('error'), 'invalidToken')
+    assert.equal(second.headers.location, first.headers.location)
+  })
+
+  test('a callback url opened again with the session of another user creates no session', async () => {
+    await createUser('owner@test.com')
+    await createUser('other@test.com')
+    const callbackUrl = (await axios().post('/api/auth/password', { email: 'owner@test.com', password: 'TestPasswd01' })).data
+    const otherCallbackUrl = (await axios().post('/api/auth/password', { email: 'other@test.com', password: 'TestPasswd01' })).data
+    await open(callbackUrl)
+    const otherSession = await open(otherCallbackUrl)
+    const second = await open(callbackUrl, otherSession.headers['set-cookie'])
+    assertReusedToLogin(second, 'owner@test.com')
+  })
+
+  test('an invited user whose account creation callback is opened twice is a member and lands on the login form', async () => {
+    await testEnvAx.patch('/config', { alwaysAcceptInvitation: false, multiRoles: false })
+    const { ax } = await createUser('inviter@test.com')
+    const org = (await ax.post('/api/organizations', { name: 'test' })).data
+    ax.setOrg(org.id)
+    const mail = await waitForMail(() => ax.post('/api/invitations', { id: org.id, name: org.name, email: 'invited@test.com', role: 'user' }))
+    const accept = await open(mail.link)
+    const invitToken = new URL(accept.headers.location).searchParams.get('invit_token')
+    assert.ok(invitToken)
+    const anonymousAx = axios()
+    const token = (await anonymousAx.get('/api/auth/anonymous-action')).data
+    const callbackUrl = (await anonymousAx.post('/api/users', { email: 'invited@test.com', password: 'TestPasswd01', token }, { params: { invit_token: invitToken } })).data
+    const first = await open(callbackUrl)
+    assert.ok((first.headers['set-cookie']?.length ?? 0) >= 3)
+    const second = await open(callbackUrl)
+    assertReusedToLogin(second, 'invited@test.com')
+    assert.equal(new URL(second.headers.location).searchParams.get('id_token_org'), org.id)
+    const members = (await ax.get(`/api/organizations/${org.id}/members`)).data.results
+    assert.ok(members.find((m: any) => m.email === 'invited@test.com'))
   })
 
   test('a passwordless email link stays reusable', async () => {
@@ -48,8 +101,7 @@ test.describe('token_callback single use', () => {
     const first = await open(callbackUrl)
     assert.ok((first.headers['set-cookie']?.length ?? 0) >= 3)
     const second = await open(callbackUrl)
-    assert.ok(!second.headers['set-cookie']?.length)
-    assert.equal(new URL(second.headers.location).searchParams.get('error'), 'invalidToken')
+    assertReusedToLogin(second, 'cbsso@test.com')
   })
 
   test('a session id_token cannot be exchanged for a new session', async () => {

@@ -474,13 +474,14 @@ router.get('/token_callback', async (req, res, next) => {
   if (decoded.temporary !== true || decoded.action) return redirectError('invalidToken')
 
   // redirect flows: the temporary token is single use (emailed links carry no cbJti and stay reusable)
+  // a second opening creates no session, see below
+  let reused = false
   if (decoded.cbJti) {
     try {
       await mongo.usedCallbackTokens.insertOne({ _id: decoded.cbJti, usedAt: new Date(), expiresAt: new Date(decoded.exp * 1000) })
     } catch (err: any) {
       if (err.code !== 11000) throw err
-      log.warn('a token_callback url was opened twice, the second use is refused', { code: 'sd.auth.callback.reuse', ...logFields })
-      return redirectError('invalidToken')
+      reused = true
     }
   }
 
@@ -508,6 +509,24 @@ router.get('/token_callback', async (req, res, next) => {
   } catch (err) {
     log.alert(`a token_callback redirect to ${reboundRedirect} was rejected as off-site`, { code: 'sd.auth.callback.redirect-rejected', ...logFields })
     reboundRedirect = getDefaultLoginRedirect(reqSiteUrl(req))
+  }
+
+  // some corporate security proxies fetch the url before (or after) the browser: the first opening
+  // made the session, the other one must not end on an error page. With the session of this user it
+  // goes on to the redirect, without it to the login form (the work of the flow, an accepted invitation
+  // for example, is already done)
+  if (reused) {
+    if (reqUser(req)?.id === user.id) {
+      log.info('a token_callback url was opened again with the session it created', { code: 'sd.auth.callback.reuse-same-session', ...logFields })
+      return res.redirect(reboundRedirect)
+    }
+    log.warn('a token_callback url was opened twice, the second use is sent to the login form', { code: 'sd.auth.callback.reuse', ...logFields })
+    const loginUrl = new URL(`${reqSiteUrl(req)}/simple-directory/login`)
+    loginUrl.searchParams.set('email', user.email)
+    if (query.id_token_org) loginUrl.searchParams.set('id_token_org', query.id_token_org)
+    if (query.id_token_dep) loginUrl.searchParams.set('id_token_dep', query.id_token_dep)
+    loginUrl.searchParams.set('redirect', reboundRedirect)
+    return res.redirect(loginUrl.href)
   }
 
   const site = await reqSite(req)
