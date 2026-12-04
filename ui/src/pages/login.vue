@@ -342,7 +342,7 @@
                   v-model="email"
                   :autofocus="true"
                   :label="$t('pages.login.emailLabel')"
-                  :rules="[v => !!v || '']"
+                  :rules="[v => !!v || $t('common.required')]"
                   :disabled="!!invitPayload"
                   name="createuser-email"
                   variant="outlined"
@@ -686,7 +686,7 @@
                 <v-text-field
                   v-model="createOrganization.name"
                   :label="$t('common.organizationName')"
-                  :rules="[v => !!v || '']"
+                  :rules="[v => !!v || $t('common.required')]"
                   name="organizationName"
                   autocomplete="organization"
                   variant="outlined"

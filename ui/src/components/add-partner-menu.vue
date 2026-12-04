@@ -44,7 +44,7 @@
             <v-text-field
               v-model="editPartner.name"
               :label="$t('common.orgName')"
-              :rules="[v => !!v || '']"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="name"
               density="compact"
@@ -55,7 +55,7 @@
             <v-text-field
               v-model="editPartner.contactEmail"
               :label="$t('common.contactEmail')"
-              :rules="[v => !!v || '']"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="contactEmail"
               density="compact"

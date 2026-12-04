@@ -32,7 +32,7 @@
             :label="$t('common.organization')"
             :items="orgItems"
             :loading="search.loading.value"
-            :rules="[v => !!v || '']"
+            :rules="[v => !!v || $t('common.required')]"
             item-title="name"
             item-value="id"
             name="partnerOrg"

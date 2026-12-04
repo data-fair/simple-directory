@@ -32,7 +32,7 @@
           <v-text-field
             v-model="editDepartment.id"
             :label="$t('common.id')"
-            :rules="[v => !!v || '', v => v && !!v.match(/^[ a-zA-Z0-9]*$/) || $t('pages.organization.departmentIdInvalid')]"
+            :rules="[v => !!v || $t('common.required'), v => v && !!v.match(/^[ a-zA-Z0-9]*$/) || $t('pages.organization.departmentIdInvalid')]"
             class="mb-2"
             name="id"
             density="compact"
@@ -42,7 +42,7 @@
           <v-text-field
             v-model="editDepartment.name"
             :label="$t('common.name')"
-            :rules="[v => !!v || '']"
+            :rules="[v => !!v || $t('common.required')]"
             name="name"
             density="compact"
             variant="outlined"

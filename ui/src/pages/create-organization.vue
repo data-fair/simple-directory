@@ -10,7 +10,7 @@
       <v-text-field
         v-model="newOrga.name"
         :label="$t('common.name')"
-        :rules="[v => !!v || '']"
+        :rules="[v => !!v || $t('common.required')]"
         name="name"
         class="mb-4"
         required

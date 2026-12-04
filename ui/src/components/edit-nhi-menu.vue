@@ -34,7 +34,7 @@
           <v-text-field
             v-model="editNhi.name"
             :label="$t('common.name')"
-            :rules="[v => !!v || '']"
+            :rules="[v => !!v || $t('common.required')]"
             class="mb-2"
             name="name"
             density="compact"
@@ -46,7 +46,7 @@
             v-model="editNhi.role"
             :items="roleItems"
             :label="$t('common.role')"
-            :rules="[v => !!v || '']"
+            :rules="[v => !!v || $t('common.required')]"
             class="mb-2"
             name="role"
             density="compact"
@@ -70,7 +70,7 @@
             <v-text-field
               v-model="editNhi.provider.issuer"
               :label="$t('pages.organization.nhiIssuer')"
-              :rules="[v => !!v || '']"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="issuer"
               density="compact"
@@ -81,7 +81,7 @@
             <v-text-field
               v-model="editNhi.subject"
               :label="$t('pages.organization.nhiSubject')"
-              :rules="[v => !!v || '']"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="subject"
               density="compact"

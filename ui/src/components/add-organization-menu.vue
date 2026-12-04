@@ -42,7 +42,7 @@
           <v-text-field
             v-model="editOrganization.name"
             :label="$t('common.name')"
-            :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
+            :rules="[v => !!v || $t('common.required'), v => v.length < 150 || $t('common.tooLong')]"
             class="mb-2"
             name="name"
             variant="outlined"

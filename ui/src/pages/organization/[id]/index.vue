@@ -38,7 +38,7 @@
       <v-text-field
         v-model="orga.name"
         :label="$t('common.name')"
-        :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
+        :rules="[v => !!v || $t('common.required'), v => v.length < 150 || $t('common.tooLong')]"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
         name="name"
         variant="outlined"

@@ -14,7 +14,7 @@
     >
       <v-text-field
         v-model="message.from"
-        :rules="[v => !!v || '']"
+        :rules="[v => !!v || $t('common.required'), v => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) || $t('common.invalidEmail')]"
         :disabled="token.loading.value"
         :label="$t('pages.contact.from')"
         name="email"
@@ -24,7 +24,7 @@
       />
       <v-text-field
         v-model="message.subject"
-        :rules="[v => !!v || '']"
+        :rules="[v => !!v || $t('common.required')]"
         :disabled="token.loading.value"
         :label="$t('pages.contact.subject')"
         name="subject"
@@ -33,7 +33,7 @@
       />
       <v-textarea
         v-model="message.text"
-        :rules="[v => !!v || '']"
+        :rules="[v => !!v || $t('common.required')]"
         :disabled="token.loading.value"
         :label="$t('pages.contact.text')"
         name="text"

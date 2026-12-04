@@ -40,7 +40,7 @@
           <v-text-field
             v-model="editDepartment.name"
             :label="$t('common.name')"
-            :rules="[v => !!v || '']"
+            :rules="[v => !!v || $t('common.required')]"
             name="name"
             density="compact"
             variant="outlined"
