@@ -165,9 +165,12 @@ with a short lived `temporary` token signed with the session key, possibly on an
 - `token_callback` accepts only tokens with `temporary: true` and no `action`. Session `id_token`s and emailed
   action tokens (`changePassword`, `changeHost`) are signed with the same key and must not start a session.
 - The tokens of redirect flows carry a single use `cbJti` (`prepareCallbackUrl`). `token_callback` records it
-  in `used-callback-tokens` (TTL index on the token's own expiry) and refuses a second presentation
-  (`sd.auth.callback.reuse`). A URL leaked through history, logs or a referrer is dead once the legitimate
-  browser used it.
+  in `used-callback-tokens` (TTL index on the token's own expiry) and never creates a second session from it.
+  A URL leaked through history, logs or a referrer is dead once the legitimate browser used it. The second
+  presentation is not an error page, because some corporate security proxies fetch the URL once more around
+  the browser's own request: with a verified session of the same user (the cookies the first one set) it
+  redirects to the target (`sd.auth.callback.reuse-same-session`), otherwise to the login form with the
+  email filled in (`sd.auth.callback.reuse`).
 - Emailed links (passwordless login, account confirmation, unconfirmed account resend) carry no `cbJti`:
   mail scanners prefetch links, a single use token would be burnt before the user clicks. They stay valid
   until expiry.

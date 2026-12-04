@@ -124,7 +124,8 @@ single use of redirect flow callback tokens, `token_callback` accepting only tem
 For redirect flows the callback URL goes through `prepareCallbackUrl`, which signs a temporary token carrying a
 `cbJti`, and `token_callback` (possibly on another domain, for secondary sites) turns it into a server session.
 `token_callback` accepts only tokens with `temporary: true` and no `action`; it records the `cbJti` in
-`mongo.usedCallbackTokens` (TTL on the token's own expiry) and refuses a second use (`sd.auth.callback.reuse`).
+`mongo.usedCallbackTokens` (TTL on the token's own expiry) and creates no session on a second use: it goes on
+to the target with the session of the same user, else to the login form (`sd.auth.callback.reuse`).
 See [`session-theft-protections.md`](session-theft-protections.md). Emailed links (passwordless login, account
 confirmation, unconfirmed account resend) carry no `cbJti` and stay reusable until expiry, because mail
 scanners prefetch links.
