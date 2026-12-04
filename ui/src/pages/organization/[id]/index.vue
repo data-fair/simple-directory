@@ -207,8 +207,6 @@
 <script setup lang="ts">
 import type { VForm } from 'vuetify/components'
 import { getAccountRole } from '@data-fair/lib-vue/session'
-import DfToc from '@data-fair/lib-vuetify/toc.vue'
-import DfTutorialAlert from '@data-fair/lib-vuetify/tutorial-alert.vue'
 
 const session = useSession()
 const orgId = useRoute<'/organization/[id]/'>().params.id

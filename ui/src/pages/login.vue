@@ -7,7 +7,7 @@
     flat
   >
     <v-spacer />
-    <lang-switcher :locales="$uiConfig.i18n.locales" />
+    <df-lang-switcher :locales="$uiConfig.i18n.locales" />
   </v-app-bar>
   <v-row
     v-show="!delayedRendering"
@@ -186,7 +186,7 @@
                     </template>
                   </v-text-field>
                 </template>
-                <ui-notif-alert
+                <df-ui-notif-alert
                   :notif="passwordAuth.notif.value ?? passwordlessAuth.notif.value"
                   :alert-props="{variant: 'text', class: 'pb-0'}"
                 />
@@ -226,7 +226,7 @@
                   >{{ $t('pages.login.changePassword') }}</a>
                 </p>
               </v-row>
-              <ui-notif-alert
+              <df-ui-notif-alert
                 :notif="changePasswordAction.notif.value"
                 :alert-props="{variant: 'text', class: 'pt-0'}"
               />
@@ -333,7 +333,7 @@
                 ref="createUserForm"
                 class="d-flex flex-column ga-4"
               >
-                <ui-notif-alert
+                <df-ui-notif-alert
                   :notif="createUser.notif.value"
                   :alert-props="{variant:'text'}"
                 />
@@ -546,7 +546,7 @@
                   </template>
                 </v-text-field>
 
-                <ui-notif-alert
+                <df-ui-notif-alert
                   :notif="changePassword.notif.value"
                   :alert-props="{variant: 'text'}"
                 />
@@ -672,7 +672,7 @@
                 {{ $t('pages.login.createUserOrganizationHelp') }}
               </v-alert>
 
-              <ui-notif-alert
+              <df-ui-notif-alert
                 :notif="createOrga.notif.value"
                 :alert-props="{variant:'text'}"
               />
@@ -800,8 +800,6 @@ import type { PostPasswordlessAuthReq } from '@sd/api/doc/auth/post-passwordless
 import type { PostPasswordAuthReq } from '@sd/api/doc/auth/post-password-req/index.ts'
 import type { PostActionAuthReq } from '@sd/api/doc/auth/post-action-req/index.ts'
 import { jwtDecode } from 'jwt-decode'
-import UiNotifAlert from '@data-fair/lib-vuetify/ui-notif-alert.vue'
-import LangSwitcher from '@data-fair/lib-vuetify/lang-switcher.vue'
 import debugModule from 'debug'
 import { validatePassword } from '@sd/shared/password'
 

@@ -17,7 +17,7 @@
         </v-container>
       </div>
       <df-navigation-right-target v-if="scrollable" />
-      <ui-notif />
+      <df-ui-notif />
     </v-main>
     <!--<v-footer
       v-if="!embed && !isLoginPage"
@@ -30,7 +30,6 @@
 </template>
 
 <script lang="ts" setup>
-import uiNotif from '@data-fair/lib-vuetify/ui-notif.vue'
 import inIframe from '@data-fair/lib-utils/in-iframe.js'
 
 const session = useSession()

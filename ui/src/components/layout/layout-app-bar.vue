@@ -118,7 +118,7 @@
         {{ $t('pages.contact.title') }}
       </v-btn>
     </v-toolbar-items>
-    <personal-menu>
+    <df-personal-menu>
       <template #actions-before="{}">
         <v-list-item
           to="/me"
@@ -139,16 +139,13 @@
         </v-list-item>
         <v-divider />
       </template>
-    </personal-menu>
-    <theme-switcher />
-    <lang-switcher :locales="$uiConfig.i18n.locales" />
+    </df-personal-menu>
+    <df-theme-switcher />
+    <df-lang-switcher :locales="$uiConfig.i18n.locales" />
   </v-app-bar>
 </template>
 
 <script lang="ts" setup>
-import PersonalMenu from '@data-fair/lib-vuetify/personal-menu.vue'
-import LangSwitcher from '@data-fair/lib-vuetify/lang-switcher.vue'
-import ThemeSwitcher from '@data-fair/lib-vuetify/theme-switcher.vue'
 
 const { user, organization, siteRole } = useSession()
 const { isAccountMainSite } = useStore()
