@@ -34,6 +34,20 @@ test.describe('Session renewal', () => {
     await testEnvAx.post('/seed')
   })
 
+  test('a renewal refused for an unverified session ends no session of the user it names', async () => {
+    const victim1 = await axiosAuth('dhannan8@4shared.com') as AxiosAuthInstance
+    const victim2 = await axiosAuth('dhannan8@4shared.com') as AxiosAuthInstance
+    const ax = await axiosAuth('dmeadus0@answers.com') as AxiosAuthInstance
+    editIdToken(ax, p => { p.id = 'test_sd_dhannan8' })
+    const unsigned = (payload: any) => [{ alg: 'RS256', typ: 'JWT' }, payload].map(p => Buffer.from(JSON.stringify(p)).toString('base64url')).join('.') + '.x'
+    for (const session of [{ $ne: '' }, 'unknown']) {
+      ax.cookieJar.setCookieSync(`id_token_ex=${unsigned({ session, user: 'test_sd_dhannan8', exp: Math.floor(Date.now() / 1000) + 600 })}; Path=/simple-directory/`, cookieUrl)
+      await assert.rejects(ax.post('/api/auth/keepalive'), { status: 401 })
+    }
+    await victim1.post('/api/auth/keepalive')
+    await victim2.post('/api/auth/keepalive')
+  })
+
   test('renewal takes privileges from the stored user, not from the cookie claims', async () => {
     const ax = await axiosAuth('dmeadus0@answers.com') as AxiosAuthInstance
     editIdToken(ax, p => { p.isAdmin = 1; p.adminMode = 1 })

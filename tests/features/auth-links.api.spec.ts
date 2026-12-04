@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
-import { axios, testEnvAx, waitForMail, getServerConfig } from '../support/axios.ts'
+import { axios, testEnvAx, waitForMail, getServerConfig, createUser } from '../support/axios.ts'
 
 const actionMail = async (target: string) => {
   const ax = await axios()
@@ -53,6 +53,31 @@ test.describe('Links of the authentication emails and redirects', () => {
     const accepted = await form(config.publicUrl + '/me')
     assert.equal(accepted.status, 302)
     assert.equal(accepted.headers.location, config.publicUrl + '/me')
+  })
+
+  test('the email of a passwordless login of an unknown address keeps its link on the current site', async () => {
+    const config = await getServerConfig()
+    const ax = await axios()
+    for (const [redirect, expected] of [['https://other.example/', config.publicUrl + '/me'], [config.publicUrl + '/me?x=1', config.publicUrl + '/me?x=1']]) {
+      const mail = await waitForMail(
+        () => ax.post('/api/auth/passwordless', { email: 'unknown-address@test.com' }, { params: { redirect } }),
+        (m) => m.to === 'unknown-address@test.com'
+      )
+      assert.ok(!JSON.stringify(mail).includes('other.example'), `redirect ${redirect} reached the mail`)
+      assert.ok(JSON.stringify(mail).includes(expected), `redirect ${redirect} lost`)
+    }
+  })
+
+  test('an invitation or a partner invitation only redirects to a known site', async () => {
+    const config = await getServerConfig()
+    const { ax } = await createUser('test-inviter@test.com')
+    const org = (await ax.post('/api/organizations', { name: 'test' })).data
+    ax.setOrg(org.id)
+    const invitation = { id: org.id, name: org.name, email: 'test-invited@test.com', role: 'user' }
+    await assert.rejects(ax.post('/api/invitations', { ...invitation, redirect: 'https://other.example/' }), { status: 400 })
+    await assert.rejects(ax.post(`/api/organizations/${org.id}/partners`, { name: 'partner', contactEmail: 'test-partner@test.com', redirect: 'https://other.example/' }), { status: 400 })
+    const mail = await waitForMail(() => ax.post('/api/invitations', { ...invitation, redirect: config.publicUrl + '/me' }))
+    assert.ok(mail.link && !mail.link.includes('other.example'))
   })
 
   test('a login redirect is refused on an url that only shares a prefix with the current site', async () => {
