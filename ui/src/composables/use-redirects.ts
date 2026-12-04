@@ -1,6 +1,7 @@
 import type { SitePublic } from '../../../api/types/index.ts'
 import type { AccountKeys } from '@data-fair/lib-vue/session'
 import debugModule from 'debug'
+import { urlUnder } from '@sd/shared/url-under'
 
 const debug = debugModule('use-redirects')
 
@@ -14,14 +15,14 @@ const createRedirects = (account: AccountKeys) => {
 
   const invitationPath = $uiConfig.invitationRedirect?.startsWith('/') ? $uiConfig.invitationRedirect : '/me/account'
   const getFullRedirect = (host: string) => {
-    if (redirect.value?.startsWith(window.location.protocol + '//' + host)) return redirect.value
+    if (redirect.value && urlUnder(redirect.value, window.location.protocol + '//' + host)) return redirect.value
     return window.location.protocol + '//' + host + invitationPath
   }
 
   const mainRedirect = computed(() => {
     const mainRedirect = reactiveSearchParams.main_redirect || reactiveSearchParams.mainRedirect
     if (mainRedirect) return mainRedirect
-    if ($uiConfig.invitationRedirect && !$uiConfig.invitationRedirect.startsWith('/') && !redirect.value?.startsWith(mainPublicUrl.origin)) {
+    if ($uiConfig.invitationRedirect && !$uiConfig.invitationRedirect.startsWith('/') && !(redirect.value && urlUnder(redirect.value, mainPublicUrl.origin))) {
       return $uiConfig.invitationRedirect
     }
     return getFullRedirect(mainPublicUrl.host)

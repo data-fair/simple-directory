@@ -11,7 +11,7 @@ import { reqI18n, __all } from '#i18n'
 import storages from '#storages'
 import mongo from '#mongo'
 import type { FindMembersParams, FindOrganizationsParams, SdStorage } from '../storages/interface.ts'
-import { setNbMembersLimit, deleteIdentityLimits, assertNbDepartmentsLimit, assertNbPartnersLimit, sendMailI18n, postOrganizationIdentityWebhook, postUserIdentityWebhook, deleteIdentityWebhook, keepalive, signToken, shortenPartnerInvitation, unshortenPartnerInvitation, reqSite, getInvitSite, getSiteByUrl, getSiteBaseUrl, getInvitationRedirect, deleteOtherDepartmentsAvatars } from '#services'
+import { setNbMembersLimit, deleteIdentityLimits, assertNbDepartmentsLimit, assertNbPartnersLimit, sendMailI18n, postOrganizationIdentityWebhook, postUserIdentityWebhook, deleteIdentityWebhook, keepalive, signToken, shortenPartnerInvitation, unshortenPartnerInvitation, reqSite, getInvitSite, getSiteByUrl, getSiteBaseUrl, getInvitationRedirect, deleteOtherDepartmentsAvatars, isKnownSiteUrl } from '#services'
 import { stringify as csvStringify } from 'csv-stringify/sync'
 import _slug from 'slugify'
 import { cipher } from '../utils/cipher.ts'
@@ -435,6 +435,9 @@ if (config.managePartners) {
     if (!reinvitation) await assertNbPartnersLimit(orga, reqI18n(req).messages.errors.maxNbPartners)
 
     const partnerId = nanoid()
+
+    // the redirect is followed after the invitation is accepted: only to a known site
+    if (partnerPost.redirect && !(await isKnownSiteUrl(req, partnerPost.redirect))) throw httpError(400, 'unknown redirect site')
 
     const token = await signToken(shortenPartnerInvitation(partnerPost, orga, partnerId), config.jwtDurations.partnerInvitationToken)
 

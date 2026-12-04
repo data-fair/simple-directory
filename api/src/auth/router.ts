@@ -391,7 +391,13 @@ router.post('/passwordless', rejectCoreIdUser, async (req, res, next) => {
   const user = await storage.getUserByEmail(body.email, site)
   Object.assign(logFields, userLogFields(user))
 
-  const redirect = getDefaultLoginRedirect(reqSiteUrl(req), query.redirect)
+  let redirect = getDefaultLoginRedirect(reqSiteUrl(req), query.redirect)
+  try {
+    await getRedirectSite(req, redirect)
+  } catch (err) {
+    log.alert(`a passwordless redirect to ${redirect} was rejected as off-site`, { code: 'sd.auth.passwordless.redirect-rejected', ...logFields })
+    redirect = getDefaultLoginRedirect(reqSiteUrl(req))
+  }
   const redirectUrl = new URL(redirect)
 
   // No 404 here so we don't disclose information about existence of the user
@@ -627,6 +633,8 @@ router.post('/keepalive', (req, res, next) => withLogContext(unverifiedActorFiel
   // session.init was configured so that on this route we only decode the token not validate it
   const session = reqSessionAuthenticated(req)
   const loggedUser = session.user
+  // the session of this route is decoded (cf session-only-decode): its user id must be a string
+  if (typeof loggedUser.id !== 'string') throw httpError(401)
   const storage = await storages.getSessionStorage(session)
 
   // prevent breaking sessions when ldap storage cache is filling up

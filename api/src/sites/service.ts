@@ -57,6 +57,11 @@ export const getMainSiteDoc = memoize(async (): Promise<Site | undefined> => {
   maxAge: 2000 // 2s, same as getSiteByHost
 })
 
+// where an invitation may lead after it is accepted: the current site, the platform itself or a registered site
+export const isKnownSiteUrl = async (req: Request, url: string) => {
+  return urlUnder(url, reqSiteUrl(req)) || urlUnder(url, new URL(config.publicUrl).origin) || !!(await getSiteByUrl(url))
+}
+
 export const getRedirectSite = async (req: Request, redirect: string) => {
   const currentSiteUrl = reqSiteUrl(req)
   const currentSite = await reqSite(req)
