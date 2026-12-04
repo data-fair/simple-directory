@@ -7,7 +7,7 @@
     flat
   >
     <v-spacer />
-    <lang-switcher :locales="$uiConfig.i18n.locales" />
+    <df-lang-switcher :locales="$uiConfig.i18n.locales" />
   </v-app-bar>
   <v-row
     v-show="!delayedRendering"
@@ -68,8 +68,7 @@
                 density="comfortable"
                 variant="outlined"
                 name="email"
-                class="mb-3"
-                hide-details="auto"
+                class="mb-4"
                 autocomplete="email"
                 rounded
                 @keyup.enter="preLogin"
@@ -115,8 +114,7 @@
                   density="comfortable"
                   variant="outlined"
                   name="email"
-                  class="mb-3"
-                  hide-details="auto"
+                  class="mb-4"
                   autocomplete="email"
                   rounded
                 />
@@ -144,7 +142,6 @@
                   name="password"
                   autocomplete="current-password"
                   class="mt-4"
-                  hide-details="auto"
                   rounded
                   @keyup.enter="passwordAuth.execute()"
                 >
@@ -164,7 +161,6 @@
                     variant="outlined"
                     density="compact"
                     class="mt-4"
-                    hide-details="auto"
                     rounded
                     @keyup.enter="passwordAuth.execute()"
                   >
@@ -190,7 +186,7 @@
                     </template>
                   </v-text-field>
                 </template>
-                <ui-notif-alert
+                <df-ui-notif-alert
                   :notif="passwordAuth.notif.value ?? passwordlessAuth.notif.value"
                   :alert-props="{variant: 'text', class: 'pb-0'}"
                 />
@@ -201,7 +197,6 @@
                   :label="$t('pages.login.rememberMe')"
                   density="comfortable"
                   color="primary"
-                  hide-details
                 />
               </v-form>
               <v-row
@@ -231,7 +226,7 @@
                   >{{ $t('pages.login.changePassword') }}</a>
                 </p>
               </v-row>
-              <ui-notif-alert
+              <df-ui-notif-alert
                 :notif="changePasswordAction.notif.value"
                 :alert-props="{variant: 'text', class: 'pt-0'}"
               />
@@ -289,14 +284,13 @@
           <v-window-item value="tos">
             <v-card-text>
               <p
-                class="mb-3"
+                class="mb-4"
                 v-html="sitePublic?.tosMessage || $t('pages.login.tosMsg', {tosUrl: $uiConfig.tosUrl})"
               />
               <v-checkbox
                 v-model="tosAccepted"
                 :label="$t('pages.login.tosConfirm')"
                 color="primary"
-                hide-details
               />
             </v-card-text>
 
@@ -335,8 +329,11 @@
                 :email="email"
                 :invit-token="invitToken"
               />
-              <v-form ref="createUserForm">
-                <ui-notif-alert
+              <v-form
+                ref="createUserForm"
+                class="d-flex flex-column ga-4"
+              >
+                <df-ui-notif-alert
                   :notif="createUser.notif.value"
                   :alert-props="{variant:'text'}"
                 />
@@ -345,7 +342,7 @@
                   v-model="email"
                   :autofocus="true"
                   :label="$t('pages.login.emailLabel')"
-                  :rules="[v => !!v || '']"
+                  :rules="[v => !!v || $t('common.required')]"
                   :disabled="!!invitPayload"
                   name="createuser-email"
                   variant="outlined"
@@ -497,8 +494,11 @@
 
           <v-window-item value="changePassword">
             <v-card-text>
-              <v-form ref="changePasswordForm">
-                <p class="mb-6">
+              <v-form
+                ref="changePasswordForm"
+                class="d-flex flex-column ga-4"
+              >
+                <p class="mb-2">
                   {{ $t('pages.login.newPasswordMsg') }}
                 </p>
 
@@ -522,7 +522,6 @@
                   autocomplete="new-password"
                   variant="outlined"
                   density="compact"
-                  class="mb-2"
                   rounded
                 >
                   <template #append-inner>
@@ -547,7 +546,7 @@
                   </template>
                 </v-text-field>
 
-                <ui-notif-alert
+                <df-ui-notif-alert
                   :notif="changePassword.notif.value"
                   :alert-props="{variant: 'text'}"
                 />
@@ -573,7 +572,7 @@
                 :value="true"
                 type="warning"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('errors.2FANotConfigured') }}
               </v-alert>
@@ -630,7 +629,7 @@
                 :value="true"
                 type="warning"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('pages.login.recovery2FAInfo') }}
               </v-alert>
@@ -668,12 +667,12 @@
                 :value="true"
                 type="info"
                 variant="outlined"
-                class="mb-3"
+                class="mb-4"
               >
                 {{ $t('pages.login.createUserOrganizationHelp') }}
               </v-alert>
 
-              <ui-notif-alert
+              <df-ui-notif-alert
                 :notif="createOrga.notif.value"
                 :alert-props="{variant:'text'}"
               />
@@ -681,12 +680,13 @@
               <v-switch
                 v-model="createOrganization.active"
                 :label="$t('pages.login.createUserOrganization')"
+                class="mb-2"
               />
               <template v-if="createOrganization.active">
                 <v-text-field
                   v-model="createOrganization.name"
                   :label="$t('common.organizationName')"
-                  :rules="[v => !!v || '']"
+                  :rules="[v => !!v || $t('common.required')]"
                   name="organizationName"
                   autocomplete="organization"
                   variant="outlined"
@@ -791,8 +791,7 @@
 </template>
 
 <script lang="ts" setup>
-import { ActionPayload, ShortenedInvitation } from '@sd/api/types'
-import { jwtDecode } from 'jwt-decode'
+import type { ActionPayload, ShortenedInvitation } from '@sd/api/types'
 import type { VForm } from 'vuetify/components'
 import type { PostUserReq } from '@sd/api/doc/users/post-req/index.ts'
 import type { PatchUserReq } from '@sd/api/doc/users/patch-req/index.ts'
@@ -800,8 +799,7 @@ import type { PostOrganizationReq } from '@sd/api/doc/organizations/post-req/ind
 import type { PostPasswordlessAuthReq } from '@sd/api/doc/auth/post-passwordless-req/index.ts'
 import type { PostPasswordAuthReq } from '@sd/api/doc/auth/post-password-req/index.ts'
 import type { PostActionAuthReq } from '@sd/api/doc/auth/post-action-req/index.ts'
-import UiNotifAlert from '@data-fair/lib-vuetify/ui-notif-alert.vue'
-import LangSwitcher from '@data-fair/lib-vuetify/lang-switcher.vue'
+import { jwtDecode } from 'jwt-decode'
 import debugModule from 'debug'
 import { validatePassword } from '@sd/shared/password'
 

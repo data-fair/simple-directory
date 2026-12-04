@@ -40,8 +40,7 @@
             <v-text-field
               v-model="editNhi.name"
               :label="$t('common.name')"
-              :rules="[v => !!v || '']"
-              hide-details="auto"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="name"
               density="compact"
@@ -53,8 +52,7 @@
               v-model="editNhi.role"
               :items="roleItems"
               :label="$t('common.role')"
-              :rules="[v => !!v || '']"
-              hide-details="auto"
+              :rules="[v => !!v || $t('common.required')]"
               class="mb-2"
               name="role"
               density="compact"
@@ -72,15 +70,13 @@
               name="department"
               density="compact"
               variant="outlined"
-              hide-details
               clearable
             />
             <v-text-field
               v-model="editNhi.provider.issuer"
               :label="$t('pages.organization.nhiIssuer')"
               :hint="$t('pages.organization.nhiKeyBindingHint')"
-              :rules="[v => !!v || !editNhi.subject || '']"
-              hide-details="auto"
+              :rules="[v => !!v || !editNhi.subject || $t('common.required')]"
               class="mb-2"
               name="issuer"
               density="compact"
@@ -91,8 +87,7 @@
             <v-text-field
               v-model="editNhi.subject"
               :label="$t('pages.organization.nhiSubject')"
-              :rules="[v => !!v || !editNhi.provider.issuer || '']"
-              hide-details="auto"
+              :rules="[v => !!v || !editNhi.provider.issuer || $t('common.required')]"
               class="mb-2"
               name="subject"
               density="compact"
@@ -107,13 +102,11 @@
               rows="4"
               density="compact"
               variant="outlined"
-              hide-details
             />
             <v-combobox
               v-model="allowedIps"
               :label="$t('pages.organization.nhiAllowedIps')"
               :hint="$t('pages.organization.nhiAllowedIpsHint')"
-              hide-details="auto"
               class="mb-2"
               name="allowedIps"
               density="compact"
@@ -128,7 +121,6 @@
               v-model="ipBinding"
               :label="$t('pages.organization.nhiIpBinding')"
               :hint="$t('pages.organization.nhiIpBindingHint')"
-              hide-details="auto"
               class="mb-2"
               name="ipBinding"
               density="compact"
@@ -139,7 +131,6 @@
               :items="scopeItems"
               :label="$t('pages.organization.nhiScopes')"
               :hint="$t('pages.organization.nhiScopesHint')"
-              hide-details="auto"
               name="scopes"
               density="compact"
               variant="outlined"

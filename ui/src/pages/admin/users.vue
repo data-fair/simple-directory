@@ -91,7 +91,6 @@
                 variant="outlined"
                 density="compact"
                 class="mt-4"
-                hide-details
               />
             </confirm-menu>
           </td>
@@ -182,7 +181,6 @@
                   type="number"
                   variant="outlined"
                   density="compact"
-                  hide-details
                 />
               </confirm-menu>
             </div>
@@ -222,7 +220,6 @@
                   density="compact"
                   class="mt-4"
                   return-object
-                  hide-details
                 />
               </confirm-menu>
             </td>

@@ -10,7 +10,6 @@
     variant="outlined"
     name="account"
     rounded
-    hide-details
   />
 </template>
 

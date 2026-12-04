@@ -42,8 +42,7 @@
           <v-text-field
             v-model="editOrganization.name"
             :label="$t('common.name')"
-            :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
-            hide-details="auto"
+            :rules="[v => !!v || $t('common.required'), v => v.length < 150 || $t('common.tooLong')]"
             class="mb-2"
             name="name"
             variant="outlined"
@@ -58,7 +57,6 @@
             variant="outlined"
             density="compact"
             autocomplete="off"
-            hide-details
           />
         </v-form>
       </v-card-text>

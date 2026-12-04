@@ -57,7 +57,6 @@
           name="search"
           variant="solo"
           density="comfortable"
-          hide-details="auto"
           clearable
         />
       </v-col>
@@ -69,7 +68,6 @@
           name="role"
           variant="solo"
           density="comfortable"
-          hide-details="auto"
           clearable
         />
       </v-col>
@@ -86,7 +84,6 @@
           name="department"
           variant="solo"
           density="comfortable"
-          hide-details="auto"
           clearable
         />
       </v-col>
@@ -103,7 +100,6 @@
           name="storage"
           variant="solo"
           density="comfortable"
-          hide-details="auto"
           clearable
         />
       </v-col>

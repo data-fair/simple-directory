@@ -84,14 +84,12 @@
           :label="userOrg.name"
           :disabled="userOrg.role !== 'admin' || !!userOrg.department"
           color="primary"
-          hide-details
           @update:model-value="v => toggleSelectedUserOrg(userOrg, v as boolean)"
         />
         <v-checkbox
           v-model="createNewOrg"
           :label="$t('pages.partnerInvitation.createOrg')"
           color="primary"
-          hide-details
           @update:model-value="selectedUserOrg = null"
         />
       </p>
@@ -127,8 +125,8 @@
 </template>
 
 <script setup lang="ts">
-import { type OrganizationMembership } from '@data-fair/lib-vue/session'
-import { type Organization, type ShortenedPartnerInvitation } from '@sd/api/types'
+import type { OrganizationMembership } from '@data-fair/lib-vue/session'
+import type { Organization, ShortenedPartnerInvitation } from '@sd/api/types'
 import { jwtDecode } from 'jwt-decode'
 
 const reactiveSearchParams = useReactiveSearchParams()
