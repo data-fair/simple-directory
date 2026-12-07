@@ -90,6 +90,8 @@ export default {
     userAccount: 'Personal account',
     continue: 'Continue',
     tooLong: 'Text is too long',
+    required: 'Required information',
+    invalidEmail: 'Invalid email address',
     settings: 'settings',
     emailConfirmed: 'Creation finalized',
     emailNotConfirmed: 'Creation not finalized',

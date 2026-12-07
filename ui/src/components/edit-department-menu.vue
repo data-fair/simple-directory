@@ -36,8 +36,7 @@
         <v-text-field
           v-model="editDepartment.name"
           :label="$t('common.name')"
-          :rules="[v => !!v || '']"
-          hide-details="auto"
+          :rules="[v => !!v || $t('common.required')]"
           name="name"
           density="compact"
           variant="outlined"
@@ -67,6 +66,7 @@
 </template>
 
 <script setup lang="ts">
+import type LoadAvatar from './load-avatar.vue'
 import debugModule from 'debug'
 
 const loadAvatarDebug = debugModule('sd:load-avatar')
@@ -85,7 +85,7 @@ const { t } = useI18n()
 
 const menu = ref(false)
 const editDepartment = ref<Department>()
-const avatar = ref<typeof import('./load-avatar.vue')['default']>()
+const avatar = ref<InstanceType<typeof LoadAvatar>>()
 
 watch(menu, () => {
   if (!menu.value) return

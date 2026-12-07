@@ -1,5 +1,5 @@
 <template>
-  <lib-colors-preview
+  <df-colors-preview
     v-if="defaultTheme.data.value"
     :colors-key="colorsKey"
     :theme="theme"
@@ -10,7 +10,6 @@
 </template>
 
 <script setup lang="ts">
-import LibColorsPreview from '@data-fair/lib-vuetify/colors-preview.vue'
 import type { Theme } from '../../../api/config/type'
 
 defineProps({

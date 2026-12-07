@@ -143,7 +143,6 @@
 
 <script setup lang="ts">
 import { useClipboard } from '@vueuse/core'
-import DfTutorialAlert from '@data-fair/lib-vuetify/tutorial-alert.vue'
 import { collapseScopes } from '@sd/shared/scopes'
 
 // Progressive rollout: normal org admins get a read-only view, and only once at least

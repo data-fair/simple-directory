@@ -54,7 +54,7 @@
 </template>
 
 <script lang="ts" setup>
-import { PublicAuthProvider } from '@sd/api/types'
+import type { PublicAuthProvider } from '@sd/api/types'
 
 const { authProvidersFetch, sitePublic, mainPublicUrl } = useStore()
 

@@ -10,14 +10,16 @@
       <v-text-field
         v-model="newOrga.name"
         :label="$t('common.name')"
-        :rules="[v => !!v || '']"
+        :rules="[v => !!v || $t('common.required')]"
         name="name"
+        class="mb-4"
         required
       />
       <v-textarea
         v-model="newOrga.description"
         :label="$t('common.description')"
         name="description"
+        class="mb-4"
         outlines
       />
       <v-checkbox

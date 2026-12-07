@@ -28,17 +28,17 @@
     </p>
     <v-form
       ref="form"
+      class="d-flex flex-column ga-4"
     >
       <load-avatar
         v-if="$uiConfig.avatars.orgs"
         :owner="{...orga, type: 'organization'}"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
-        class="mb-4"
       />
       <v-text-field
         v-model="orga.name"
         :label="$t('common.name')"
-        :rules="[v => !!v || '', v => v.length < 150 || $t('common.tooLong')]"
+        :rules="[v => !!v || $t('common.required'), v => v.length < 150 || $t('common.tooLong')]"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
         name="name"
         variant="outlined"
@@ -109,7 +109,7 @@
 
       <v-row
         v-if="orgRole === 'admin' && !$uiConfig.readonly"
-        class="mx-0 mb-0 mt-4"
+        class="ma-0"
       >
         <v-spacer />
         <v-btn
@@ -198,17 +198,15 @@
       <site-users />
     </v-container>
 
-    <layout-navigation-right>
+    <df-navigation-right>
       <df-toc :sections="tocSections" />
-    </layout-navigation-right>
+    </df-navigation-right>
   </v-container>
 </template>
 
 <script setup lang="ts">
 import type { VForm } from 'vuetify/components'
 import { getAccountRole } from '@data-fair/lib-vue/session'
-import DfToc from '@data-fair/lib-vuetify/toc.vue'
-import DfTutorialAlert from '@data-fair/lib-vuetify/tutorial-alert.vue'
 
 const session = useSession()
 const orgId = useRoute<'/organization/[id]/'>().params.id

@@ -107,7 +107,6 @@
                     type="number"
                     variant="outlined"
                     density="compact"
-                    hide-details
                   />
                 </confirm-menu>
                 <v-btn
