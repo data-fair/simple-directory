@@ -14,8 +14,14 @@ import { commonjsDeps } from '@koumoul/vjsf/utils/build.js'
 // const devSitePath = '/site-prefix'
 const devSitePath = ''
 
+const port = (name: string) => {
+  const value = Number(process.env[name])
+  if (!Number.isInteger(value)) throw new Error(`${name} is not set`)
+  return value
+}
+
 // https://vite.dev/config/
-export default defineConfig(({ command }) => ({
+export default defineConfig(({ command, isPreview }) => ({
   base: devSitePath + '/simple-directory',
   optimizeDeps: { include: commonjsDeps },
   resolve: {
@@ -141,10 +147,7 @@ export default defineConfig(({ command }) => ({
       return { relative: true }
     }
   },
-  server: {
-    hmr: { port: parseInt(process.env.DEV_UI_HMR_PORT!) },
-    headers: {
-      // 'content-security-policy': "default-src 'self' 'unsafe-inline' https:;connect-src ws: http:",
-    }
-  }
+  ...(command === 'serve' && !isPreview
+    ? { server: { port: port('DEV_UI_PORT'), strictPort: true, hmr: { port: port('DEV_UI_HMR_PORT') } } }
+    : {})
 }))
