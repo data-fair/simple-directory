@@ -56,7 +56,7 @@
         autocomplete="off"
       />
       <v-text-field
-        v-if="$uiConfig.manageDepartments && $uiConfig.manageDepartmentLabel && showDetailedManagement"
+        v-if="$uiConfig.manageDepartments && $uiConfig.manageDepartmentLabel && showDepartments"
         v-model="orga.departmentLabel"
         :label="$t('pages.organization.departmentLabelTitle')"
         :disabled="orgRole !== 'admin' || $uiConfig.readonly"
@@ -211,7 +211,7 @@ import { getAccountRole } from '@data-fair/lib-vue/session'
 const session = useSession()
 const orgId = useRoute<'/organization/[id]/'>().params.id
 
-const { patchOrganization, host, mainPublicUrl } = useStore()
+const { patchOrganization } = useStore()
 const { t } = useI18n()
 
 const fetchOrga = useFetch<Organization>($apiPath + `/organizations/${orgId}`)
@@ -262,14 +262,6 @@ const set2FARoles = (roles: string[]) => {
   orga.value['2FA'].roles = roles
 }
 
-const showDetailedManagement = computed(() => {
-  // on the main back-office everybody can manage all parts of the org
-  if (mainPublicUrl.host === host) return true
-  // on account's site only the owner can manage all
-  if (session.user.value?.siteOwner?.type === 'organization' && session.user.value?.siteOwner?.id === orgId) return true
-  return false
-})
-
 // root admin of the organization that owns the current site (siteAdmin): manages the accounts of the site
 const isSiteAdmin = computed(() => {
   if (!$uiConfig.siteAdmin || session.siteRole.value !== 'admin' || session.organization.value?.department) return false
@@ -277,8 +269,13 @@ const isSiteAdmin = computed(() => {
   return siteOwner?.type === 'organization' && siteOwner.id === orgId
 })
 
-const showDepartments = computed(() => $uiConfig.manageDepartments && showDetailedManagement.value)
-const showPartners = computed(() => $uiConfig.managePartners && (showDetailedManagement.value || !!session.user.value?.adminMode))
+// the quotas of the organization unlock its departments and partners, the same on every site: a limit of 0 hides
+// the section, unless the organization already has some (a lowered quota: they stay visible and removable);
+// only admins read the limits, the other members see the section once it has entries
+const showDepartments = computed(() => $uiConfig.manageDepartments && (
+  !!orga.value?.departments?.length || (limits.data.value?.store_nb_departments?.limit ?? 0) !== 0))
+const showPartners = computed(() => $uiConfig.managePartners && (
+  !!orga.value?.partners?.length || (limits.data.value?.store_nb_partners?.limit ?? 0) !== 0 || !!session.user.value?.adminMode))
 
 const tocSections = computed(() => {
   if (!orga.value) return []
