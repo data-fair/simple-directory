@@ -123,19 +123,25 @@ export const logout = async (req: Request, res: Response, logoutOpts?: { endSess
   const sessionState = reqSession(req)
   if (sessionState.user && exchangeToken) {
     const storage = await storages.getSessionStorage(sessionState)
-    const serverSessionInfo = decodeToken(exchangeToken) as SessionInfoPayload | undefined
-    if (serverSessionInfo?.session) {
+    // the server session ended is the one of the verified exchange token of the same user
+    let serverSessionInfo: SessionInfoPayload | undefined
+    try {
+      serverSessionInfo = await session.verifyToken(exchangeToken) as SessionInfoPayload
+    } catch {}
+    const sameUser = serverSessionInfo && (serverSessionInfo.user === sessionState.user.id || serverSessionInfo.asAdmin === sessionState.user.id)
+    const serverSessionId = sameUser && typeof serverSessionInfo?.session === 'string' ? serverSessionInfo.session : undefined
+    if (serverSessionId) {
       // the server session is read before it is deleted: its idp holds the id_token for the provider logout.
       // A failure to read it must not prevent the deletion of the session
       let idp: ServerSession['idp']
       if (logoutOpts?.endSession) {
         try {
-          idp = (await storage.getUser(sessionState.user.id))?.sessions?.find(s => s.id === serverSessionInfo.session)?.idp
+          idp = (await storage.getUser(sessionState.user.id))?.sessions?.find(s => s.id === serverSessionId)?.idp
         } catch (err) {
           log.warn('the server session could not be read for the provider logout, the logout carries on without it', { code: 'sd.auth.oidc.end-session-fail', err })
         }
       }
-      await storage.deleteUserSession(sessionState.user.id, serverSessionInfo.session)
+      await storage.deleteUserSession(sessionState.user.id, serverSessionId)
       if (idp) return { endSessionUrl: await idpEndSessionUrl(idp) }
     }
   }

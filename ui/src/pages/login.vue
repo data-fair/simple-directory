@@ -710,9 +710,9 @@
               </v-btn>
               <v-btn
                 v-else
-                :href="redirect"
                 color="primary"
                 variant="flat"
+                @click="goToRedirect"
               >
                 {{ $t('common.continue') }}
               </v-btn>
@@ -727,10 +727,10 @@
             <v-card-actions>
               <v-spacer />
               <v-btn
-                :href="redirect"
                 color="primary"
                 variant="flat"
                 class="text-uppercase"
+                @click="goToRedirect"
               >
                 {{ $t('common.continue') }}
               </v-btn>
@@ -802,6 +802,7 @@ import type { PostActionAuthReq } from '@sd/api/doc/auth/post-action-req/index.t
 import { jwtDecode } from 'jwt-decode'
 import debugModule from 'debug'
 import { validatePassword } from '@sd/shared/password'
+import { urlUnder } from '@sd/shared/url-under'
 
 const debug = debugModule('sd:login')
 
@@ -951,7 +952,7 @@ if (sitePublic.value?.authMode === 'onlyOtherSite' && sitePublic.value?.authOnly
   otherSiteLoginUrl.host = sitePublic.value?.authOnlyOtherSite
   window.location.replace(otherSiteLoginUrl.href)
 }
-if (user.value && redirect && !redirect.startsWith($siteUrl) && ['login', 'preLogin'].includes(step.value)) {
+if (user.value && redirect && !urlUnder(redirect, $siteUrl) && ['login', 'preLogin'].includes(step.value)) {
   redirectToOtherSite = true
   // we must be in "otherSite" auth mode
   $fetch<string>('auth/site_redirect', { method: 'POST', body: { redirect } })
@@ -1183,7 +1184,18 @@ function clearError () {
   window.location.reload()
 }
 
-function goToRedirect () {
-  window.location.href = redirect
+// a redirect of the query is followed directly only under the current site, any other goes through the
+// server that checks it against the registered sites (site_redirect, prepareCallbackUrl)
+async function goToRedirect () {
+  const defaultRedirect = $siteUrl + '/simple-directory/me'
+  if (!redirect || urlUnder(redirect, $siteUrl) || urlUnder(redirect, mainPublicUrl.origin)) {
+    window.location.href = redirect || defaultRedirect
+    return
+  }
+  try {
+    window.location.href = await $fetch<string>('auth/site_redirect', { method: 'POST', body: { redirect } })
+  } catch {
+    window.location.href = defaultRedirect
+  }
 }
 </script>

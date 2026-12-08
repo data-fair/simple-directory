@@ -9,7 +9,7 @@ import { nanoid } from 'nanoid'
 import dayjs from 'dayjs'
 import { reqI18n, __all, __ } from '#i18n'
 import storages from '#storages'
-import { getOrgLimits, setNbMembersLimit, reqSite, shortenInvit, unshortenInvit, sendMailI18n, decodeToken, signToken, postUserIdentityWebhook, getInvitationRedirect, getSiteBaseUrl, getInvitSite, keepalive, switchOrganization } from '#services'
+import { getOrgLimits, setNbMembersLimit, reqSite, shortenInvit, unshortenInvit, sendMailI18n, decodeToken, signToken, postUserIdentityWebhook, getInvitationRedirect, getSiteBaseUrl, getInvitSite, keepalive, switchOrganization, isKnownSiteUrl } from '#services'
 import { isSiteAdminOf } from '../utils/site-admin.ts'
 import emailValidator from 'email-validator'
 import Debug from 'debug'
@@ -73,6 +73,9 @@ router.post('', async (req, res, next) => {
   Object.assign(logFields, orgLogFields(orga))
 
   const invitTargetLabel = orga.name + (departmentNames.length ? ` (${departmentNames.join(', ')})` : '')
+
+  // the redirect is followed after the invitation is accepted: only to a known site
+  if (invitation.redirect && !(await isKnownSiteUrl(req, invitation.redirect))) throw httpError(400, 'unknown redirect site')
 
   const token = await signToken(shortenInvit(invitation), config.jwtDurations.invitationToken)
   const reboundRedirect = new URL(getInvitationRedirect(reqSiteUrl(req), invitation.redirect))
@@ -242,7 +245,13 @@ router.get('/_accept', async (req, res, next) => {
   }
   Object.assign(logFields, orgLogFields(orga, invit.departments?.[0]))
 
-  let redirectUrl = new URL(getInvitationRedirect(reqSiteUrl(req), invit.redirect))
+  // the redirect of an invitation is followed only to a known site
+  let invitRedirect = invit.redirect
+  if (invitRedirect && !(await isKnownSiteUrl(req, invitRedirect))) {
+    log.alert(`an invitation redirect to ${invitRedirect} was rejected as off-site`, { code: 'sd.invite.redirect-rejected', ...logFields })
+    invitRedirect = undefined
+  }
+  let redirectUrl = new URL(getInvitationRedirect(reqSiteUrl(req), invitRedirect))
 
   // Get departments array from invitation
   const invitDepartments = invit.departments ?? []
