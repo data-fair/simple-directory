@@ -4,4 +4,4 @@ ui/dts
 .env
 /dev/data
 /.git
-config/local*
+**/config/local-*

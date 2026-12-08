@@ -1,5 +1,5 @@
 ##########################
-FROM node:24.22.2-alpine3.24@sha256:8a32c8cf649a49915a66e81e7a609223c708d0adabf288ee3f4077d765542f85 AS base
+FROM node:24.23.0-alpine3.25@sha256:c20202e30389495313c0525dea9595a486ff2b09dda6bdf40bf95706e2498a54 AS base
 
 # pick up alpine security fixes released after this base image was published
 RUN apk upgrade --no-cache
@@ -72,9 +72,10 @@ RUN mkdir -p /app/api/node_modules
 ##########################
 FROM native-deps AS main
 
-# npm and corepack are only needed by the build stages, never to run the service,
+# npm, corepack and yarn are only needed by the build stages, never to run the service,
 # and they drag in their own vulnerable transitive deps (tar, pacote, sigstore...)
-RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+  /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
 
 COPY --from=api-installer /app/node_modules node_modules
 ADD /api api
@@ -93,6 +94,6 @@ EXPOSE 9090
 USER node
 WORKDIR /app/api
 
-ENV DEBUG upgrade*
+ENV DEBUG=upgrade*
 
 CMD ["node", "--max-http-header-size", "65536", "--experimental-strip-types", "index.ts"]
