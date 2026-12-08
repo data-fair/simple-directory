@@ -89,5 +89,14 @@
   "relativeDependencies": {
     "@data-fair/lib-vuetify": "../lib/packages/vuetify",
     "@data-fair/lib-vue": "../lib/packages/vue"
+  },
+  "overrides": {
+    "mjml": {
+      "glob": "^14.0.8",
+      "minimatch": "^11.0.11"
+    },
+    "nodemon": {
+      "minimatch": "^11.0.11"
+    }
   }
 }
