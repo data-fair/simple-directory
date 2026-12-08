@@ -72,9 +72,10 @@ RUN mkdir -p /app/api/node_modules
 ##########################
 FROM native-deps AS main
 
-# npm and corepack are only needed by the build stages, never to run the service,
+# npm, corepack and yarn are only needed by the build stages, never to run the service,
 # and they drag in their own vulnerable transitive deps (tar, pacote, sigstore...)
-RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack
+RUN rm -rf /usr/local/lib/node_modules /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack \
+  /usr/local/bin/yarn /usr/local/bin/yarnpkg /opt/yarn-*
 
 COPY --from=api-installer /app/node_modules node_modules
 ADD /api api
@@ -93,6 +94,6 @@ EXPOSE 9090
 USER node
 WORKDIR /app/api
 
-ENV DEBUG upgrade*
+ENV DEBUG=upgrade*
 
 CMD ["node", "--max-http-header-size", "65536", "--experimental-strip-types", "index.ts"]
