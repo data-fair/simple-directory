@@ -1,7 +1,6 @@
 # dependencies and generated code
 node_modules/
 .type/
-*.tsbuildinfo
 
 # local environment and data
 .env
@@ -22,3 +21,4 @@ docs/superpowers/
 /tmp
 ui/src/components/vjsf
 docs/local
+*.tsbuildinfo
