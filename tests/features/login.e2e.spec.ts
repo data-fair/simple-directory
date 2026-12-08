@@ -1,7 +1,29 @@
 import { test, expect } from '../support/e2e-fixtures.ts'
-import { testEnvAx, waitForMail } from '../support/axios.ts'
+import { axios, getServerConfig, testEnvAx, waitForMail } from '../support/axios.ts'
 
 test.describe('Login page', () => {
+  test('the continue button of a logged in step leads to a registered site with the session', async ({ page, appUrl, loginAs }) => {
+    const host2 = '127.0.0.1:' + process.env.NGINX_PORT2
+    const config = await getServerConfig()
+    await (await axios()).post('/api/sites', {
+      _id: 'test_continue_site',
+      owner: { type: 'organization', id: 'test_continue_org', name: 'Continue org' },
+      host: host2,
+      theme: { primaryColor: '#FF00FF' }
+    }, { params: { key: config.secretKeys.sites } })
+    await testEnvAx.post('/clear-site-cache')
+
+    await loginAs('test-continue@test.com')
+    const target = `http://${host2}/simple-directory/me`
+    await page.goto(appUrl('/login?step=plannedDeletion&redirect=' + encodeURIComponent(target)))
+    await page.getByRole('link', { name: /continu/i }).or(page.getByRole('button', { name: /continu/i })).first().click()
+    await page.waitForURL(target)
+
+    const me = await page.request.get(`http://${host2}/simple-directory/api/auth/me`)
+    expect(me.status()).toBe(200)
+    expect((await me.json()).email).toBe('test-continue@test.com')
+  })
+
   test('renders login form', async ({ page, appUrl }) => {
     await page.goto(appUrl('/login'))
     // The login page has delayedRendering that waits for auth providers to load
