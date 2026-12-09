@@ -1,4 +1,5 @@
 import { test, expect } from '../support/e2e-fixtures.ts'
+import { strict as assert } from 'node:assert'
 import { axios, getServerConfig, testEnvAx, waitForMail } from '../support/axios.ts'
 
 test.describe('Login page', () => {
@@ -22,6 +23,23 @@ test.describe('Login page', () => {
     const me = await page.request.get(`http://${host2}/simple-directory/api/auth/me`)
     expect(me.status()).toBe(200)
     expect((await me.json()).email).toBe('test-continue@test.com')
+  })
+
+  test('the continue button of a logged in step follows a redirect only where a login redirect is allowed', async ({ page, appUrl, loginAs }) => {
+    await loginAs('test-redirect@test.com')
+    const offSite: string[] = []
+    await page.route('https://other.example/**', (route) => { offSite.push(route.request().url()); return route.abort() })
+
+    await page.goto(appUrl('/login?step=plannedDeletion&redirect=' + encodeURIComponent('https://other.example/x')))
+    const meUrl = new URL(appUrl('/me'), page.url()).href
+    await page.getByRole('link', { name: /continu/i }).or(page.getByRole('button', { name: /continu/i })).first().click()
+    // refused by the server: the default page instead
+    await page.waitForURL(meUrl)
+    assert.deepEqual(offSite, [])
+
+    await page.goto(appUrl('/login?step=plannedDeletion&redirect=' + encodeURIComponent(meUrl)))
+    await page.getByRole('link', { name: /continu/i }).or(page.getByRole('button', { name: /continu/i })).first().click()
+    await page.waitForURL(meUrl)
   })
 
   test('renders login form', async ({ page, appUrl }) => {
