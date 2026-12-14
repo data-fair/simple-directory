@@ -188,6 +188,7 @@
             style="top:-2px"
           />
           {{ $t('pages.organization.siteUsersTitle') }}
+          <site-users-csv-btn />
         </h2>
       </v-row>
       <df-tutorial-alert
