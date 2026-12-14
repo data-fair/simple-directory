@@ -17,6 +17,7 @@ import { isSiteAdminOf, isSiteAdminOfUser } from '../utils/site-admin.ts'
 import { validatePassword, hashPassword, unshortenInvit, reqSite, deleteIdentityWebhook, sendMailI18n, getOrgLimits, setNbMembersLimit, setNbMembersLimits, deleteIdentityLimits, getTokenPayload, getDefaultUserOrg, prepareCallbackUrl, postUserIdentityWebhook, keepalive, signToken, getRedirectSite, checkPassword, getSiteByUrl, getSiteByHost, getDefaultLoginRedirect } from '#services'
 import { orgLogFields, userLogFields, type LogFields } from '../utils/log-fields.ts'
 import { exposedUser } from './expose.ts'
+import { stringify as csvStringify } from 'csv-stringify/sync'
 
 const router = Router()
 
@@ -34,7 +35,9 @@ router.get('', async (req, res, next) => {
   // Only service admins can request to see all field. Other users only see id/name
   // Site admins get the same partial view of the accounts of their site as superadmins,
   // so they are resolved before the list mode, which would otherwise hide every account from them
-  const allFields = req.query.allFields === 'true'
+  // the export needs the same privilege as the full view
+  const csv = req.query.format === 'csv'
+  const allFields = req.query.allFields === 'true' || csv
   // site admins are restricted to the accounts of the current site, without their sessions (ips, locations)
   const siteAdminList = allFields && !user?.adminMode &&
     await isSiteAdminOf(req, { host: req.query.host as string | undefined, path: req.query.path as string | undefined })
@@ -63,7 +66,30 @@ router.get('', async (req, res, next) => {
     for (const u of users.results) delete u.sessions
   }
 
-  log.info('list users', { code: 'sd.list-users' })
+  if (siteAdminList) {
+    log.info(`a site admin read the list of users of the site ${params.host}${params.path ?? ''}`, { code: 'sd.site-admin.list-users' })
+  } else {
+    log.info('list users', { code: 'sd.list-users' })
+  }
+
+  if (csv) {
+    res.setHeader('content-disposition', 'attachment; filename="users.csv"')
+    const rows = users.results.map(u => ({
+      name: u.name,
+      email: u.email,
+      organizations: (u.organizations ?? []).map(o => o.name + (o.department ? ' / ' + (o.departmentName || o.department) : '') + ` (${o.role})`).join(', '),
+      created: u.created?.date,
+      logged: u.logged
+    }))
+    res.send(csvStringify(rows, {
+      header: true,
+      columns: ['name', 'email', 'organizations', 'created', 'logged'],
+      // for better excel support
+      bom: true,
+      delimiter: ';'
+    }))
+    return
+  }
 
   res.json({ ...users, results: users.results.map(exposedUser) })
 })

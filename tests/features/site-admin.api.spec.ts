@@ -54,6 +54,23 @@ test.describe('site admin api', () => {
     await assert.rejects(siteAdminAx.get('/api/users', { params: { allFields: true, host: 'other.example.com' } }), { status: 403 })
   })
 
+  test('should export the accounts of the site as csv', async () => {
+    const { siteAdminAx, memberAx, org } = await setup()
+
+    const csv: string = (await siteAdminAx.get('/api/users', { params: { format: 'csv', host: host2, size: 10000 } })).data
+    const lines = csv.replace(/^\uFEFF/, '').trim().split('\n')
+    assert.equal(lines[0], 'name;email;organizations;created;logged')
+    const memberLine = lines.find(l => l.includes('site-member@test.com'))
+    assert.ok(memberLine)
+    assert.ok(memberLine.includes(`${org.name} (user)`))
+    assert.ok(!csv.includes('site-admin-owner@test.com'), 'accounts of the main back-office are not exported')
+
+    // the same privilege as the full list
+    await assert.rejects(memberAx.get('/api/users', { params: { format: 'csv', host: host2 } }), { status: 403 })
+    await assert.rejects(siteAdminAx.get('/api/users', { params: { format: 'csv' } }), { status: 403 })
+    await assert.rejects(siteAdminAx.get('/api/users', { params: { format: 'csv', host: 'other.example.com' } }), { status: 403 })
+  })
+
   test('should list the accounts of the site even when listing users is reserved to superadmins', async () => {
     const { siteAdminAx, memberAx, member } = await setup()
     await testEnvAx.patch('/config', { listUsersMode: 'admin' })
