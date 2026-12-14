@@ -437,6 +437,36 @@ test.describe('organizations api', () => {
     await ax.patch(`/api/organizations/${org.id}`, { rolesLabels: { admin: 'Gestionnaire' } })
   })
 
+  test('should let a department admin export the members of their department only', async () => {
+    await getServerConfig()
+    await testEnvAx.patch('/config', { alwaysAcceptInvitation: true })
+    const { ax: owner } = await createUser('test-owner-depexport@test.com')
+    await createUser('test-depadmin-depexport@test.com')
+    await createUser('test-member1-depexport@test.com')
+    await createUser('test-member2-depexport@test.com')
+    const org = (await owner.post('/api/organizations', { name: 'test', departments: [{ id: 'dep1', name: 'Department 1' }, { id: 'dep2', name: 'Department 2' }] })).data
+    owner.setOrg(org.id)
+    await owner.post('/api/invitations', { id: org.id, name: org.name, department: 'dep1', email: 'test-depadmin-depexport@test.com', role: 'admin' })
+    await owner.post('/api/invitations', { id: org.id, name: org.name, department: 'dep1', email: 'test-member1-depexport@test.com', role: 'user' })
+    await owner.post('/api/invitations', { id: org.id, name: org.name, department: 'dep2', email: 'test-member2-depexport@test.com', role: 'user' })
+
+    const depAdmin = await axiosAuth({ email: 'test-depadmin-depexport@test.com', org: org.id, dep: 'dep1' })
+    depAdmin.setOrg(org.id, 'dep1')
+
+    const csv: string = (await depAdmin.get(`/api/organizations/${org.id}/members`, { params: { format: 'csv', department: 'dep1' } })).data
+    assert.equal(csv.replace(/^\uFEFF/, '').split('\n')[0], 'name;email;role;department;departmentName')
+    assert.ok(csv.includes('test-member1-depexport@test.com;user;dep1;Department 1'))
+    assert.ok(!csv.includes('test-member2-depexport@test.com'))
+
+    await assert.rejects(depAdmin.get(`/api/organizations/${org.id}/members`, { params: { format: 'csv' } }), { status: 403 })
+    await assert.rejects(depAdmin.get(`/api/organizations/${org.id}/members`, { params: { format: 'csv', department: 'dep2' } }), { status: 403 })
+    await assert.rejects(depAdmin.get(`/api/organizations/${org.id}/members`, { params: { format: 'csv', department: 'dep1,dep2' } }), { status: 403 })
+
+    // the organization admin exports every department
+    const fullCsv: string = (await owner.get(`/api/organizations/${org.id}/members`, { params: { format: 'csv' } })).data
+    assert.ok(fullCsv.includes('test-member1-depexport@test.com') && fullCsv.includes('test-member2-depexport@test.com'))
+  })
+
   test('should patch the department of a member', async () => {
     await getServerConfig()
     await testEnvAx.patch('/config', { alwaysAcceptInvitation: true })
