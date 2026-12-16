@@ -242,6 +242,33 @@ router.post('/seed', async (req, res) => {
   res.status(200).json({ users: users.length, organizations: orgs.length })
 })
 
+// GET /api/test-env/login?email=&org=&dep=&adminMode=true&redirect= — a link that opens a session for a person on an
+// account, then lands on redirect, whoever was logged in before: one-click login links of the dev environments.
+// No password: like the rest of this router it is an unauthenticated test primitive. The session is created by the
+// regular token_callback, which also checks redirect against the registered sites.
+router.get('/login', async (req, res) => {
+  const { reqSite, getSiteByUrl, getTokenPayload, getDefaultUserOrg, prepareCallbackUrl } = await import('#services')
+  const storages = (await import('#storages')).default
+  const query = req.query as Record<string, string | undefined>
+  const email = query.email?.trim()
+  if (!email) return res.status(400).send('email is required')
+  const site = await reqSite(req)
+  const user = await storages.globalStorage.getUserByEmail(email, site)
+  if (!user) return res.status(404).send(`no user with email ${email}`)
+  // an account the person does not belong to is refused: a silent fallback would hide a wrong link
+  if (query.org && !user.organizations.some(o => o.id === query.org && (!query.dep || o.department === query.dep))) {
+    return res.status(400).send(`${email} is not a member of ${query.org}${query.dep ? ' / ' + query.dep : ''}`)
+  }
+  const payload = getTokenPayload(user, site)
+  if (query.adminMode === 'true') {
+    if (!payload.isAdmin) return res.status(403).send(`${email} is not a superadmin`)
+    payload.adminMode = 1
+  }
+  const redirectSite = query.redirect ? await getSiteByUrl(query.redirect) : site
+  const callbackUrl = await prepareCallbackUrl(req, payload, query.redirect, getDefaultUserOrg(user, redirectSite, query.org, query.dep))
+  res.redirect(callbackUrl.href)
+})
+
 // POST /api/test-env/rotate-keys — force key rotation for JWKS testing
 router.post('/rotate-keys', async (req, res) => {
   await rotateKeys()
