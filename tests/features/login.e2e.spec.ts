@@ -136,16 +136,24 @@ test.describe('Login page', () => {
     // Navigate directly to the create user step via URL param
     await page.goto(appUrl('/login?step=createUser'))
 
-    // Fill the create user form once the email field has its autofocus: Vuetify focuses it 50 ms
-    // after it shows, so a password typed before that lands in the email field (no mail is sent)
-    await expect(page.locator('input[name="createuser-email"]')).toBeFocused({ timeout: 10_000 })
-    await page.locator('input[name="createuser-email"]').fill('newuser@test.com')
-    await page.locator('input[name="newUserPassword"]').fill('TestPasswd01')
-    await page.locator('input[name="newUserPassword2"]').fill('TestPasswd01')
+    // the email field is focused twice, by its autofocus attribute then by Vuetify 50 ms after it
+    // shows: the second one can send the password to the email field, so fill until the values hold
+    const email = page.locator('input[name="createuser-email"]')
+    const password = page.locator('input[name="newUserPassword"]')
+    const password2 = page.locator('input[name="newUserPassword2"]')
+    await expect(email).toBeFocused({ timeout: 10_000 })
+    await expect(async () => {
+      await email.fill('newuser@test.com')
+      await password.fill('TestPasswd01')
+      await password2.fill('TestPasswd01')
+      await expect(email).toHaveValue('newuser@test.com', { timeout: 500 })
+      await expect(password).toHaveValue('TestPasswd01', { timeout: 500 })
+      await expect(password2).toHaveValue('TestPasswd01', { timeout: 500 })
+    }).toPass({ timeout: 10_000 })
 
     // Start listening for confirmation email before submitting
     const mailPromise = waitForMail(
-      () => page.locator('input[name="newUserPassword2"]').press('Enter'),
+      () => password2.press('Enter'),
       (m) => m.to === 'newuser@test.com'
     )
 
