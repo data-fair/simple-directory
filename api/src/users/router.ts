@@ -14,7 +14,7 @@ import type { FindUsersParams } from '../storages/interface.ts'
 import oauthGrants from '../oauth-server/grants-router.ts'
 import { revokeGrants } from '../oauth-server/grants.ts'
 import { isSiteAdminOf, isSiteAdminOfUser } from '../utils/site-admin.ts'
-import { validatePassword, hashPassword, unshortenInvit, reqSite, deleteIdentityWebhook, sendMailI18n, getOrgLimits, setNbMembersLimit, setNbMembersLimits, deleteIdentityLimits, getTokenPayload, getDefaultUserOrg, prepareCallbackUrl, postUserIdentityWebhook, keepalive, signToken, getRedirectSite, checkPassword, getSiteByUrl, getSiteByHost, getDefaultLoginRedirect } from '#services'
+import { validatePassword, hashPassword, unshortenInvit, reqSite, deleteIdentityWebhook, sendMailI18n, getOrgLimits, setNbMembersLimit, setNbMembersLimits, deleteIdentityLimits, getTokenPayload, getDefaultUserOrg, prepareCallbackUrl, postUserIdentityWebhook, keepalive, signToken, getRedirectSite, checkPassword, getSiteByUrl, getSiteByHost, getSiteBaseUrl, getDefaultLoginRedirect } from '#services'
 import { orgLogFields, userLogFields, type LogFields } from '../utils/log-fields.ts'
 import { exposedUser } from './expose.ts'
 import { stringify as csvStringify } from 'csv-stringify/sync'
@@ -333,11 +333,13 @@ router.patch('/:userId', async (req, res, next) => {
   if (siteAdminPatch) log.info(`site admin reset the 2FA of user ${patchedUser.name} (${patchedUser.id})`, { code: 'sd.site-admin.user.drop-2fa' })
   else log.info(`user was patched ${patchedUser.name} (${patchedUser.id})`, { code: 'sd.user.patch' })
 
-  const link = reqSiteUrl(req) + '/simple-directory/login?email=' + encodeURIComponent(session.user.email)
-  if (patch.plannedDeletion) {
-    await sendMailI18n('plannedDeletion', reqI18n(req).messages, session.user.email, {
-      link,
-      user: session.user.name,
+  // the address of a non-human identity is synthetic
+  if (patch.plannedDeletion && !patchedUser.nhi) {
+    // the owner of the account logs in on its site, a superadmin plans the deletion from the main site
+    const loginSiteUrl = patchedUser.host ? getSiteBaseUrl({ host: patchedUser.host, path: patchedUser.path }) : reqSiteUrl(req)
+    await sendMailI18n('plannedDeletion', reqI18n(req).messages, patchedUser.email, {
+      link: loginSiteUrl + '/simple-directory/login?email=' + encodeURIComponent(patchedUser.email),
+      user: patchedUser.name,
       plannedDeletion: __date(req, patch.plannedDeletion).format('L'),
       cause: ''
     })

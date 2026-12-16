@@ -77,8 +77,10 @@ type SendMailParams = SendMailI18nParams & I18nMailMessages
 
 export const getI18NParams = (key: string, messages: any, params: SendMailI18nParams) => {
   const i18nParams: Record<string, any> = {}
+  // the params hold names chosen by users, the html* messages are inserted as html in the mail
+  const htmlParams = Object.fromEntries(Object.entries(params).map(([k, v]) => [k, typeof v === 'string' ? escapeAttr(v) : v]))
   Object.keys(messages.mails[key]).forEach(k => {
-    i18nParams[k] = microTemplate(messages.mails[key][k], params)
+    i18nParams[k] = microTemplate(messages.mails[key][k], k.startsWith('html') ? htmlParams : params)
   })
   return i18nParams as I18nMailMessages
 }

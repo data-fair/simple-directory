@@ -228,6 +228,23 @@ test.describe('users api', () => {
     assert.equal(patched.saml2, undefined)
   })
 
+  test('should notify the owner of an account when a superadmin plans its deletion', async () => {
+    const { ax: adminAx } = await createUser('admin@test.com', true)
+    const { user } = await createUser('planned-deletion@test.com')
+    const isDeletionMail = (m: any) => m.subject?.includes('Suppression de compte') || m.subject?.includes('deletion')
+
+    const mail = await waitForMail(() => adminAx.patch('/api/users/' + user.id, { plannedDeletion: '2099-01-01' }), isDeletionMail)
+    assert.equal(mail.to, 'planned-deletion@test.com')
+    assert.equal(mail.user, user.name)
+    assert.equal(new URL(mail.link).searchParams.get('email'), 'planned-deletion@test.com')
+
+    // the account of a site logs in on its site, not where the superadmin is
+    const host = '127.0.0.1:' + process.env.NGINX_PORT2
+    await testEnvAx.patch('/user/planned-deletion@test.com', { host })
+    const siteMail = await waitForMail(() => adminAx.patch('/api/users/' + user.id, { plannedDeletion: '2099-01-02' }), isDeletionMail)
+    assert.equal(new URL(siteMail.link).host, host)
+  })
+
   test('should force a user to change their password after delay', async () => {
     const ax = await axios()
     await createUser('user4@test.com')

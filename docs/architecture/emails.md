@@ -109,9 +109,11 @@ HTML from reaching the recipient.
   `api/src/organizations/router.ts`.
 - The i18n templates (`api/i18n/{en,fr,…}.js`, `mails:` section) are
   authored alongside the service and contain HTML (`<a href="{origin}">`,
-  …). The substituted values are derived from a validated URL:
-  `sendMailI18n` asserts `params.link` is `http(s):` before deriving
-  `{host}`, `{origin}`, `{path}`.
+  …). `{host}`, `{origin}` and `{path}` are derived from `params.link`, which
+  `sendMailI18n` asserts is `http(s):`. Other params are names chosen by users
+  (`{organization}`, `{partner}`, `{user}`): every param is escaped
+  (`escapeAttr`) in the `html*` messages, and kept as is in `subject` and
+  `text`. A param can therefore never carry markup.
 
 ## Known external callers
 
@@ -119,7 +121,7 @@ HTML from reaching the recipient.
 |---------|----------|---------------------|---------------------------|
 | portals | `POST /api/mails/contact` | `portal/app/components/page-element/basic/page-element-contact.vue:354` | `text` (an HTML body composed client-side — schema names it `text`, server sanitizes it with `sanitizeMailHtml`) |
 | events  | `POST /api/mails`         | `events/api/src/notifications/service.ts:65` | `html` (notification `htmlBody`, third-party-supplied) — sanitized by `sanitizeMailHtml` |
-| sd internal | `sendMailI18n` direct | auth / users / invitations / organizations routers, users worker | i18n template HTML; substituted params come from validated URLs and trusted config |
+| sd internal | `sendMailI18n` direct | auth / users / invitations / organizations routers, users worker | i18n template HTML; substituted params are escaped in the `html*` messages |
 
 ## Templates
 

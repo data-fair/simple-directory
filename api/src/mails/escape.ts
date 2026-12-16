@@ -28,6 +28,7 @@ export const sanitizeMailHtml = (html: string) =>
   sanitizeHtml(html, sanitizeMailHtmlOptions)
 
 // for values substituted into attributes and head elements; braces too, so that a later
-// placeholder of the same template cannot be expanded inside the value
+// placeholder of the same template cannot be expanded inside the value, and $, special in a
+// String.replace replacement (microTemplate)
 export const escapeAttr = (text: string) =>
-  text.replace(/[&<>"'{}]/g, c => `&#${c.charCodeAt(0)};`)
+  text.replace(/[&<>"'{}$]/g, c => `&#${c.charCodeAt(0)};`)
