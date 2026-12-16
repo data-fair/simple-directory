@@ -34,6 +34,7 @@ export const check2FASession = async (req: Request, userId: string) => {
     log.warn('invalid 2fa session token', { code: 'sd.2fa.invalid-session', err })
     return false
   }
-  if (decoded.user !== userId) return false
-  return true
+  // other tokens are signed with the same key, the exchange token names the user in the same claim
+  if (Object.keys(decoded).some(claim => !['user', 'iat', 'exp'].includes(claim))) return false
+  return decoded.user === userId
 }

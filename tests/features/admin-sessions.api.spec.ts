@@ -34,6 +34,13 @@ const passwordLoginFull = async (ax: AxiosAuthInstance, body: Record<string, any
   return res
 }
 
+// raw value of a cookie set by a response
+const readCookie = (res: any, name: string) => {
+  const cookie = ((res.headers['set-cookie'] ?? []) as string[]).find(c => c.startsWith(name + '='))
+  assert.ok(cookie, `missing ${name} set-cookie header`)
+  return cookie.slice(name.length + 1).split(';')[0]
+}
+
 // extract and decode the id_token_ex JWT payload from a response's set-cookie headers
 const readExchangeCookie = (res: any) => {
   const setCookies: string[] = res.headers['set-cookie'] ?? []
@@ -77,6 +84,22 @@ test.describe('Superadmin session hardening', () => {
     await passwordLoginFull(ax, { email: 'admin@test.com', password: 'TestPasswd01', adminMode: true, '2fa': await freshTotp(secret) })
     const me = (await ax.get('/api/auth/me')).data
     assert.ok(me.adminMode)
+  })
+
+  test('only the cookie set by a 2FA validation skips the 2FA code', async () => {
+    const email = 'dmeadus0@answers.com'
+    const ax = await axiosAuth({ email }) as AxiosAuthInstance
+    const exchangeToken = readCookie(await ax.post('/api/auth/keepalive'), 'id_token_ex')
+    const userId = (await ax.get('/api/auth/me')).data.id
+    const secret = await setup2FA(email)
+    const login = (body: Record<string, any>, cookie?: string) => axios().post('/api/auth/password',
+      { email, password: 'TestPasswd01', ...body }, { headers: cookie ? { Cookie: `id_token_2fa_${userId}=${cookie}` } : {} })
+
+    // an exchange token is signed with the same key and names the same user
+    await assert.rejects(login({}, exchangeToken), (err: any) => err.status === 403 && err.data === '2fa-required')
+
+    const cookie2FA = readCookie(await login({ '2fa': await freshTotp(secret) }), `id_token_2fa_${userId}`)
+    assert.equal((await login({}, cookie2FA)).status, 200)
   })
 
   test('logging out of a switched session deletes the server session of the superadmin', async () => {
