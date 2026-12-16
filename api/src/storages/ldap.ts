@@ -10,6 +10,7 @@ import { decipher } from '../utils/cipher.ts'
 import type { OrganizationPost } from '#doc/organizations/post-req/index.ts'
 import type { UserRef } from '@data-fair/lib-express'
 import type { TwoFA } from '#services'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import userName from '../utils/user-name.ts'
 import slugify from 'slugify'
 import { type PatchMemberBody } from '#doc/organizations/patch-member-req/index.ts'
@@ -246,7 +247,7 @@ export class LdapStorage implements SdStorage {
         if (this.ldapParams.members.onlyWithRole) {
           if (!user.organizations?.length) continue
         }
-        const overwrite = (this.ldapParams.users.overwrite || []).find(o => o.email === user.email)
+        const overwrite = (this.ldapParams.users.overwrite || []).find(o => sameEmail(o.email, user.email))
         if (overwrite) Object.assign(user, overwrite)
         // email is implicitly confirmed in ldap mode
         user.emailConfirmed = true

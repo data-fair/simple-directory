@@ -245,6 +245,20 @@ test.describe('users api', () => {
     assert.equal(new URL(siteMail.link).host, host)
   })
 
+  test('should count the login attempts on an email whatever its case', async () => {
+    const attempts = (await getServerConfig()).authRateLimit.attempts
+    const variants = ['case-limit@test.com', 'Case-Limit@test.com']
+    const statuses = await Promise.all(Array.from({ length: attempts + 1 }, (_, i) => axios().post('/api/auth/password',
+      { email: variants[i % 2], password: 'TestPasswd01' },
+      { headers: { 'x-forwarded-for': `9.9.${i >> 8}.${i & 255}` }, validateStatus: () => true }).then((res: any) => res.status)))
+    assert.equal(statuses.filter(s => s === 429).length, 1)
+  })
+
+  test('should accept the configured superadmin whatever the case of the email', async () => {
+    const res = await axios().post('/api/auth/password', { email: '_Superadmin@test.com', password: 'Test1234' })
+    assert.ok(res.data.includes('token_callback'))
+  })
+
   test('should force a user to change their password after delay', async () => {
     const ax = await axios()
     await createUser('user4@test.com')

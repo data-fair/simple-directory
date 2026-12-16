@@ -114,7 +114,7 @@ test.describe('organizations api', () => {
       { status: 429 }
     )
     // re-inviting the same contact replaces the pending invitation, it does not consume a new slot
-    await ax.post(`/api/organizations/${org.id}/partners`, { name: 'Partner 1', contactEmail: 'test-partner-limits1@test.com' })
+    await ax.post(`/api/organizations/${org.id}/partners`, { name: 'Partner 1', contactEmail: 'Test-Partner-Limits1@test.com' })
     const orgInfo = (await ax.get(`/api/organizations/${org.id}`)).data
     assert.equal(orgInfo.partners.length, 1)
 

@@ -17,7 +17,7 @@ test.describe('storage ldap', () => {
       { email: 'ldap-user1@example.org', role: 'overwritten' },
       { matchAttrs: [{ attr: 'employeeType', values: ['Admin'], captureRegex: '^org1(.*)$' }], orgId: 'org1', orgOnly: true, role: 'admin' }
     ]
-    ldapConfig.users.overwrite = [{ email: 'ldap-user1@example.org', lastName: 'Overwritten' }]
+    ldapConfig.users.overwrite = [{ email: 'LDAP-User1@example.org', lastName: 'Overwritten' }]
     ldapConfig.organizations.overwrite = [{ id: 'myorg', name: 'Org overwritten' }]
   })
   test.beforeEach(async () => {
@@ -71,7 +71,7 @@ test.describe('storage ldap', () => {
     const users = await storage.findUsers({ skip: 0, size: 10, sort: { email: 1 } })
     assert.equal(users.count, 3)
     assert.ok(users.results[0].id)
-    assert.equal(users.results[0].email, 'ldap-user1@example.org')
+    assert.equal(users.results[0].email, 'LDAP-User1@example.org')
     assert.equal(users.results[0].lastName, 'Overwritten')
     assert.ok(users.results[0].organizations)
     assert.equal(users.results[0].organizations[0].id, 'myorg')
@@ -86,7 +86,7 @@ test.describe('storage ldap', () => {
 
     const user = await storage.getUser(users4.results[2].id)
     assert.ok(user)
-    assert.equal(user.email, 'ldap-user1@example.org')
+    assert.equal(user.email, 'LDAP-User1@example.org')
     assert.equal(user.lastName, 'Overwritten')
     assert.equal(user.organizations.length, 1)
     assert.equal(user.organizations[0].id, 'myorg')

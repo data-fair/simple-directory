@@ -28,7 +28,9 @@
 </template>
 
 <script setup lang="ts">
+import { sameEmail } from '@sd/shared/same-email'
+
 const email = useStringSearchParam('email')
 const { user } = useSession()
-const sameUser = user.value && user.value.email === email.value
+const sameUser = sameEmail(user.value?.email, email.value)
 </script>

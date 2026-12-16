@@ -574,7 +574,7 @@ class MongodbStorage implements SdStorage {
     // remove a previous pending invitation sent to the same contact email (re-invitation)
     if (partner.contactEmail) {
       await mongo.organizations.updateOne({ _id: orgId }, {
-        $pull: { partners: { contactEmail: { $eq: partner.contactEmail }, id: { $exists: false } } }
+        $pull: { partners: { contactEmail: { $regex: `^${escapeRegExp(partner.contactEmail)}$`, $options: 'i' }, id: { $exists: false } } }
       })
     }
     await mongo.organizations.updateOne({ _id: orgId }, {

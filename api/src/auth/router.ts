@@ -29,6 +29,7 @@ import { type Saml2RelayState, getUserAttrs as getSamlUserAttrs } from '../saml2
 import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { setLoginBinding, checkLoginBinding } from './login-binding.ts'
 import { urlUnder } from '../utils/url-under.ts'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import dayjs from 'dayjs'
 import { userLogFields, unverifiedActorFields, type LogFields } from '../utils/log-fields.ts'
 
@@ -77,7 +78,7 @@ router.post('/password', rejectCoreIdUser, async (req, res, next) => {
     }
   }
 
-  if (!await limiter()(reqIp(req)) || !await limiter()(body.email)) {
+  if (!await limiter()(reqIp(req)) || !await limiter()(body.email.toLowerCase())) {
     log.warn(`rate limit error for /auth/password route ${body.email}`, { code: 'sd.auth.password.rate-limit', ...logFields })
     return returnError('rateLimitAuth', 429)
   }
@@ -107,7 +108,7 @@ router.post('/password', rejectCoreIdUser, async (req, res, next) => {
 
   const site = await reqSite(req)
 
-  if (config.adminCredentials?.password && config.adminCredentials.email === body.email) {
+  if (config.adminCredentials?.password && sameEmail(config.adminCredentials.email, body.email)) {
     const validPassword = await checkPassword(body.password, config.adminCredentials.password as Password)
     if (validPassword) {
       const payload = getTokenPayload(superadmin, site)

@@ -16,6 +16,7 @@ import { revokeGrants } from '../oauth-server/grants.ts'
 import { isSiteAdminOf, isSiteAdminOfUser } from '../utils/site-admin.ts'
 import { validatePassword, hashPassword, unshortenInvit, reqSite, deleteIdentityWebhook, sendMailI18n, getOrgLimits, setNbMembersLimit, setNbMembersLimits, deleteIdentityLimits, getTokenPayload, getDefaultUserOrg, prepareCallbackUrl, postUserIdentityWebhook, keepalive, signToken, getRedirectSite, checkPassword, getSiteByUrl, getSiteByHost, getSiteBaseUrl, getDefaultLoginRedirect } from '#services'
 import { orgLogFields, userLogFields, type LogFields } from '../utils/log-fields.ts'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import { exposedUser } from './expose.ts'
 import { stringify as csvStringify } from 'csv-stringify/sync'
 
@@ -140,7 +141,7 @@ router.post('', async (req, res, next) => {
     orga = await storage.getOrganization(invit.id)
     if (!orga) return res.status(400).send(reqI18n(req).messages.errors.orgaUnknown)
     Object.assign(logFields, orgLogFields(orga))
-    if (invit.email !== body.email) return res.status(400).send(reqI18n(req).messages.errors.badEmail)
+    if (!sameEmail(invit.email, body.email)) return res.status(400).send(reqI18n(req).messages.errors.badEmail)
   } else if (config.onlyCreateInvited) {
     return res.status(400).send('users can only be created from an invitation')
   }

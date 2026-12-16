@@ -20,7 +20,7 @@
       </p>
     </v-alert>
 
-    <template v-if="user && user.email !== invit.e">
+    <template v-if="user && !sameEmail(user.email, invit.e)">
       <p class="my-4">
         {{ $t('pages.partnerInvitation.diffEmail', {userName: user.name, userEmail: user.email}) }}
       </p>
@@ -128,6 +128,7 @@
 import type { OrganizationMembership } from '@data-fair/lib-vue/session'
 import type { Organization, ShortenedPartnerInvitation } from '@sd/api/types'
 import { jwtDecode } from 'jwt-decode'
+import { sameEmail } from '@sd/shared/same-email'
 
 const reactiveSearchParams = useReactiveSearchParams()
 const { user, loginUrl, switchOrganization } = useSession()
