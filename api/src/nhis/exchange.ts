@@ -17,14 +17,18 @@ export class NhiExchangeError extends Error {}
 // (clientId is missing only from a malformed client_credentials request, the IP is still counted)
 // The token endpoint passes its own keys for the code and refresh grants (see limitTokenRequest).
 export const consumeNhiLimits = async (ipKey: string, clientKey: string | undefined): Promise<boolean> => {
-  return !!(await limiter()(ipKey)) && (clientKey === undefined || !!(await limiter()(clientKey)))
+  return !!(await limiter()(ipKey)) && (clientKey === undefined || !!(await limiter()(clientLimitKey(clientKey))))
 }
+
+// the client_id is chosen by the caller: without its own prefix it could be the address or the email
+// of someone else, and spend their login attempts
+const clientLimitKey = (clientKey: string) => 'client:' + clientKey
 
 // only failures count: a success proves possession of the signing key, which is exactly what
 // the limiter guards, so its points are given back. Consume-then-refund (rather than counting
 // failures after the fact) keeps concurrent in-flight attempts counted against the budget.
 export const refundNhiLimits = async (ipKey: string, clientKey: string | undefined): Promise<void> => {
-  await Promise.all([refundLimiter(ipKey), clientKey !== undefined && refundLimiter(clientKey)])
+  await Promise.all([refundLimiter(ipKey), clientKey !== undefined && refundLimiter(clientLimitKey(clientKey))])
 }
 
 // random delay against timing probes, applied to every failure

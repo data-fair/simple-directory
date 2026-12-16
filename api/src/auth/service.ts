@@ -11,6 +11,7 @@ import { nanoid } from 'nanoid'
 import type { CreateMember, AuthProvider, MemberRole, MemberDepartment, OpenIDConnect } from '#types/site/index.ts'
 import { getOrgLimits, getRedirectSite, getTokenPayload, prepareCallbackUrl, reqSite, setNbMembersLimit, setNbMembersLimits, unshortenInvit } from '#services'
 import { __all, reqI18n, I18nHttpError } from '#i18n'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import { reqIpInfo } from '../utils/ip-info.ts'
 import { ownerLogFields, userLogFields, type LogFields } from '../utils/log-fields.ts'
 
@@ -50,7 +51,7 @@ export const authProviderMemberInfo = async (site: Site | undefined, provider: A
     create = true
   } else if (provider.createMember && provider.createMember.type === 'always') {
     create = true
-  } else if (provider.createMember && provider.createMember.type === 'emailDomain' && authInfo.user.email.endsWith(`@${provider.createMember.emailDomain}`)) {
+  } else if (provider.createMember && provider.createMember.type === 'emailDomain' && authInfo.user.email.toLowerCase().endsWith(`@${provider.createMember.emailDomain?.toLowerCase()}`)) {
     create = true
   }
   if (!create) return []
@@ -147,7 +148,7 @@ export const authProviderLoginCallback = async (
     }
     invitOrga = await storage.getOrganization(invit.id)
     if (!invitOrga) throw httpError(400, 'orgaUnknown')
-    if (invit.email !== authInfo.user.email) throw httpError(400, 'badProviderInvitEmail')
+    if (!sameEmail(invit.email, authInfo.user.email)) throw httpError(400, 'badProviderInvitEmail')
   }
 
   // check for user with same email

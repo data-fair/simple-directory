@@ -35,7 +35,7 @@ export const getSiteByUrl = async (url: string) => {
 }
 
 const publicUrl = new URL(config.publicUrl)
-export const getSiteBaseUrl = (site: Site) => {
+export const getSiteBaseUrl = (site: Pick<Site, 'host' | 'path'>) => {
   return `${publicUrl.protocol}//${site.host}${site.path ?? ''}`
 }
 

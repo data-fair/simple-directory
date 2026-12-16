@@ -335,7 +335,7 @@ class MongodbStorage implements SdStorage {
     return cleanOrganization(organization)
   }
 
-  async createOrganization (orga: OrganizationPost, user: UserRef) {
+  async createOrganization (orga: OrganizationPost & { id?: string }, user: UserRef) {
     const date = new Date().toISOString()
     const newOrga = {
       id: orga.id || nanoid(),
@@ -574,7 +574,7 @@ class MongodbStorage implements SdStorage {
     // remove a previous pending invitation sent to the same contact email (re-invitation)
     if (partner.contactEmail) {
       await mongo.organizations.updateOne({ _id: orgId }, {
-        $pull: { partners: { contactEmail: { $eq: partner.contactEmail }, id: { $exists: false } } }
+        $pull: { partners: { contactEmail: { $regex: `^${escapeRegExp(partner.contactEmail)}$`, $options: 'i' }, id: { $exists: false } } }
       })
     }
     await mongo.organizations.updateOne({ _id: orgId }, {

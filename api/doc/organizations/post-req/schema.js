@@ -3,8 +3,8 @@ import OrganizationSchema from '#types/organization/schema.js'
 
 const body = jsonSchema(OrganizationSchema)
   .removeReadonlyProperties()
-  .removeProperties(['created', 'updated', 'orgStorage'])
   .removeFromRequired('id')
+  .removeProperties(['id', 'created', 'updated', 'orgStorage'])
   .removeId()
   .appendTitle(' post')
   .schema

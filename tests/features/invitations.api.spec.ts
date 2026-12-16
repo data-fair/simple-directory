@@ -129,6 +129,32 @@ test.describe('invitations', () => {
     assert.equal(newMember.role, 'user')
   })
 
+  test('should accept an invitation whatever the case of the email', async () => {
+    const config = await getServerConfig()
+    const { ax } = await createUser('test-invit3@test.com')
+    const { ax: axInvited } = await createUser('test-invit4@test.com')
+    const anonymousAx = await axios()
+    const org = (await ax.post('/api/organizations', { name: 'test' })).data
+    ax.setOrg(org.id)
+    const invite = (email: string) => waitForMail(() => ax.post('/api/invitations', { id: org.id, name: org.name, email, role: 'user' }))
+
+    // logged in with the invited account: no need to log in again
+    const mail = await invite('Test-Invit4@test.com')
+    await assert.rejects(axInvited.get(mail.link), (res: any) => {
+      assert.equal(res.status, 302)
+      assert.ok(res.headers.location.startsWith(config.publicUrl + '/invitation?email='), res.headers.location)
+      return true
+    })
+
+    // account created from the invitation
+    const mail2 = await invite('Test-Invit5@test.com')
+    const invitToken = new URL(mail2.link).searchParams.get('invit_token')
+    const token = (await anonymousAx.get('/api/auth/anonymous-action')).data
+    await anonymousAx.post('/api/users', { email: 'test-invit5@test.com', password: 'Test1234', token }, { params: { invit_token: invitToken } })
+    const members = (await ax.get(`/api/organizations/${org.id}/members`)).data.results
+    assert.ok(members.find((m: any) => m.email === 'test-invit5@test.com'))
+  })
+
   test('should invite a new user in an organization in alwaysAcceptInvitation mode', async () => {
     const config = await getServerConfig()
     await testEnvAx.patch('/config', { alwaysAcceptInvitation: true })

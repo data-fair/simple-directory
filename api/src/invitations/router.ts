@@ -10,6 +10,7 @@ import dayjs from 'dayjs'
 import { reqI18n, __all, __ } from '#i18n'
 import storages from '#storages'
 import { getOrgLimits, setNbMembersLimit, reqSite, shortenInvit, unshortenInvit, sendMailI18n, decodeToken, signToken, postUserIdentityWebhook, getInvitationRedirect, getSiteBaseUrl, getInvitSite, keepalive, switchOrganization, isKnownSiteUrl } from '#services'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import { isSiteAdminOf } from '../utils/site-admin.ts'
 import emailValidator from 'email-validator'
 import Debug from 'debug'
@@ -282,7 +283,7 @@ router.get('/_accept', async (req, res, next) => {
       return res.redirect(redirectUrl.href)
     }
 
-    if (!loggedUser || loggedUser.email !== invit.email) {
+    if (!loggedUser || !sameEmail(loggedUser.email, invit.email)) {
       const reboundRedirect = redirectUrl.href
       redirectUrl = new URL(`${reqSiteUrl(req)}/simple-directory/login`)
       redirectUrl.searchParams.set('email', invit.email)
@@ -372,7 +373,7 @@ router.get('/_accept', async (req, res, next) => {
 
   await setNbMembersLimit(orga.id)
 
-  if (loggedUser && loggedUser.email === invit.email) {
+  if (loggedUser && sameEmail(loggedUser.email, invit.email)) {
     await keepalive(req, res)
     switchOrganization(req, res, loggedUser, invit.id, invitDepartments[0], invit.role)
     redirectUrl.searchParams.set('email', invit.email)

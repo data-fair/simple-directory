@@ -123,6 +123,24 @@ test.describe('mails', () => {
     assert.ok(email.html.includes('https://example.com/ok'), 'http(s) href should survive')
   })
 
+  test('Names chosen by users are escaped in the html of the invitation mails', async () => {
+    const { ax } = await createUser('mail-names@test.com')
+    const name = 'L\'orga <a href="https://evil.example">click</a> {link} $`'
+    const escaped = 'L&#39;orga &#60;a href=&#34;https://evil.example&#34;&#62;click&#60;/a&#62; &#123;link&#125; &#36;'
+    const org = (await ax.post('/api/organizations', { name })).data
+    ax.setOrg(org.id)
+    await ax.post('/api/invitations', { id: org.id, name: org.name, email: 'mail-names-invited@test.com', role: 'user' })
+    const emails: any[] = (await maildevAx.get('/email')).data
+    const email = emails.find(m => m.envelope.to[0].address === 'mail-names-invited@test.com')
+    assert.ok(email)
+    assert.ok(!email.html.includes('href="https://evil.example"'), 'the name must not add a link')
+    assert.ok(email.html.includes(escaped), email.html)
+    // the plain text part and the subject are not html, the name is kept as is
+    assert.ok(email.text.includes('<a href="https://evil.example">click</a>'))
+    assert.ok(!email.text.includes('&#'))
+    assert.ok(!email.subject.includes('&#'))
+  })
+
   test('Contact form: portal-built html structure renders, dangerous tags stripped', async () => {
     await testEnvAx.patch('/config', { anonymousContactForm: true })
     const ax = await axios()

@@ -6,6 +6,7 @@ import eventsQueue from '@data-fair/lib-node/events-queue.js'
 import { nanoid } from 'nanoid'
 import config, { jwtDurations } from '#config'
 import { isExpiredPartnerInvitation } from '@sd/shared/partners.ts'
+import { sameEmail } from '@sd/shared/same-email.ts'
 import { isSiteAdminOf } from '../utils/site-admin.ts'
 import { reqI18n, __all } from '#i18n'
 import storages from '#storages'
@@ -146,8 +147,8 @@ router.post('', async (req, res, next) => {
   }
   const { body } = (await import('#doc/organizations/post-req/index.ts')).returnValid(req, { name: 'req' })
   assertRolesFields(req, body, user)
-  const orga = body as Organization
-  if (orga.departments?.length) await assertNbDepartmentsLimit({ id: orga.id }, orga.departments.length, reqI18n(req).messages.errors.maxNbDepartments)
+  const orga: Omit<Organization, 'id'> = body
+  if (orga.departments?.length) await assertNbDepartmentsLimit({}, orga.departments.length, reqI18n(req).messages.errors.maxNbDepartments)
 
   const site = await reqSite(req)
   if (config.siteOrgs && site) {
@@ -431,7 +432,7 @@ if (config.managePartners) {
     const logFields = orgLogFields(orga)
 
     // re-inviting a pending contact replaces its invitation (cf addPartner), it only takes a new slot if the previous one expired
-    const reinvitation = (orga.partners || []).some(p => !p.id && p.contactEmail === partnerPost.contactEmail && !isExpiredPartnerInvitation(p, jwtDurations.partnerInvitationToken))
+    const reinvitation = (orga.partners || []).some(p => !p.id && sameEmail(p.contactEmail, partnerPost.contactEmail) && !isExpiredPartnerInvitation(p, jwtDurations.partnerInvitationToken))
     if (!reinvitation) await assertNbPartnersLimit(orga, reqI18n(req).messages.errors.maxNbPartners)
 
     const partnerId = nanoid()
@@ -495,7 +496,7 @@ if (config.managePartners) {
     }
 
     // user must have access to a token sent to the contact email
-    if (tokenPayload.contactEmail !== partnerAccept.contactEmail || tokenPayload.orgId !== req.params.organizationId) {
+    if (!sameEmail(tokenPayload.contactEmail, partnerAccept.contactEmail) || tokenPayload.orgId !== req.params.organizationId) {
       return res.status(400).send(reqI18n(req).messages.errors.partnerInvitationMismatch)
     }
     const orga = await storage.getOrganization(req.params.organizationId)
@@ -505,7 +506,7 @@ if (config.managePartners) {
     const conflictInvitation = (orga.partners || []).find(p => p.id === partnerOrga.id)
     if (conflictInvitation) return res.status(400).send(reqI18n(req).messages.errors.partnerConflict)
 
-    const pendingInvitation = (orga.partners || []).find(p => p.partnerId === tokenPayload.partnerId && p.contactEmail === partnerAccept.contactEmail && !p.id)
+    const pendingInvitation = (orga.partners || []).find(p => p.partnerId === tokenPayload.partnerId && sameEmail(p.contactEmail, partnerAccept.contactEmail) && !p.id)
     if (!pendingInvitation) return res.status(400).send(reqI18n(req).messages.errors.noPendingPartnerInvitation)
 
     await storage.validatePartner(orga.id, tokenPayload.partnerId, partnerOrga)
