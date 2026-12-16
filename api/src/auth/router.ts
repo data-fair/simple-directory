@@ -443,6 +443,8 @@ router.post('/passwordless', rejectCoreIdUser, async (req, res, next) => {
 // use current session and redirect to a secondary site
 router.post('/site_redirect', async (req, res, next) => {
   const loggedUser = reqUserAuthenticated(req)
+  // the other site would open a plain session of the account switched to
+  if (loggedUser.asAdmin) throw httpError(403, 'This functionality is not available in asAdmin mode')
   const storage = storages.globalStorage
   const user = await storage.getUserByEmail(loggedUser.email, await reqSite(req))
   if (!user) return res.status(404).send('user not found')
