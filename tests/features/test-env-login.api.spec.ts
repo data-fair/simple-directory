@@ -1,6 +1,6 @@
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
-import { axios, axiosAuth, testEnvAx, directoryUrl } from '../support/axios.ts'
+import { axios, axiosAuth, testEnvAx, directoryUrl, getServerConfig } from '../support/axios.ts'
 
 /**
  * The login route of the test API: a link that opens a session for a person on an account, then lands on a page,
@@ -75,6 +75,27 @@ test.describe('test-env login links', () => {
 
   test('refuses a department the user is not a member of', async () => {
     assert.equal((await hop(loginPath({ email: 'dmeadus0@answers.com', org: 'test_sd_KWqAGZ4mG', dep: 'nope' }))).status, 400)
+  })
+
+  test('refuses a department without its organization', async () => {
+    assert.equal((await hop(loginPath({ email: 'dmeadus0@answers.com', dep: 'dep1' }))).status, 400)
+  })
+
+  test('a link of the back office lands on a page of a secondary site', async () => {
+    // a portal-like site whose people log in on the back office: they are main-site users, unknown to the site itself
+    const site2Url = `http://127.0.0.1:${process.env.NGINX_PORT2}`
+    const config = await getServerConfig()
+    await axios().post('/api/sites',
+      { _id: 'test_sd_login_site', owner: { type: 'organization', id: 'test_sd_KWqAGZ4mG', name: 'org' }, host: `127.0.0.1:${process.env.NGINX_PORT2}` },
+      { params: { key: config.secretKeys.sites } })
+    const adminAx = await axiosAuth({ email: 'admin@test.com', adminMode: true })
+    await adminAx.patch('/api/sites/test_sd_login_site', { authMode: 'onlyBackOffice' })
+    await testEnvAx.post('/clear-site-cache')
+
+    const { first, location, cookies } = await follow(loginPath({ email: 'dmeadus0@answers.com', redirect: site2Url + '/simple-directory/me' }))
+    assert.equal(new URL(first.location!).origin, site2Url, 'the session is created on the secondary site')
+    assert.equal(location, site2Url + '/simple-directory/me')
+    assert.ok(cookies.some(c => c.startsWith('id_token=')))
   })
 
   test('refuses a missing or unknown email', async () => {

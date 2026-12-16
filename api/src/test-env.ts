@@ -256,6 +256,7 @@ router.get('/login', async (req, res) => {
   const user = await storages.globalStorage.getUserByEmail(email, site)
   if (!user) return res.status(404).send(`no user with email ${email}`)
   // an account the person does not belong to is refused: a silent fallback would hide a wrong link
+  if (query.dep && !query.org) return res.status(400).send('dep needs its org')
   if (query.org && !user.organizations.some(o => o.id === query.org && (!query.dep || o.department === query.dep))) {
     return res.status(400).send(`${email} is not a member of ${query.org}${query.dep ? ' / ' + query.dep : ''}`)
   }
