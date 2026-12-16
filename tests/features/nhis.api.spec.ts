@@ -312,6 +312,28 @@ test('nhi sessions are rejected on self-management, invitations, org creation an
   await assert.rejects(nhiAx.delete(`/api/users/${nhi.id}/plannedDeletion`), is403)
 })
 
+test('an nhi admin of its organization cannot manage identities, members and partners', async () => {
+  const { nhiAx, nhi, org, adminAx } = await nhiSession('nhi-admin-guard@test.com', 'NHI guarded org')
+  const admin = (await adminAx.get('/api/auth/me')).data
+  const orgPath = `/api/organizations/${org.id}`
+  const isNhiRefusal = (err: any) => err.status === 403 && err.data.includes('non-human identities')
+
+  assert.equal((await nhiAx.get(`${orgPath}/nhis`)).data.results.length, 1)
+  await assert.rejects(nhiAx.post(`${orgPath}/nhis`, { name: 'Other', role: 'admin' }), isNhiRefusal)
+  await assert.rejects(nhiAx.patch(`${orgPath}/nhis/${nhi.id}`, { allowedIps: null }), isNhiRefusal)
+  await assert.rejects(nhiAx.delete(`${orgPath}/nhis/${nhi.id}`), isNhiRefusal)
+  await assert.rejects(nhiAx.delete(`${orgPath}/nhis/${nhi.id}/oauth-grants?clientId=any`), isNhiRefusal)
+  await assert.rejects(nhiAx.delete(`${orgPath}/members/${admin.id}`), isNhiRefusal)
+  await assert.rejects(nhiAx.post(`${orgPath}/partners`, { name: 'Partner', contactEmail: 'nhi-partner@test.com' }), isNhiRefusal)
+  await assert.rejects(nhiAx.post(`${orgPath}/partners/_accept`, { id: org.id, contactEmail: 'nhi-partner@test.com', token: 'none' }), isNhiRefusal)
+  await assert.rejects(nhiAx.delete(`${orgPath}/partners/any`), isNhiRefusal)
+  await assert.rejects(nhiAx.delete(orgPath), isNhiRefusal)
+  // the other settings of the organization stay open to its admins, NHIs included
+  await assert.rejects(nhiAx.patch(orgPath, { '2FA': { roles: [] } }), isNhiRefusal)
+  assert.equal((await nhiAx.patch(orgPath, { description: 'Edited by an agent' })).status, 200)
+  assert.equal((await adminAx.get(orgPath)).data.id, org.id)
+})
+
 test('superadmin flows exclude NHIs', async () => {
   const { nhi } = await nhiSession('nhi-admin7@test.com', 'NHI org 7')
   const { ax: superAx } = await createUser('admin@test.com', true)

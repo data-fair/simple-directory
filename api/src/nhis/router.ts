@@ -11,7 +11,7 @@ import { checkAllowedIps } from './ips.ts'
 import { checkScopes } from './scopes.ts'
 import { getKnownScopes } from '../scopes/service.ts'
 import { getGrantRecord, listGrantRecords, revokeGrant, revokeGrants } from '../oauth-server/grants.ts'
-import { createNhi, getNhi, listNhis } from './service.ts'
+import { assertNotNhiSession, createNhi, getNhi, listNhis } from './service.ts'
 import type { Request } from 'express'
 import { exposedUser } from '../users/expose.ts'
 import { orgLogFields } from '../utils/log-fields.ts'
@@ -39,6 +39,12 @@ const getOrgAndRoles = async (organizationId: string) => {
   const roles = org.roles?.length ? org.roles : config.roles.defaults
   return { org, roles }
 }
+
+// an NHI could otherwise lift its own restrictions or create others, whatever its role
+router.use((req, _res, next) => {
+  if (req.method !== 'GET') assertNotNhiSession(req)
+  next()
+})
 
 router.get('', async (req: Request<OrgParams>, res) => {
   await assertOrgAdmin(req)

@@ -182,6 +182,7 @@ router.patch('/:organizationId', async (req, res, next) => {
 
   const { body: patch } = (await import('#doc/organizations/patch-req/index.ts')).returnValid(req, { name: 'req' })
   if (patch.orgStorage && !user.adminMode) throw httpError(403)
+  if ('2FA' in patch) assertNotNhiSession(req)
   assertRolesFields(req, patch, user)
   // host and path are managed by superadmins
   if (('host' in patch || 'path' in patch) && !user.adminMode) throw httpError(403, reqI18n(req).messages.errors.permissionDenied)
@@ -311,6 +312,7 @@ router.get('/:organizationId/members', async (req, res, next) => {
 
 // Exclude a member of the organization
 router.delete('/:organizationId/members/:userId', async (req, res, next) => {
+  assertNotNhiSession(req)
   if (!reqUser(req)) return res.status(401).send()
   const storage = storages.globalStorage
 
@@ -397,6 +399,7 @@ router.patch('/:organizationId/members/:userId', async (req, res, next) => {
 
 // Super admin and orga admin can delete an organization for now
 router.delete('/:organizationId', async (req, res, next) => {
+  assertNotNhiSession(req)
   if (!reqUser(req)) return res.status(401).send()
   if (!await isOrgAdmin(req)) throw httpError(403, reqI18n(req).messages.errors.permissionDenied)
   const { count } = await storages.globalStorage.findMembers(req.params.organizationId, { size: 0, skip: 0 })
@@ -420,6 +423,7 @@ if (config.managePartners) {
   // Invitation for an organization to join us as partners
   const debugPartners = Debug('partners')
   router.post('/:organizationId/partners', async (req, res, next) => {
+    assertNotNhiSession(req)
     if (!reqUser(req)) return res.status(401).send()
     if (!await isOrgAdmin(req)) throw httpError(403, reqI18n(req).messages.errors.permissionDenied)
 
@@ -474,6 +478,7 @@ if (config.managePartners) {
   })
 
   router.post('/:organizationId/partners/_accept', async (req, res, next) => {
+    assertNotNhiSession(req)
     const user = reqUser(req)
 
     if (!user) return res.status(401).send()
@@ -563,6 +568,7 @@ if (config.managePartners) {
   })
 
   router.delete('/:organizationId/partners/:partnerId', async (req, res, next) => {
+    assertNotNhiSession(req)
     if (!reqUser(req)) return res.status(401).send()
     if (!await isOrgAdmin(req)) throw httpError(403, reqI18n(req).messages.errors.permissionDenied)
     const storage = storages.globalStorage

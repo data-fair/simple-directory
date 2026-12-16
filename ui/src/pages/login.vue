@@ -956,7 +956,7 @@ if (user.value && redirect && !urlUnder(redirect, $siteUrl) && ['login', 'preLog
   redirectToOtherSite = true
   // we must be in "otherSite" auth mode
   $fetch<string>('auth/site_redirect', { method: 'POST', body: { redirect } })
-    .then((res) => window.location.replace(res))
+    .then((res) => window.location.replace(res), () => window.location.replace($siteUrl + '/simple-directory/me'))
 }
 
 const delayedRendering = computed(() => {

@@ -461,6 +461,17 @@ on:
   `api/src/organizations/router.ts:128`
 - `PATCH /api/organizations/:organizationId/members/:userId` (role change) —
   `api/src/organizations/router.ts:333`
+- `DELETE /api/organizations/:organizationId` and
+  `DELETE /api/organizations/:organizationId/members/:userId` (organization
+  deletion, member exclusion) — `api/src/organizations/router.ts`
+- `POST` and `DELETE /api/organizations/:organizationId/partners*`
+  (partnerships; `_create` is already superadmin-only) —
+  `api/src/organizations/router.ts`
+- `PATCH /api/organizations/:organizationId` when it sets `2FA`, the other
+  settings stay open to an admin NHI — `api/src/organizations/router.ts`
+- every write under `/api/organizations/:organizationId/nhis`: an admin NHI
+  issued without scopes cannot change its own restrictions nor manage other
+  NHIs — `api/src/nhis/router.ts`
 - `POST /api/2fa` (2FA enrollment) — `api/src/2fa/router.ts:18`
 
 **Members PATCH also has a structural 404 gate** independent of the guard

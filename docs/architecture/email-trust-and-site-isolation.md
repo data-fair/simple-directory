@@ -157,7 +157,8 @@ controls bound the privilege once granted (see the password route in
   *original* `exp` rather than extending it. When it lapses, `keepalive`
   fails and the user is logged out and must fully re-authenticate. Dropping
   adminMode (`DELETE /adminmode`) returns the session to the normal 30d
-  policy; `asAdmin` impersonation inherits the same 12h cap.
+  policy; `asAdmin` impersonation inherits the same 12h cap
+  and cannot be carried to another site (`site_redirect` answers 403).
 
   Two boundaries on the word "hard": (a) the last-issued 15m `id_token` is
   still accepted on protected routes until its own `exp`, so effective access

@@ -130,18 +130,20 @@ export const logout = async (req: Request, res: Response, logoutOpts?: { endSess
     } catch {}
     const sameUser = serverSessionInfo && (serverSessionInfo.user === sessionState.user.id || serverSessionInfo.asAdmin === sessionState.user.id)
     const serverSessionId = sameUser && typeof serverSessionInfo?.session === 'string' ? serverSessionInfo.session : undefined
-    if (serverSessionId) {
+    if (serverSessionInfo && serverSessionId) {
+      // in asAdmin mode the server session belongs to the superadmin, not to the account switched to
+      const sessionUserId = serverSessionInfo.user
       // the server session is read before it is deleted: its idp holds the id_token for the provider logout.
       // A failure to read it must not prevent the deletion of the session
       let idp: ServerSession['idp']
       if (logoutOpts?.endSession) {
         try {
-          idp = (await storage.getUser(sessionState.user.id))?.sessions?.find(s => s.id === serverSessionId)?.idp
+          idp = (await storage.getUser(sessionUserId))?.sessions?.find(s => s.id === serverSessionId)?.idp
         } catch (err) {
           log.warn('the server session could not be read for the provider logout, the logout carries on without it', { code: 'sd.auth.oidc.end-session-fail', err })
         }
       }
-      await storage.deleteUserSession(sessionState.user.id, serverSessionId)
+      await storage.deleteUserSession(sessionUserId, serverSessionId)
       if (idp) return { endSessionUrl: await idpEndSessionUrl(idp) }
     }
   }

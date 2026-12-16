@@ -1,7 +1,7 @@
 import { strict as assert } from 'node:assert'
 import { test } from '@playwright/test'
 import { authenticator } from 'otplib'
-import { axiosAuth, axios, testEnvAx } from '../support/axios.ts'
+import { axiosAuth, axios, testEnvAx, getServerConfig } from '../support/axios.ts'
 import type { AxiosAuthInstance } from '@data-fair/lib-node/axios-auth.js'
 
 // avoid TOTP step-boundary flakiness: a code generated right before a 30s boundary
@@ -32,6 +32,13 @@ const passwordLoginFull = async (ax: AxiosAuthInstance, body: Record<string, any
     if (redirectError) throw new Error(redirectError)
   }
   return res
+}
+
+// raw value of a cookie set by a response
+const readCookie = (res: any, name: string) => {
+  const cookie = ((res.headers['set-cookie'] ?? []) as string[]).find(c => c.startsWith(name + '='))
+  assert.ok(cookie, `missing ${name} set-cookie header`)
+  return cookie.slice(name.length + 1).split(';')[0]
 }
 
 // extract and decode the id_token_ex JWT payload from a response's set-cookie headers
@@ -77,6 +84,48 @@ test.describe('Superadmin session hardening', () => {
     await passwordLoginFull(ax, { email: 'admin@test.com', password: 'TestPasswd01', adminMode: true, '2fa': await freshTotp(secret) })
     const me = (await ax.get('/api/auth/me')).data
     assert.ok(me.adminMode)
+  })
+
+  test('only the cookie set by a 2FA validation skips the 2FA code', async () => {
+    const email = 'dmeadus0@answers.com'
+    const ax = await axiosAuth({ email }) as AxiosAuthInstance
+    const exchangeToken = readCookie(await ax.post('/api/auth/keepalive'), 'id_token_ex')
+    const userId = (await ax.get('/api/auth/me')).data.id
+    const secret = await setup2FA(email)
+    const login = (body: Record<string, any>, cookie?: string) => axios().post('/api/auth/password',
+      { email, password: 'TestPasswd01', ...body }, { headers: cookie ? { Cookie: `id_token_2fa_${userId}=${cookie}` } : {} })
+
+    // an exchange token is signed with the same key and names the same user
+    await assert.rejects(login({}, exchangeToken), (err: any) => err.status === 403 && err.data === '2fa-required')
+
+    const cookie2FA = readCookie(await login({ '2fa': await freshTotp(secret) }), `id_token_2fa_${userId}`)
+    assert.equal((await login({}, cookie2FA)).status, 200)
+  })
+
+  test('logging out of a switched session deletes the server session of the superadmin', async () => {
+    const ax = await axiosAuth({ email: 'admin@test.com', adminMode: true }) as AxiosAuthInstance
+    const sessionId = readExchangeCookie(await ax.post('/api/auth/keepalive')).session
+    const adminId = (await ax.get('/api/auth/me')).data.id
+    const otherAx = await axiosAuth({ email: 'admin@test.com', adminMode: true })
+    const hasSession = async () => (await otherAx.get(`/api/users/${adminId}`)).data.sessions.some((s: any) => s.id === sessionId)
+
+    await ax.post('/api/auth/asadmin', { id: 'test_sd_dmeadus0' })
+    assert.ok(await hasSession())
+    await ax.delete('/api/auth')
+    assert.ok(!await hasSession())
+  })
+
+  test('a switched session cannot be carried to another site', async () => {
+    const ax = await axiosAuth({ email: 'admin@test.com', adminMode: true }) as AxiosAuthInstance
+    const host = '127.0.0.1:' + process.env.NGINX_PORT2
+    const owner = { type: 'organization', id: 'test_sd_KWqAGZ4mG', name: 'Fivechat' }
+    await axios().post('/api/sites', { _id: 'test_switched', owner, host, theme: { primaryColor: '#FF00FF' } },
+      { params: { key: (await getServerConfig()).secretKeys.sites } })
+    const redirect = `http://${host}/simple-directory`
+    assert.ok((await ax.post('/api/auth/site_redirect', { redirect })).data.includes('token_callback'))
+
+    await ax.post('/api/auth/asadmin', { id: 'test_sd_dmeadus0' })
+    await assert.rejects(ax.post('/api/auth/site_redirect', { redirect }), { status: 403 })
   })
 
   test('offerAdminMode proposes adminMode to superadmins only', async () => {
