@@ -527,7 +527,7 @@ test('only failed nhi token exchanges count against the auth rate limit', async 
     // a success leaves both buckets as it found them: consumed then refunded, never below 0
     assert.equal(await statusOf(exchange()), 200)
     assert.equal((await rateLimiter.get(ip))?.consumedPoints, 0)
-    assert.equal((await rateLimiter.get(nhi.id))?.consumedPoints, 0)
+    assert.equal((await rateLimiter.get('client:' + nhi.id))?.consumedPoints, 0)
 
     // one attempt short of the limit, successes keep going through
     await rateLimiter.set(ip, cfg.authRateLimit.attempts - 1, cfg.authRateLimit.duration)
@@ -539,6 +539,19 @@ test('only failed nhi token exchanges count against the auth rate limit', async 
   } finally {
     await mongoClient.close()
   }
+})
+
+test('a client id never spends the rate limit of an address or an email', async () => {
+  await createUser('nhi-ratelimit-victim@test.com')
+  const attempts = (await getServerConfig()).authRateLimit.attempts
+  const victimIp = '9.8.7.20'
+  // each attempt from another address, so that only the client id is limited
+  await Promise.all([victimIp, 'nhi-ratelimit-victim@test.com'].flatMap((clientId, c) => Array.from({ length: attempts + 1 }, (_, i) =>
+    axios().post('/api/auth/nhi-token', { client_id: clientId, assertion: signAssertion() },
+      { headers: { 'x-forwarded-for': `9.${c}.${i >> 8}.${i & 255}` } }).catch(() => {}))))
+  const login = await axios().post('/api/auth/password', { email: 'nhi-ratelimit-victim@test.com', password: 'TestPasswd01' },
+    { headers: { 'x-forwarded-for': victimIp } })
+  assert.equal(login.status, 200)
 })
 
 test('NHI maximum scopes are stored, validated against the platform list and removable', async () => {
