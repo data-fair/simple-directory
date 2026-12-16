@@ -73,7 +73,7 @@ export interface SdStorage {
   deleteUserSessions (userId: string): Promise<void>
 
   getOrganization(ordId: string): Promise<Organization | undefined>
-  createOrganization(org: OrganizationPost, user: UserRef): Promise<Organization>
+  createOrganization(org: OrganizationPost & { id?: string }, user: UserRef): Promise<Organization>
   findOrganizations(params: FindOrganizationsParams): Promise<{ count: number, results: Organization[], fromCache?: string }>
   patchOrganization(orgId: string, patch: any, user: UserRef): Promise<Organization>
   deleteOrganization(orgId: string): Promise<void>

@@ -6,6 +6,7 @@ import { privateAxiosInstance as axios } from '@data-fair/lib-node/axios.js'
 import config from '#config'
 import Debug from 'debug'
 import log from '@data-fair/lib-node/log.js'
+import { identityWebhookUrl } from './url.ts'
 
 const debug = Debug('webhooks')
 
@@ -28,7 +29,7 @@ const postIdentityWebhook = async (identity: PostIdentityReq['body'] & PostIdent
     for (const org of identity.organizations || []) {
       if (org.department === null || org.department === '') delete org.department
     }
-    const url = `${webhook.base}/${identity.type}/${identity.id}`
+    const url = identityWebhookUrl(webhook.base, identity.type, identity.id)
     debug(`Send identity name webhook to ${url} : `, identity)
     try {
       await axios.post(url, identity, webhookAuth(webhook.key))
@@ -40,7 +41,7 @@ const postIdentityWebhook = async (identity: PostIdentityReq['body'] & PostIdent
 
 export const deleteIdentityWebhook = async (type: string, id: string) => {
   for (const webhook of config.webhooks.identities) {
-    const url = `${webhook.base}/${type}/${id}`
+    const url = identityWebhookUrl(webhook.base, type, id)
     debug(`Send identity delete webhook to ${url}`)
     try {
       await axios.delete(url, webhookAuth(webhook.key))

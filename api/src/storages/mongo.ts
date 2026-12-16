@@ -335,7 +335,7 @@ class MongodbStorage implements SdStorage {
     return cleanOrganization(organization)
   }
 
-  async createOrganization (orga: OrganizationPost, user: UserRef) {
+  async createOrganization (orga: OrganizationPost & { id?: string }, user: UserRef) {
     const date = new Date().toISOString()
     const newOrga = {
       id: orga.id || nanoid(),
