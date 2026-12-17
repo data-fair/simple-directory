@@ -56,6 +56,9 @@ The file fixtures (`dev/resources/users.json` and `organizations.json`, seeded b
 a body) have ids under `test_sd_`. The tests still clean the whole directory (`DELETE /api/test-env` without a
 prefix) and change the server's config: they run only against this checkout's own dev environment. The prefixed
 `POST /api/test-env/seed` and `DELETE /api/test-env?prefix=` serve the test suites of other services.
+`GET /api/test-env/login?email=&org=&dep=&adminMode=true&redirect=` is a one-click login link of the dev
+environments: it opens a session for the person on the account, through the regular `token_callback`, then lands on
+`redirect`, whoever was logged in before.
 
 ### Testing
 
