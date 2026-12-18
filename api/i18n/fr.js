@@ -268,7 +268,6 @@ Peut valoir 'anonymous', 'authenticated' ou 'admin'.`,
       recovery2FAContent: 'Code de récupération de l\'authentification à 2 facteurs {name}',
       plannedDeletion: 'Suppression programmée',
       cancelDeletion: 'Annuler la suppression de l\'utilisateur',
-      siteLogo: 'Logo du site',
       partnerInvitation: 'Invitation partenaire',
       changeHost: 'Compte associé au back-office'
     },

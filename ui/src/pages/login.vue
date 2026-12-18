@@ -23,7 +23,7 @@
           <img
             v-if="logoUrl"
             :src="logoUrl"
-            :alt="sitePublic?.title || $t('pages.login.siteLogo')"
+            :alt="sitePublic?.title || siteHost"
             style="max-width:250px;max-height:120px;"
           >
           <logo
@@ -875,6 +875,8 @@ const invitPayload = invitToken ? jwtDecode(invitToken) as ShortenedInvitation :
 
 const actionToken = useStringSearchParam('action_token')
 const actionPayload = actionToken.value ? jwtDecode(actionToken.value) as ActionPayload : null
+
+const siteHost = window.location.host
 
 const logoUrl = computed(() => {
   if (reactiveSearchParams.logo) return reactiveSearchParams.logo
