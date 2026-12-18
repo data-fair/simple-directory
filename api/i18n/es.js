@@ -268,7 +268,6 @@ Puede valer 'anonymous', 'authenticated' o 'admin'.`,
       recovery2FAContent: 'Código de recuperación de la autenticación de dos factores {name}',
       plannedDeletion: 'Eliminación programada',
       cancelDeletion: 'Cancelar la eliminación del usuario',
-      siteLogo: 'Logotipo del sitio',
       partnerInvitation: 'Invitación de socio',
       changeHost: 'Cuenta asociada al back-office'
     },

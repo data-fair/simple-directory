@@ -268,7 +268,6 @@ Can be 'anonymous', 'authenticated' or 'admin'.`,
       recovery2FAContent: 'Recovery code for two-factor authentication {name}',
       plannedDeletion: 'Planned deletion',
       cancelDeletion: 'Cancel the deletion of the user',
-      siteLogo: 'Site logo',
       partnerInvitation: 'Partner invitation',
       changeHost: 'Account associated with the back-office'
     },

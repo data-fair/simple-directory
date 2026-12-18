@@ -268,7 +268,6 @@ Mögliche Werte: 'anonymous', 'authenticated' oder 'admin'.`,
       recovery2FAContent: 'Wiederherstellungscode für die Zwei-Faktor-Authentifizierung {name}',
       plannedDeletion: 'Geplante Löschung',
       cancelDeletion: 'Löschung des Benutzers abbrechen',
-      siteLogo: 'Website-Logo',
       partnerInvitation: 'Partnereinladung',
       changeHost: 'Mit dem Backoffice verknüpftes Konto'
     },
