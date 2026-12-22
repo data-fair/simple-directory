@@ -239,7 +239,8 @@ simple-directory is scope-aware: `api/src/utils/scope-gate.ts` is an explicit li
 matched on the lowercased path, anchored. It lists the session machinery (`POST
 /api/auth/keepalive`, `DELETE /api/auth` with or without trailing slash, `GET /api/auth/me`,
 `GET /api/auth/my-session`, `POST /api/auth/nhi-token`), public resources (`/.well-known/`, the
-UI shell, avatars) and the rules for reading
+UI shell, avatars, `GET /api/sites` of the session's own account, `GET /api/scopes`: the agents
+service reads both as an agent, the second to tell it the scopes its identity lacks) and the rules for reading
 organizations, their roles and members, which accept `acceptedScopes('organizations', 'read')`
 (`organizations:read`, `organizations`, `all:read`, `all:write`, `all:admin`). Everything else is unmarked and
 refused to scoped sessions, whatever the role of the NHI. Adding a rule is a security decision.

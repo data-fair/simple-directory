@@ -96,6 +96,16 @@ test('a scoped NHI session lists its organization\'s sites', async () => {
   }
 })
 
+// the agents service tells an agent which scopes its identity lacks, read as the agent itself, whatever its scopes
+test('a scoped NHI session reads the known scopes', async () => {
+  const { cookieAx, bearerAx } = await scopedNhi('nhi-gate10@test.com', ['datasets:read'])
+  for (const ax of [cookieAx, bearerAx]) {
+    const { scopes } = (await ax.get('/api/scopes')).data
+    assert.equal(scopes['datasets:read'], 'Read datasets')
+    assert.ok(scopes['organizations:read'])
+  }
+})
+
 test('a scoped NHI session is refused another organization\'s sites', async () => {
   const { cookieAx } = await scopedNhi('nhi-gate6@test.com', ['datasets:read'])
   const { org: other } = await scopedNhi('nhi-gate6b@test.com', ['datasets:read'])
