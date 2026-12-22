@@ -20,7 +20,7 @@
         color="primary"
         variant="text"
         v-bind="props"
-        class="mt-3"
+        class="mt-2"
       >
         {{ $t('common.createOrganization') }}
       </v-btn>

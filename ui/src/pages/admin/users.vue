@@ -3,13 +3,13 @@
     fluid
     data-iframe-height
   >
-    <v-row class="mt-3 mx-0">
-      <h2 class="text-title-large mb-3">
+    <v-row class="mb-4 mx-0">
+      <h2 class="text-title-large">
         {{ $t('common.users') }} <span v-if="users.data.value">({{ $n(users.data.value.count) }})</span>
       </h2>
     </v-row>
 
-    <v-row class="mb-3 mx-0">
+    <v-row class="mb-4 mx-0">
       <p v-if="$uiConfig.quotas.defaultMaxCreatedOrgs === -1">
         {{ $t('pages.admin.users.noCreatedOrgsLimit') }}
       </p>
@@ -20,12 +20,12 @@
 
     <v-row
       v-if="users.data.value?.fromCache"
-      class="mb-3 mx-0"
+      class="mb-4 mx-0"
     >
       {{ $t('pages.organization.fromCache', { fromNow: dayjs(users.data.value?.fromCache).fromNow() }) }}
     </v-row>
 
-    <v-row class="mb-3 mx-0">
+    <v-row class="mb-4 mx-0">
       <v-text-field
         v-model="q"
         :label="$t('common.search')"
@@ -164,12 +164,12 @@
                     v-bind="activatorProps"
                   />
                 </template>
-                <p class="mb-3">
+                <p class="mb-4">
                   {{ $t('pages.admin.users.explainLimit', {defaultMaxCreatedOrgs: $uiConfig.quotas.defaultMaxCreatedOrgs}) }}
                 </p>
                 <p
                   v-if="nbCreatedOrgs !== undefined"
-                  class="mb-3"
+                  class="mb-4"
                 >
                   {{ $t('common.nbCreatedOrgs', { count: nbCreatedOrgs?.toLocaleString(locale) }) }}
                 </p>

@@ -10,7 +10,7 @@
           {{ $t('pages.invitation.title') }}
         </h3>
 
-        <v-divider class="my-3" />
+        <v-divider class="my-4" />
 
         <span
           v-if="sameUser"

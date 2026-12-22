@@ -1,6 +1,6 @@
 <template lang="html">
   <v-container data-iframe-height>
-    <h2 class="text-headline-small mb-3">
+    <h2 class="text-headline-small mb-4">
       {{ $t('common.createOrganization') }}
     </h2>
     <v-form

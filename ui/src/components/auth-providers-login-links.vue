@@ -103,7 +103,7 @@ const btnProps = {
   size: 'small' as const,
   rounded: true,
   variant: 'flat' as const,
-  class: 'pl-0 pr-3 mr-3 mb-2 text-none text-white'
+  class: 'pl-0 pr-2 mr-2 mb-2 text-none text-white'
 }
 </script>
 

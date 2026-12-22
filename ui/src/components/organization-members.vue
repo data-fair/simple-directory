@@ -3,7 +3,7 @@
     class="pa-0"
     fluid
   >
-    <v-row class="mt-3 mx-0">
+    <v-row class="mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
           :icon="mdiAccount"
@@ -43,12 +43,15 @@
 
     <v-row
       v-if="members?.fromCache"
-      class="mb-3 mx-0"
+      class="mb-4 mx-0"
     >
       {{ t('pages.organization.fromCache', { fromNow: dayjs(members?.fromCache).fromNow() }) }}
     </v-row>
 
-    <v-row density="compact">
+    <v-row
+      density="compact"
+      class="my-4"
+    >
       <v-col :cols="filterMemberCols">
         <v-text-field
           v-model="q"
@@ -107,7 +110,7 @@
 
     <v-list
       v-if="members && members.count"
-      class="py-0 mt-1 border-sm"
+      class="py-0 border-sm"
     >
       <template
         v-for="(member, i) in members.results"

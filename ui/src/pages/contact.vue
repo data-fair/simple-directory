@@ -4,7 +4,7 @@
     :class="{'pa-0': $route.query.fluid === 'true'}"
     data-iframe-height
   >
-    <h2 class="text-headline-small mb-3">
+    <h2 class="text-headline-small mb-4">
       {{ $t('pages.contact.title') }}
     </h2>
     <v-form

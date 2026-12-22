@@ -1,6 +1,6 @@
 <template>
   <div>
-    <v-row class="mb-3 mx-0">
+    <v-row class="mb-4 mx-0">
       <v-text-field
         v-model="q"
         :label="$t('common.search')"

@@ -3,8 +3,8 @@
     fluid
     data-iframe-height
   >
-    <v-row class="my-3 mx-0">
-      <h2 class="text-title-large mb-3">
+    <v-row class="mb-4 mx-0">
+      <h2 class="text-title-large">
         {{ $t('common.sites') }} <span v-if="sites.data.value">({{ $n(sites.data.value.count) }})</span>
         <site-post @created="sites.refresh()" />
       </h2>
@@ -65,7 +65,7 @@
               :color="authProvider.color as string"
               size="small"
               variant="flat"
-              class="pl-0 pr-3 mr-2 mb-1 text-none text-white"
+              class="pl-0 pr-2 mr-2 mb-1 text-none text-white"
               style="cursor:default"
               rounded
             >

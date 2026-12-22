@@ -3,8 +3,8 @@
     fluid
     data-iframe-height
   >
-    <v-row class="mt-3 mx-0">
-      <h2 class="text-title-large mb-3">
+    <v-row class="mb-4 mx-0">
+      <h2 class="text-title-large">
         {{ $t('common.organizations') }} <span v-if="organizations.data.value">({{ $n(organizations.data.value.count) }})</span>
       </h2>
       <add-organization-menu
@@ -15,12 +15,12 @@
 
     <v-row
       v-if="organizations.data.value?.fromCache"
-      class="mb-3 mx-0"
+      class="mb-4 mx-0"
     >
       {{ $t('pages.organization.fromCache', { fromNow: dayjs(organizations.data.value?.fromCache).fromNow() }) }}
     </v-row>
 
-    <v-row class="mb-3 mx-0">
+    <v-row class="mb-4 mx-0">
       <v-text-field
         v-model="q"
         :label="$t('common.search')"
@@ -83,7 +83,7 @@
                       :loading="!limits[props.item.id]"
                       :color="!limits[props.item.id] ? 'default' : (isOverLimit(limits[props.item.id]) ? 'warning' : 'primary')"
                       size="small"
-                      class="mt-3 text-lowercase"
+                      class="mt-2 text-lowercase"
                       rounded
                       v-bind="activatorProps"
                     >
