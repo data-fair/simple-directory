@@ -3,16 +3,16 @@
   <v-container
     data-iframe-height
   >
-    <v-row class="mt-3 mb-6 mx-0">
+    <v-row class="mb-4 mx-0">
       <h2 class="text-title-large">
         {{ $t('common.passwordLists') }}
       </h2>
     </v-row>
-    <p class="my-3">
+    <p class="mb-4">
       {{ $t('pages.admin.passwordLists.help1') }}
     </p>
     <p
-      class="my-3"
+      class="mb-4"
       v-html="$t('pages.admin.passwordLists.help2', {secLists, richelieu})"
     />
     <v-file-input
@@ -23,6 +23,7 @@
       variant="outlined"
       density="compact"
       style="max-width:650px;"
+      class="mb-4"
     >
       <template #append>
         <v-btn

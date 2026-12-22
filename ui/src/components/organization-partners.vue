@@ -3,7 +3,7 @@
     class="pa-0"
     fluid
   >
-    <v-row class="mt-3 mx-0">
+    <v-row class="mx-0">
       <h2 class="text-headline-medium mt-10 mb-4">
         <v-icon
           :icon="mdiGraph"

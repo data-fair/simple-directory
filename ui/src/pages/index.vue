@@ -20,7 +20,7 @@
             {{ $t('root.title') }}
           </h3>
 
-          <v-divider class="my-3" />
+          <v-divider class="my-4" />
 
           <span class="text-body-large">{{ $t('root.description') }}</span>
         </v-col>

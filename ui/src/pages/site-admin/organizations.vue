@@ -3,8 +3,8 @@
     fluid
     data-iframe-height
   >
-    <v-row class="mt-3 mx-0">
-      <h2 class="text-title-large mb-3">
+    <v-row class="mb-4 mx-0">
+      <h2 class="text-title-large">
         {{ $t('common.organizations') }} <span v-if="organizations.data.value">({{ $n(organizations.data.value.count) }})</span>
       </h2>
       <add-organization-menu
@@ -13,7 +13,7 @@
       />
     </v-row>
 
-    <v-row class="mb-3 mx-0">
+    <v-row class="mb-4 mx-0">
       <v-text-field
         v-model="q"
         :label="$t('common.search')"

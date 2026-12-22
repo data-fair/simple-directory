@@ -49,7 +49,7 @@
                 :alt="details.client.name"
                 referrerpolicy="no-referrer"
                 style="max-width:48px;max-height:48px;"
-                class="mr-3"
+                class="mr-4"
               >
               <h1 class="mb-0">
                 {{ $t('pages.oauthConsent.title', { client: details.client.name }) }}

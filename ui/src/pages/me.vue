@@ -116,7 +116,7 @@
           target="_blank"
           size="small"
           variant="flat"
-          class="pl-0 pr-3 mr-2 mb-1 text-none text-white"
+          class="pl-0 pr-2 mr-2 mb-1 text-none text-white"
           rounded
         >
           <v-avatar

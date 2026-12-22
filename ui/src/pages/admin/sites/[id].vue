@@ -13,7 +13,7 @@
       v-model="valid"
       @submit.prevent
     >
-      <h1 class="text-headline-large mb-3">
+      <h1 class="text-headline-large mb-4">
         {{ $t('pages.admin.site.title') }}
       </h1>
       <a
