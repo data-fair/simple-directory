@@ -29,6 +29,9 @@ const rules: Rule[] = [
   // the sites of its own account (the route refuses another account's): public configuration
   // every visitor of those sites sees, read by the agents service to know an agent's portals
   { method: 'GET', path: /^\/api\/sites\/?$/, scopes: 'any' },
+  // the scope vocabulary (data-fair serves it publicly, scopes.json): read by the agents service to tell an
+  // agent the scopes its identity lacks
+  { method: 'GET', path: /^\/api\/scopes\/?$/, scopes: 'any' },
   // the list, one organization, its roles, its members
   { method: 'GET', path: /^\/api\/organizations(\/[^/]+(\/roles|\/members)?)?\/?$/, scopes: organizationsRead }
 ]
