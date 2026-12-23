@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@authenio/samlify-node-xmllint": "^2.0.0",
-    "@data-fair/lib-common-types": "^1.28.1",
+    "@data-fair/lib-common-types": "^1.29.0",
     "@data-fair/lib-express": "^2.2.1",
     "@data-fair/lib-node": "^4.0.0",
     "@data-fair/lib-utils": "^1.15.0",

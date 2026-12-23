@@ -32,6 +32,17 @@
       density="compact"
       item-key="id"
     >
+      <template
+        v-if="users.error.value"
+        #no-data
+      >
+        <v-alert
+          :text="getErrorMsg(users.error.value)"
+          color="error"
+          variant="outlined"
+          class="my-4"
+        />
+      </template>
       <template #item="props">
         <tr>
           <td v-if="$uiConfig.avatars.users">
@@ -152,6 +163,8 @@
 </template>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
+
 // Accounts of the current site, for the admins of the organization that owns it (siteAdmin).
 // The api confines both the list and the actions to the accounts whose host/path is the
 // current site's; impersonation (asAdmin) is deliberately not offered here.

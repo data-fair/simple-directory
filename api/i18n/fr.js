@@ -440,7 +440,7 @@ Peut valoir 'anonymous', 'authenticated' ou 'admin'.`,
       noUser2: 'Vous n\'avez pas encore de compte ? Vous pouvez en créer un et vous serez redirigé vers cette page par la suite.',
       noOrg: 'Vous n\'appartenez à aucune organisation. Vous pouvez créer une nouvelle organisation et accepter l\'invitation en son nom.',
       org: 'Vous pouvez accepter cette invitation au nom d\'une organisation dont vous êtes administrateur, ou bien créer une nouvelle organisation et accepter l\'invitation en son nom.',
-      createOrg: 'Créer une nouvelle organisation',
+      createOrg: 'Créer une organisation',
       newOrgName: 'Nom de la nouvelle organisation',
       create: 'Créer',
       acceptAs: 'Accepter au nom de {name}'
