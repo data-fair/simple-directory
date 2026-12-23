@@ -105,6 +105,8 @@ test.describe('Login page', () => {
     // the admin mode proposal step appears (no redirect yet)
     const acceptBtn = page.getByRole('button', { name: /mode administration|admin mode/i })
     await expect(acceptBtn).toBeVisible({ timeout: 10_000 })
+    // a click while the step still slides in can miss the button
+    await expect(page.locator('.v-window-x-transition-enter-active')).toHaveCount(0)
     await acceptBtn.click()
 
     // accepted: logged in (no 2FA configured on the seeded admin in the dev env)
@@ -127,6 +129,8 @@ test.describe('Login page', () => {
 
     const declineBtn = page.getByRole('button', { name: /session normale|normal session/i })
     await expect(declineBtn).toBeVisible({ timeout: 10_000 })
+    // a click while the step still slides in can miss the button
+    await expect(page.locator('.v-window-x-transition-enter-active')).toHaveCount(0)
     await declineBtn.click()
 
     await page.waitForURL(/\/simple-directory\/(?!login)/, { timeout: 10_000 })
