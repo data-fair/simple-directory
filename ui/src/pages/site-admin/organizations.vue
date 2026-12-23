@@ -45,6 +45,17 @@
       density="compact"
       item-key="id"
     >
+      <template
+        v-if="organizations.error.value"
+        #no-data
+      >
+        <v-alert
+          :text="getErrorMsg(organizations.error.value)"
+          color="error"
+          variant="outlined"
+          class="my-4"
+        />
+      </template>
       <template #item="props">
         <tr>
           <td v-if="$uiConfig.avatars.orgs">
@@ -109,6 +120,8 @@
 </template>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
+
 const { t } = useI18n()
 const { site: siteRef } = useSession()
 

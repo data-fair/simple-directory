@@ -21,6 +21,17 @@
       density="compact"
       hide-default-footer
     >
+      <template
+        v-if="sites.error.value"
+        #no-data
+      >
+        <v-alert
+          :text="getErrorMsg(sites.error.value)"
+          color="error"
+          variant="outlined"
+          class="my-4"
+        />
+      </template>
       <template #item="props">
         <tr>
           <td v-if="props.item.theme.logo">
@@ -153,6 +164,7 @@
 </template>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 type SiteWithColorWarnings = Site & { colorWarnings: string[], mainSiteWarnings?: string[] }
 

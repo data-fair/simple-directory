@@ -19,6 +19,17 @@
       item-key="id"
       hide-default-footer
     >
+      <template
+        v-if="oauthTokens.error.value"
+        #no-data
+      >
+        <v-alert
+          :text="getErrorMsg(oauthTokens.error.value)"
+          color="error"
+          variant="outlined"
+          class="my-4"
+        />
+      </template>
       <template #item="props">
         <tr>
           <td>
@@ -31,6 +42,7 @@
 </template>
 
 <script setup lang="ts">
+import { getErrorMsg } from '@data-fair/lib-vue/ui-notif.js'
 
 const oauthTokens = useFetch<{ count: number, results: any[] }>($apiPath + '/oauth-tokens')
 
